@@ -1291,6 +1291,349 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .wkc .ck{letter-spacing:.12em}
 .wne-ty{display:none}
 </style>
+<style>
+/* browse: chapters */
+.bxb{background:#f1e8da;color:#1c1917;padding:clamp(48px,8cqw,96px) 0 clamp(48px,8cqw,90px)}
+.bxb-head{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:clamp(24px,5cqw,44px);padding:0 16px}
+.bxb .eyebrow{color:#8a6a3b}
+.bxb h2{margin:.2rem 0 .3rem;font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,8cqw,3.6rem);letter-spacing:.14em;text-transform:uppercase;line-height:1.05;color:#1c1917}
+.bxb .lede{margin:0;color:#5c5249;max-width:44ch}
+.bxb .srch{display:flex;align-items:center;gap:10px;width:min(420px,100%);margin-top:16px;border-bottom:1.5px solid #c9b79f;padding:4px 0;text-align:left}
+.bxb .srch svg{width:20px;height:20px;flex:none;fill:none;stroke:#6b5f54;stroke-width:1.8;stroke-linecap:round}
+.bxb .srch input{flex:1;min-width:0;background:transparent;border:0;font:500 1.05rem var(--body);padding:10px 2px;color:#1c1917}
+.bxb .srch input:focus{outline:none}.bxb .srch input::placeholder{color:#7a6e63}
+.bxb .srch:focus-within{border-color:#8a6a3b}
+.bxb .count{margin:6px 0 0;font-size:.8rem;letter-spacing:.1em;color:#6b5f54}
+.bxb .rchips{max-width:100%}
+.bxb .rcat{margin-bottom:clamp(26px,5cqw,42px);scroll-margin-top:16px}
+.bxb .rcat-h,.bxb .rtrack{padding-inline:clamp(16px,4cqw,56px)}
+.bxb .rtrack{gap:10px;scroll-padding-inline:clamp(16px,4cqw,56px)}
+.bxc{flex:0 0 clamp(150px,42cqw,224px);scroll-snap-align:start;border:0;padding:0;background:#fff;color:#1c1917;text-align:center;display:grid;grid-template-rows:auto 1fr;text-align:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;cursor:pointer}
+.bxc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,40,10,.18)}
+.bxc:focus-visible{outline:3px solid #2f2a5e;outline-offset:3px}
+.bxc .im{display:block;aspect-ratio:3/4;overflow:hidden;background:#fff}
+.bxc .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.bxc:hover .im img{transform:scale(1.04)}
+.bxc .cp{display:block;padding:12px 10px 16px}
+.bxc .cn{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.35;min-height:2.7em}
+.bxc .ck{display:block;margin-top:5px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#7a6e63}
+.bxc .no{position:absolute}
+@container (min-width:701px){.bxc{flex-basis:clamp(170px,19cqw,236px)}}
+.bxb .rnone{text-align:center;color:#5c5249;padding:30px 16px}
+/* drink card (modal) */
+.bxm{position:fixed;z-index:60;top:0;height:100%;background:#fff;color:#1c1917;overflow:hidden;visibility:hidden;opacity:0;transform:scale(.97);container-type:inline-size;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.bxm.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.bxm button{color:inherit;font-family:inherit;cursor:pointer}
+.bxm-top{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,env(safe-area-inset-top,0px)) 16px 6px}
+.bxm .nb{width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:6px 6px 14px #dcdce2,-6px -6px 14px #fff;display:grid;place-items:center;font-size:1.3rem;line-height:1}
+.bxm .nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bxm-ct{flex:1;min-width:0;text-align:center;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#7a6e63;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bxm-nav{display:flex;gap:8px}
+.bxm-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 22px calc(92px + env(safe-area-inset-bottom,0px));text-align:center;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.bxm.sheet .bxm-stage{transform:translateY(-3%) scale(.94);opacity:.3}
+.bxm-img{flex:1 1 0;min-height:0;width:100%;position:relative}
+.bxm-img img{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .25s}
+.bxm-txt{flex:none;max-width:560px}
+.bxm-cat{color:#2f2a5e;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.bxm-name{margin:.2rem 0 .4rem;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,8cqw,3rem);line-height:1.08;text-wrap:balance;color:#1f1b17}
+.bxm-tag{margin:0;color:#5c5249;line-height:1.5;font-size:.95rem}
+.bxm-extra{display:none}
+@container (min-width:900px){
+  .bxm-stage{flex-direction:row;gap:clamp(24px,5cqw,80px);justify-content:center;align-items:center;padding:70px clamp(40px,7cqw,120px) 100px;text-align:left}
+  .bxm-img{flex:0 1 46%;height:100%;width:auto}
+  .bxm-txt{flex:0 1 42%}
+  .bxm-name{font-size:clamp(2.4rem,4.2cqw,3.8rem)}
+  .bxm-tag{font-size:1.05rem}
+  .bxm-extra{display:block;margin-top:18px;padding-top:16px;border-top:1px solid #e6dccd;font-size:.9rem;line-height:1.6;color:#4a423a}
+  .bxm-extra b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#2f2a5e;margin-bottom:2px}
+  .bxm-extra p{margin:0 0 12px}
+}
+.bxm-sheet{position:absolute;left:0;right:0;bottom:0;height:70%;z-index:5;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -14px 40px rgba(60,40,10,.18);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.bxm-sheet.up{transform:none;visibility:visible}
+.bxm-sheet.leaving{visibility:visible}
+.bxm-grab{flex:none;width:44px;height:5px;border-radius:9px;background:#d8cdbb;margin:10px auto 0}
+.bxm-sheet h3{flex:none;margin:12px 0 0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.5rem}
+.bxm-sheet h3 small{display:block;margin-top:2px;font:600 .66rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:#2f2a5e}
+.bxm-sc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 24px calc(104px + env(safe-area-inset-bottom,0px));max-width:640px;width:100%;margin:0 auto}
+.bxm-sc:focus-visible{outline:2px solid #2f2a5e;outline-offset:-4px}
+.bxm .ing{list-style:none;margin:0;padding:0}
+.bxm .ing li{padding:12px 2px;border-bottom:1px solid #ececf0;line-height:1.45;display:flex;gap:12px;align-items:baseline;text-align:left}
+.bxm .ing li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#2f2a5e;transform:translateY(-1px)}
+.bxm ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:16px;text-align:left}
+.bxm ol li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.6;color:#2f2a25}
+.bxm ol li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:3px 3px 7px #dcdce2,-3px -3px 7px #fff;font-weight:700;font-size:.85rem;color:#2f2a5e}
+.bxm .sty p{margin:0 0 16px;line-height:1.65;text-align:left;color:#2f2a25}
+.bxm .sty b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#2f2a5e;margin-bottom:4px}
+.bxm-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0))}
+.bxm-bar button{flex:1;max-width:190px;height:52px;border:0;border-radius:26px;background:#fff;box-shadow:6px 6px 14px #dcdce2,-6px -6px 14px #fff;font:700 .74rem var(--body);letter-spacing:.14em;text-transform:uppercase;transition:all .25s}
+.bxm-bar button[aria-expanded="true"]{background:#1f1b17;color:#fff;box-shadow:inset 2px 2px 6px rgba(0,0,0,.5)}
+
+.bxm .fx{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none;text-align:left}
+.bxm .fx li{display:grid;grid-template-columns:92px 1fr;gap:10px;line-height:1.45;font-size:.92rem;border-bottom:1px solid #ececf0;padding-bottom:9px}
+.bxm .fx li b{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#2f2a5e;padding-top:3px}
+.bxm .pr{list-style:none;margin:0;padding:0;display:grid;gap:18px;text-align:left}
+.bxm .pr li{border-left:3px solid #2f2a5e;padding:2px 0 2px 14px}
+.bxm .pr li b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.15rem;color:#1f1b17;margin-bottom:3px}
+.bxm .pr li span{line-height:1.6;color:#2f2a25;font-size:.95rem}
+.bxm .sv{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}
+.bxm .sv li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.bxm .sv li i{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:3px 3px 7px #dcdce2,-3px -3px 7px #fff;display:grid;place-items:center;font-style:normal;font-size:1.05rem;color:#2f2a5e}
+.bxm .sv li div{line-height:1.55;color:#2f2a25;padding-top:2px}
+.bxm .sv li div b{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#2f2a5e}
+.bxm .lnk{display:inline-block;margin-top:2px;padding:10px 18px;border-radius:999px;background:#2f2a5e;color:#fff;text-decoration:none;font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.bxm .lnk:focus-visible{outline:3px solid #2f2a5e;outline-offset:3px}
+.bxc .ck{letter-spacing:.12em}
+.bxs-ty{display:none}
+/* ===== Books: chapters, full covers and book card ===== */
+#app #books{justify-content:flex-start;padding-top:0!important;padding-bottom:0!important;background:#f1e8da}
+.bxb{flex:none;min-height:100%;background:#f1e8da;color:#1c1917;padding:clamp(52px,8cqw,96px) 0 clamp(36px,6cqw,70px);font-family:var(--body)}
+.bxc{flex:0 0 clamp(138px,40cqw,196px);background:transparent;box-shadow:none}
+.bxc:hover{box-shadow:none}
+.bxcv{position:relative;display:block;aspect-ratio:5/8;overflow:hidden;background:#e4d8c5;container-type:inline-size;border-radius:4px 10px 10px 4px;box-shadow:0 14px 26px -12px rgba(40,30,15,.55),inset 5px 0 6px -3px rgba(255,255,255,.35);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.bxc:hover .bxcv{transform:translateY(-5px);box-shadow:0 22px 34px -14px rgba(40,30,15,.6),inset 5px 0 6px -3px rgba(255,255,255,.35)}
+.bxcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.bxcv.ov img{object-fit:cover}
+.bxc .im{display:none}
+.bxov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 9cqw 9cqw;text-align:left;color:#fff;background:linear-gradient(to top,rgba(10,8,20,.9) 0,rgba(10,8,20,.62) 30%,rgba(10,8,20,0) 56%),linear-gradient(to bottom,rgba(10,8,20,.5) 0,rgba(10,8,20,0) 16%)}
+.bxov small{position:absolute;top:7cqw;left:9cqw;font:700 3.6cqw var(--body);letter-spacing:.34em;color:#f2b83b}
+.bxov i{font:italic 400 14.5cqw/.95 "Playfair Display",Georgia,serif;text-transform:none}
+.bxov b{display:block;font:500 12.5cqw/1.02 "Bodoni Moda","Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;margin-top:.5cqw}
+.bxov em{font:600 3.8cqw var(--body);letter-spacing:.22em;text-transform:uppercase;font-style:normal;margin-top:5cqw;color:#f6ead6}
+.bxc .cp{padding:14px 4px 4px}
+.bxc .cn{font-size:.72rem;min-height:2.7em}
+.bxc .ck{font-size:.8rem;letter-spacing:.06em;font-weight:700;color:#2f2a5e;text-transform:none}
+.bxb .eyebrow{color:#8a6a3b}
+.bxjoin{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(8px,2cqw,24px) clamp(16px,4cqw,56px) 0;padding:18px 22px;border-radius:20px;background:#2f2a5e;color:#fff}
+.bxjoin b{display:block;font-family:var(--display);font-weight:500;font-size:1.05rem;letter-spacing:.02em}
+.bxjoin span{font-size:.9rem;color:#d7d3ef}
+.bxjoin button{border:0;border-radius:999px;background:#f2b83b;color:#1a1305;font:700 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:13px 24px;cursor:pointer}
+/* book card */
+.bxm-img{container-type:size;display:grid;place-items:center}
+.bxm-cvw{width:min(100cqw,62.5cqh);aspect-ratio:5/8}
+.bxm-cvw .bxcv{width:100%;height:100%;aspect-ratio:auto;border-radius:6px 14px 14px 6px;box-shadow:0 30px 50px -22px rgba(40,30,15,.7),inset 7px 0 8px -4px rgba(255,255,255,.3)}
+.bxm .bxm-cta{color:#fff;margin-top:16px;border:0;border-radius:999px;background:#2f2a5e;color:#fff;font:700 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;box-shadow:0 12px 22px -10px rgba(47,42,94,.7)}
+.bxm-cta:focus-visible,.bxm .lnk:focus-visible{outline:3px solid #2f2a5e;outline-offset:3px}
+.bxm .pc{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:6px 0 20px}
+.bxm .pc b{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:3.4rem;color:#1f1b17;line-height:1}
+.bxm .pc small{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#7a6e63}
+.bxm .pl{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:14px;text-align:left}
+.bxm .pl li{border-left:3px solid #2f2a5e;padding:2px 0 2px 14px}
+.bxm .pl li b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.1rem;color:#1f1b17;margin-bottom:2px}
+.bxm .pl li span{line-height:1.55;color:#2f2a25;font-size:.95rem}
+.bxm .steps{list-style:none;counter-reset:s;margin:0 0 20px;padding:0;display:grid;gap:16px;text-align:left}
+.bxm .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.6;color:#2f2a25}
+.bxm .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:3px 3px 7px #dcdce2,-3px -3px 7px #fff;font-weight:700;font-size:.85rem;color:#2f2a5e}
+.bxm .lnk.wa{background:#1f7a63}
+.bxm .sty{text-align:left}
+.bxm .sty p{margin:0 0 14px}
+.bxm-sc{text-align:center}
+.bxm .lnk{display:inline-block}
+.bxm-stage .bxm-txt{display:flex;flex-direction:column;align-items:center}
+@container (min-width:900px){.bxm-stage .bxm-txt{align-items:flex-start}.bxm-img{flex:0 1 42%}}
+.bxm-cvw img{-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal;position:absolute;inset:0;width:100%;height:100%}
+/* ===== Plans ===== */
+#app #pricing{justify-content:flex-start;padding-top:0!important;padding-bottom:0!important;background:#f6f2ea}
+.plb{flex:none;min-height:100%;padding:clamp(56px,8cqw,96px) clamp(16px,4cqw,56px) clamp(40px,6cqw,70px);color:#1c1917;font-family:var(--body);background:radial-gradient(90% 50% at 50% 0,#fff 0,#f6f2ea 70%)}
+.plb-head{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:clamp(22px,4cqw,40px)}
+.plb .eyebrow{color:#8a6a3b}
+.plb h2{margin:.2rem 0 .3rem;font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,8cqw,3.6rem);letter-spacing:.14em;text-transform:uppercase;line-height:1.05;color:#1c1917}
+.plb .lede{margin:0;color:#5c5249;max-width:50ch}
+.plb-offer{margin:10px 0 0;display:inline-block;padding:8px 18px;border-radius:999px;background:#d4534f;color:#fff;font:700 .74rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.pl-grid{display:grid;gap:18px;max-width:1080px;margin:0 auto;align-items:stretch}
+@container (min-width:760px){.pl-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
+.plc{position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 24px 24px;border-radius:26px;background:#fff;border:1px solid #e9e1d3;box-shadow:0 18px 40px -26px rgba(47,42,94,.4)}
+.plc.hot{background:#2f2a5e;color:#fff;border-color:#2f2a5e;box-shadow:0 26px 50px -22px rgba(47,42,94,.8)}
+.plc-bd{position:absolute;top:-12px;left:24px;background:#f2b83b;color:#1a1305;font:700 .64rem var(--body);letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.plc-n{font:700 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:#8a6a3b}
+.plc.hot .plc-n{color:#f2b83b}
+.plc-t{margin:0;font-family:var(--display);font-weight:500;font-size:2rem;letter-spacing:.04em}
+.plc-g{margin:0;color:#6b5f54;font-size:.95rem}
+.plc.hot .plc-g{color:#cfcbea}
+.plc-p{display:flex;align-items:baseline;gap:12px;margin-top:10px}
+.plc-p b{font-family:var(--display);font-weight:500;font-size:3.4rem;line-height:1}
+.plc-p s{font-size:1.2rem;color:#9a8f83}
+.plc.hot .plc-p s{color:#a9a5c9}
+.plc-o{margin:0 0 6px;font:700 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:#d4534f}
+.plc.hot .plc-o{color:#f2b83b}
+.plc-l{list-style:none;margin:8px 0 18px;padding:0;display:grid;gap:10px;flex:1}
+.plc-l li{display:flex;gap:10px;line-height:1.45;font-size:.95rem}
+.plc-l li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#1f7a63 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.plc-b{border:0;border-radius:999px;padding:15px 22px;background:#1c1917;color:#fff;font:700 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.plc.hot .plc-b{background:#f2b83b;color:#1a1305}
+.plc-b:hover{transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(0,0,0,.5)}
+.plc-b:focus-visible,.pl-foot .lk:focus-visible{outline:3px solid #d4534f;outline-offset:3px}
+.pl-foot{text-align:center;margin:26px 0 0;color:#5c5249}
+.pl-foot .lk{border:0;background:none;padding:0;color:#2f2a5e;font:700 inherit;text-decoration:underline;cursor:pointer}
+/* registration form */
+.plf{position:fixed;z-index:62;top:0;height:100%;background:rgba(20,18,40,.55);backdrop-filter:blur(6px);display:grid;place-items:center;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;container-type:inline-size}
+.plf.on{visibility:visible;opacity:1;transition-delay:0s}
+.plf-in{position:relative;width:min(480px,100%);max-height:100%;overflow:auto;background:#fff;color:#1c1917;border-radius:26px;padding:28px 24px 26px;margin:0 8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+@container (max-width:520px){.plf-in{border-radius:26px 26px 0 0;margin:0;align-self:end;width:100%;max-height:94%}.plf{place-items:end center}}
+.plf .nb{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:5px 5px 12px #dcdce2,-5px -5px 12px #fff;font-size:1.3rem;cursor:pointer}
+.plf-eye{font:700 .68rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:#d4534f}
+.plf h3{margin:.2rem 40px .8rem 0;font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.15}
+.plf-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.plf-sum div{background:#f4f1ea;border-radius:16px;padding:12px 14px}
+.plf-sum small{display:block;font:700 .6rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:#7a6e63}
+.plf-sum b{font-family:var(--display);font-weight:500;font-size:1.5rem}
+.plf-inc{margin:0 0 14px;font-size:.88rem;line-height:1.5;color:#5c5249}
+.plf .fg{margin-bottom:12px}
+.plf label{display:block;font:700 .66rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#4a423a;margin-bottom:5px}
+.plf input,.plf select{width:100%;border:1.5px solid #ddd5c6;border-radius:14px;background:#fff;color:#1c1917;font:500 1rem var(--body);padding:13px 14px}
+.plf input:focus,.plf select:focus{outline:none;border-color:#2f2a5e;box-shadow:0 0 0 3px rgba(47,42,94,.15)}
+.plf-msg{margin:4px 0 8px;padding:12px 14px;border-radius:14px;background:#fff6e0;color:#5b4310;font-size:.88rem;line-height:1.45}
+.plf-err{margin:0 0 8px;color:#b3261e;font-weight:600;font-size:.9rem;min-height:1.2em}
+.plf-go{display:block;width:100%;border:0;border-radius:999px;background:#2f2a5e;color:#fff;text-align:center;text-decoration:none;font:700 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;cursor:pointer;margin-top:8px}
+.plf-go.wa{background:#1f7a63}
+.plf-go.ghost{background:transparent;color:#2f2a5e;border:1.5px solid #2f2a5e}
+.plf-go:focus-visible{outline:3px solid #d4534f;outline-offset:3px}
+.plf-done{text-align:center}
+.plf-done p{line-height:1.55;color:#4a423a;font-size:.95rem}
+.plf-ok{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#1f7a63;color:#fff;font-size:1.6rem}
+.plf-done h3{margin-right:0}
+/* ===== Member area ===== */
+.mb{position:fixed;z-index:64;top:0;height:100%;background:rgba(20,18,40,.55);backdrop-filter:blur(6px);display:flex;justify-content:center;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;container-type:inline-size}
+.mb.on{visibility:visible;opacity:1;transition-delay:0s}
+.mb button,.mb input{font-family:inherit}
+.mb-wrap{position:relative;display:flex;flex-direction:column;width:min(520px,100%);height:100%;background:#f3f5f9;color:#14183a;font-family:var(--body);overflow:hidden;transform:translateY(20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mb.on .mb-wrap{transform:none}
+@container (min-width:600px){.mb-wrap{height:calc(100% - 32px);margin-top:16px;border-radius:30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}}
+.mb-top{flex:none;display:flex;align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) 20px 8px}
+.mb-top .nb{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(20,24,58,.12);font-size:1.3rem;cursor:pointer;color:#14183a}
+.mb-top h2{flex:1;margin:0;font-family:var(--head,"Quicksand",system-ui,sans-serif);font-weight:700;font-size:1.9rem;letter-spacing:-.01em}
+.mb-av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f2b83b;color:#1a1305;font-weight:800;font-size:1.1rem}
+.mb-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 24px}
+.mb-tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e5e8f0;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+.mb-tabs[hidden]{display:none}
+.mb-tabs button{display:grid;justify-items:center;gap:3px;border:0;background:none;color:#8a90a8;font:600 .72rem var(--body);padding:6px 2px;cursor:pointer;border-radius:14px}
+.mb-tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mb-tabs button[aria-current="page"]{color:#2f2a5e}
+.mb button:focus-visible,.mb input:focus-visible{outline:3px solid #d4534f;outline-offset:2px}
+.mcard{position:relative;aspect-ratio:1.586;border-radius:22px;padding:20px 22px;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(110deg,#1d1946 0,#2f2a5e 46%,rgba(47,42,94,.35) 100%),url(img/books/11.jpg) right 30%/cover,#2f2a5e;box-shadow:0 22px 40px -20px rgba(47,42,94,.8)}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(212,83,79,.55));pointer-events:none}
+.mcard>*{position:relative;z-index:1}
+.mc-top{display:flex;justify-content:space-between;align-items:center}
+.mc-brand{font-family:var(--head,"Quicksand",system-ui,sans-serif);font-weight:700;font-size:1.9rem;letter-spacing:-.01em}
+.mc-tier{font:700 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.mc-mid{display:flex;align-items:center;gap:14px}
+.mc-chip{width:46px}
+.mc-nfc{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;opacity:.9}
+.mc-num{font:600 clamp(1rem,5.2cqw,1.35rem) ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}
+.mc-bot{display:flex;align-items:flex-end;gap:18px}
+.mc-bot small{display:block;font:600 .56rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.mc-bot b{font:700 .86rem var(--body);letter-spacing:.04em;text-transform:uppercase}
+.mc-pts{margin-left:auto;text-align:right}
+.mc-pts b{display:block;font-family:var(--head,"Quicksand",system-ui,sans-serif);font-size:1.7rem;line-height:1;text-transform:none}
+.mpts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:16px 18px;border-radius:20px;background:#fff}
+.mpts small{display:block;color:#6b7194;font-size:.85rem}
+.mpts b{font-family:var(--head,"Quicksand",system-ui,sans-serif);font-size:2.2rem;letter-spacing:-.02em}
+.mst{font:700 .62rem var(--body);letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:#fff1d1;color:#7a5600;text-align:center}
+.mid{margin:10px 2px 0;font-size:.82rem;color:#5d6385;line-height:1.45}
+.mid b{color:#14183a;letter-spacing:.06em}
+.macts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.macts button{display:grid;justify-items:center;gap:3px;padding:16px 6px 14px;border:0;border-radius:18px;background:#e8ecf6;color:#14183a;cursor:pointer}
+.macts svg{width:28px;height:28px;fill:none;stroke:#2f2a5e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.macts b{font-size:.92rem}
+.macts small{color:#6b7194;font-size:.76rem}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}
+.mh h3{margin:0;font-family:var(--head,"Quicksand",system-ui,sans-serif);font-weight:700;font-size:1.2rem}
+.mh span{color:#6b7194;font-size:.85rem;font-weight:600}
+.mlog{list-style:none;margin:0;padding:6px 14px;background:#fff;border-radius:20px}
+.mlog li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f6}
+.mlog li:last-child{border:0}
+.mlg{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#eef1f8;flex:none}
+.mlg svg{width:20px;height:20px;fill:none;stroke:#2f2a5e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mlog div{flex:1;min-width:0}
+.mlog b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlog small{color:#7a809f;font-size:.8rem}
+.mlog em{font-style:normal;font-weight:700;color:#1f7a63}
+.mnote{margin:6px 2px 0;font-size:.82rem;line-height:1.5;color:#5d6385}
+.mlo{display:block;margin:18px auto 0;border:0;background:none;color:#8a90a8;font:600 .85rem var(--body);text-decoration:underline;cursor:pointer}
+.mbtn{border:0;border-radius:999px;background:#2f2a5e;color:#fff;font:700 .74rem var(--body);letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;cursor:pointer}
+.mbtn.wide{display:block;width:100%;margin-top:14px;padding:16px}
+.mbtn.sm{padding:9px 16px;font-size:.68rem}
+.mbtn.ghost{background:#e8ecf6;color:#2f2a5e}
+.mbtn.alt{background:#d4534f}
+.mbtn.danger{color:#b3261e}
+.mbtn:disabled{opacity:.45;cursor:not-allowed}
+.mempty{display:grid;justify-items:center;gap:8px;text-align:center;padding:34px 20px;background:#fff;border-radius:22px;color:#5d6385}
+.mempty svg{width:40px;height:40px;fill:none;stroke:#d4534f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mempty b{color:#14183a;font-size:1.05rem}
+.mfav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mf{position:relative}
+.mf-o{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:18px;padding:0 0 12px;cursor:pointer;overflow:hidden;color:inherit}
+.mf-i{display:block;aspect-ratio:1;background:#eef1f8}
+.mf-i img{width:100%;height:100%;object-fit:cover;display:block}
+.mf-o b{display:block;padding:10px 12px 0;font-size:.9rem;line-height:1.25}
+.mf-o small{display:block;padding:2px 12px 0;color:#7a809f;font-size:.74rem}
+.mf-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.mf-x svg{width:20px;height:20px;fill:#d4534f;stroke:#d4534f;stroke-width:1.5}
+.mls{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mls button{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:18px;padding:14px 16px 18px;cursor:pointer;color:inherit;overflow:hidden}
+.mls .ml-i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#eef1f8;flex:none}
+.mls svg{width:22px;height:22px;fill:none;stroke:#2f2a5e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mls b{display:block}.mls small{color:#7a809f;font-size:.8rem}
+.mls i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:#1f7a63}
+.mlab{display:block;margin-top:12px;font:700 .66rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#4a5072}
+.mb input{width:100%;margin-top:5px;border:1.5px solid #d8dcea;border-radius:14px;background:#fff;color:#14183a;font:500 1rem var(--body);padding:13px 14px}
+.mb input:focus{outline:none;border-color:#2f2a5e;box-shadow:0 0 0 3px rgba(47,42,94,.15)}
+.mpick{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;max-height:44vh;overflow-y:auto}
+.mpick button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:14px;padding:11px 14px;cursor:pointer;color:inherit}
+.mpick em{margin-left:auto;display:inline-flex}.mpick em svg{width:16px;height:16px;fill:#d4534f;stroke:#d4534f}
+.mck{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #c5cadd;background:#fff;color:transparent;font-weight:800;font-size:.85rem;cursor:pointer;padding:0}
+.mpick .on .mck,.mtodo .done .mck{background:#1f7a63;border-color:#1f7a63;color:#fff}
+.mlt{margin:6px 0 8px;font-family:var(--head,"Quicksand",system-ui,sans-serif);font-size:1.6rem}
+.mbar{height:8px;border-radius:99px;background:#dfe3f0;overflow:hidden}
+.mbar i{display:block;height:100%;background:#1f7a63;transition:width .3s}
+.mah{margin:18px 0 8px;font:700 .68rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:#6b7194}
+.mtodo{list-style:none;margin:0;padding:4px 14px;background:#fff;border-radius:18px}
+.mtodo li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eef0f6}
+.mtodo li:last-child{border:0}
+.mtodo li>div{flex:1;min-width:0}
+.mtodo b{display:block;font-size:.95rem}
+.mtodo small{display:block;color:#7a809f;font-size:.76rem;line-height:1.35}
+.mtodo .fr{color:#9a8f83}
+.mtodo .done b{text-decoration:line-through;color:#8a90a8}
+.mpr{font-weight:700;font-size:.9rem;color:#1f7a63;text-align:right;line-height:1.1}
+.mpr em{display:block;font:600 .62rem var(--body);font-style:normal;color:#7a809f}
+.mdel{border:0;background:none;color:#9aa0ba;font-size:1.3rem;cursor:pointer;padding:4px 6px}
+.madd{display:flex;gap:8px;margin-top:14px}
+.madd input{margin:0;flex:1}
+.mbk{margin-top:18px;padding:16px 18px;border-radius:20px;background:#fff}
+.mbk h4{margin:0 0 8px;font:700 .68rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#6b7194}
+.mbest{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.mbest b{font-family:var(--head,"Quicksand",system-ui,sans-serif);font-size:2rem;color:#1f7a63}
+.mbest span{color:#5d6385;font-size:.85rem}
+.mbk ul{list-style:none;margin:0 0 8px;padding:0}
+.mbk li{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid #eef0f6}
+.mbk li span{flex:1}.mbk li small{color:#7a809f;font-size:.74rem}
+.mbk>small{color:#8a90a8;font-size:.74rem}
+.mrow{display:flex;gap:10px;margin-top:16px}.mrow .mbtn{flex:1}
+.mchips{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 4px;padding:0 20px 6px;scrollbar-width:none}
+.mchips::-webkit-scrollbar{display:none}
+.mchips button{flex:none;border:0;border-radius:999px;background:#e8ecf6;color:#2f2a5e;font:700 .72rem var(--body);padding:9px 14px;cursor:pointer}
+.mchips button.on{background:#2f2a5e;color:#fff}
+.mprod{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.mprod li{background:#fff;border-radius:18px;padding:14px 14px 12px}
+.mp-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.mp-h b{font-size:1rem}.mp-h small{color:#7a809f;flex:1}
+.mp-add{border:0;border-radius:999px;background:#e8ecf6;color:#2f2a5e;font:700 .66rem var(--body);padding:7px 12px;cursor:pointer}
+.mp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mp-g span{display:grid;gap:2px;text-align:center;padding:8px 2px;border-radius:12px;background:#f3f5f9}
+.mp-g small{font-size:.58rem;color:#7a809f;line-height:1.15}
+.mp-g b{font-size:.95rem}
+.mp-g .lo{background:#dff3ea}.mp-g .lo b{color:#1f7a63}
+.mp-s{display:block;margin-top:8px;color:#1f7a63;font-weight:600;font-size:.78rem}
+.merr{color:#b3261e;font-weight:600;font-size:.88rem;min-height:1.2em;margin:8px 0 0}
+.mor{text-align:center;color:#7a809f;margin:20px 0 0;font-size:.85rem}
+/* recipes: save to favourites */
+#rmFav svg{fill:none}
+#rmFav.on{background:#d4534f;border-color:#d4534f;color:#fff}
+#rmFav.on svg{fill:currentColor}
+.rc.isfav{position:relative}
+.rc.isfav::after{content:"";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4534f'%3E%3Cpath d='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.400 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+html.dm-open .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+</style>
 <style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000}</style>
 </head>
 <body>
@@ -1313,7 +1656,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
 <section class="hx" id="hx" aria-roledescription="carousel" aria-label="Signature dishes">
   <header class="hx-top" id="top">
     <a class="hx-logo" href="#home" aria-label="Chikafu home"><img src="img/hero/logo.png" alt="Chikafu" width="900" height="185"></a>
-    <nav class="hx-nav" aria-label="Quick links"><a href="#recipes">Recipes</a><a href="#drinks">Drinks</a><a href="#wines">Wines</a><a href="#directory">Chefs</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
+    <nav class="hx-nav" aria-label="Quick links"><a href="#recipes">Recipes</a><a href="#drinks">Drinks</a><a href="#wines">Wines</a><a href="#books">Books</a><a href="#pricing">Plans</a><a href="#directory">Chefs</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
   </header>
   <div class="hx-main">
     <div class="hx-copy" id="hxCopy">
@@ -1381,7 +1724,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
   <div class="dx" id="dx" aria-roledescription="carousel" aria-label="Signature mocktails">
     <header class="hx-top">
       <a class="hx-logo" href="#home" aria-label="Chikafu home"><img src="img/hero/logo.png" alt="Chikafu" width="900" height="185"></a>
-      <nav class="hx-nav" aria-label="Quick links"><a href="#recipes">Recipes</a><a href="#drinks" aria-current="page">Drinks</a><a href="#wines">Wines</a><a href="#directory">Chefs</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
+      <nav class="hx-nav" aria-label="Quick links"><a href="#recipes">Recipes</a><a href="#drinks" aria-current="page">Drinks</a><a href="#wines">Wines</a><a href="#books">Books</a><a href="#pricing">Plans</a><a href="#directory">Chefs</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
     </header>
     <div class="dx-main">
       <div class="hx-copy dx-copy" id="dxCopy">
@@ -1419,7 +1762,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
   <div class="wx" id="wx" aria-roledescription="carousel" aria-label="Signature wines">
     <header class="hx-top">
       <a class="hx-logo" href="#home" aria-label="Chikafu home"><img src="img/hero/logo.png" alt="Chikafu" width="900" height="185"></a>
-      <nav class="hx-nav" aria-label="Quick links"><a href="#recipes">Recipes</a><a href="#drinks">Drinks</a><a href="#wines" aria-current="page">Wines</a><a href="#directory">Chefs</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
+      <nav class="hx-nav" aria-label="Quick links"><a href="#recipes">Recipes</a><a href="#drinks">Drinks</a><a href="#wines" aria-current="page">Wines</a><a href="#books">Books</a><a href="#pricing">Plans</a><a href="#directory">Chefs</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
     </header>
     <div class="wx-main">
       <div class="hx-copy wx-copy" id="wxCopy">
@@ -1511,15 +1854,30 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
   </div>
 </section>
 
-<section class="books slide" id="books" data-name="Books" aria-labelledby="bkh">
-  <div class="inner wrap">
-    <div class="bk-head" data-r>
-      <svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>
-      <h2 id="bkh">Books</h2>
-      <p>Written by Chef Carl Joshua Ncube. Order a copy and we will be in touch.</p>
+<section class="bxs slide" id="books" data-name="Books" aria-labelledby="bxh">
+  <div class="bxb" id="bxb">
+    <div class="bxb-head">
+      <span class="eyebrow">CHIKAFU · Books by Carl Joshua Ncube</span>
+      <h2 id="bxh">Books</h2>
+      <p class="lede" id="bxLede"></p>
+      <label class="srch" for="bxSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="bxSearch" type="search" placeholder="Search books or topics" autocomplete="off"></label>
+      <p class="count" id="bxCount" aria-live="polite"></p>
+      <div class="rchips" id="bxChips" role="group" aria-label="Book chapters"></div>
     </div>
-    <div class="hnav" role="group" aria-label="books carousel controls"><button type="button" class="hprev" data-for="bkgrid" aria-label="Previous books">←</button><button type="button" class="hnext" data-for="bkgrid" aria-label="Next books">→</button></div>
-    <div class="bk-grid hrow" id="bkgrid" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Books"></div>
+    <div id="bxCats"></div>
+    <aside class="bxjoin"><div><b>Books with your membership</b><span>Table members choose one book. Feast members receive every book, including the 2027 titles.</span></div><button type="button" id="bxJoin">See plans</button></aside>
+  </div>
+</section>
+<section class="pln slide" id="pricing" data-name="Plans" aria-labelledby="plh">
+  <div class="plb">
+    <div class="plb-head">
+      <span class="eyebrow">CHIKAFU · Membership</span>
+      <h2 id="plh">Plans</h2>
+      <p class="lede">Choose the plan that fits. Every member gets a membership card with points, favourite recipes, shopping lists and a price comparison.</p>
+      <p class="plb-offer" id="plOffer"></p>
+    </div>
+    <div class="pl-grid" id="plGrid"></div>
+    <p class="pl-foot">Already registered? <button type="button" class="lk" id="plSign">Open your member card</button></p>
   </div>
 </section>
 
@@ -1567,7 +1925,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
     <button type="button" class="fm-b" id="fmX" aria-label="Fold menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button type="button" class="fm-b" id="fmChev" aria-label="Show labels" aria-expanded="false" aria-controls="fm"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
   </div>
-  <a class="fm-prof" href="#contact" title="Say hello"><span class="fm-av">G</span><span class="fm-tx"><b>Guest</b><small>Say hello to Chikafu</small></span></a>
+  <button type="button" class="fm-prof" id="fmProf" title="Sign in or join"><span class="fm-av">G</span><span class="fm-tx"><b>Guest</b><small>Sign in or join</small></span></button>
   <div class="fm-hr"></div>
   <a class="fm-it" href="#home" data-t="home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span class="fm-tx"><b>Home</b><small data-live="home">Signature dishes</small></span></a>
   <a class="fm-it" href="#recipes" data-t="recipes" title="Recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg><span class="fm-tx"><b>Recipes</b><small data-live="recipes">Volume 2</small></span></a>
@@ -1578,6 +1936,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
   <a class="fm-it" href="#vegan" data-t="vegan" title="Vegan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-6 9-8"/></svg><span class="fm-tx"><b>Vegan</b><small>Series coming soon</small></span></a>
   <a class="fm-it" href="#ambassador" data-t="ambassador" title="Ambassador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.4 5 5.4.7-4 3.8 1 5.4L12 15.8 7.2 18.4l1-5.4-4-3.8 5.4-.7z"/></svg><span class="fm-tx"><b>Ambassador</b><small>Brand ambassadors</small></span></a>
   <a class="fm-it" href="#books" data-t="books" title="Books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg><span class="fm-tx"><b>Books</b><small data-live="books">By Chef Carl</small></span></a>
+  <a class="fm-it" href="#pricing" data-t="pricing" title="Plans"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span class="fm-tx"><b>Plans</b><small>From free</small></span></a>
   <a class="fm-it" href="#articles" data-t="articles" title="Articles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13.5H6z"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg><span class="fm-tx"><b>Articles</b><small data-live="articles">Read more</small></span></a>
   <div class="fm-gap"></div>
   <div class="fm-hr"></div>
@@ -1632,7 +1991,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
         <span class="rm-cat" id="rmCat"></span>
         <h2 class="rm-name" id="rmName"></h2>
         <div class="rm-chips"><span><b>Time</b><i id="rmTime" style="font-style:normal"></i></span><span><b>Calories</b><i id="rmCal" style="font-style:normal"></i></span></div>
-        <div class="rm-dl" role="group" aria-label="Save this recipe card"><button type="button" id="dlJpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download JPG</span></button><button type="button" id="dlPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download PDF</span></button></div>
+        <div class="rm-dl" role="group" aria-label="Save this recipe card"><button type="button" id="dlJpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download JPG</span></button><button type="button" id="dlPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download PDF</span></button><button type="button" id="rmFav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span>Save to favourites</span></button></div>
       </div>
     </div>
     <section class="rm-sheet" id="shIng" aria-labelledby="hIng" inert>
@@ -1710,6 +2069,78 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
     <button type="button" id="wkTabPai" aria-expanded="false" aria-controls="wkPai">Pairings</button>
     <button type="button" id="wkTabSer" aria-expanded="false" aria-controls="wkSer">Serving</button>
   </nav>
+</div>
+
+<div class="bxm" id="bxm" role="dialog" aria-modal="true" aria-labelledby="bxmName">
+  <div class="bxm-top">
+    <button type="button" class="nb" id="bxmX" aria-label="Close book">×</button>
+    <span class="bxm-ct" id="bxmCt"></span>
+    <div class="bxm-nav">
+      <button type="button" class="nb" id="bxmPrev" aria-label="Previous book"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <button type="button" class="nb" id="bxmNext" aria-label="Next book"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="bxm-stage" id="bxmStage">
+    <div class="bxm-img"><div class="bxm-cvw" id="bxmCv"></div></div>
+    <div class="bxm-txt">
+      <span class="bxm-cat" id="bxmCat"></span>
+      <h2 class="bxm-name" id="bxmName"></h2>
+      <p class="bxm-tag" id="bxmTag"></p>
+      <button type="button" class="bxm-cta" id="bxmBook">Order this book</button>
+    </div>
+  </div>
+  <section class="bxm-sheet" id="bxSyn" aria-labelledby="bxhS" inert><div class="bxm-grab" aria-hidden="true"></div><h3 id="bxhS"><small>About the book</small>Synopsis</h3><div class="bxm-sc sty" tabindex="0"><div id="bxmSynT"></div><ul class="fx" id="bxmFacts"></ul></div></section>
+  <section class="bxm-sheet" id="bxPri" aria-labelledby="bxhP" inert><div class="bxm-grab" aria-hidden="true"></div><h3 id="bxhP"><small>One copy</small>Price</h3><div class="bxm-sc" tabindex="0">
+    <div class="pc"><b id="bxmP"></b><small>per copy</small></div>
+    <ul class="pl"><li><b>Table members</b><span>Choose one book as part of the plan.</span></li><li><b>Feast members</b><span>Receive every one of Carl's books, including the titles coming in 2027.</span></li></ul>
+    <a class="lnk" id="bxmPlans" href="#pricing">See membership plans</a></div></section>
+  <section class="bxm-sheet" id="bxPay" aria-labelledby="bxhY" inert><div class="bxm-grab" aria-hidden="true"></div><h3 id="bxhY"><small>How to order</small>Payment</h3><div class="bxm-sc" tabindex="0">
+    <ol class="steps"><li><span>Tap <b>Order on WhatsApp</b>. A message with the book title and price opens to our admin on <b>+263 77 428 0811</b>.</span></li><li><span>The admin replies with the payment instructions.</span></li><li><span>Pay, then send your proof of payment in the same chat.</span></li><li><span>Once payment is confirmed you receive the book.</span></li></ol>
+    <a class="lnk wa" id="bxmWa" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></div></section>
+  <nav class="bxm-bar" aria-label="Book sections">
+    <button type="button" id="bxTabSyn" aria-expanded="false" aria-controls="bxSyn">Synopsis</button>
+    <button type="button" id="bxTabPri" aria-expanded="false" aria-controls="bxPri">Price</button>
+    <button type="button" id="bxTabPay" aria-expanded="false" aria-controls="bxPay">Payment</button>
+  </nav>
+</div>
+<div class="plf" id="plf" role="dialog" aria-modal="true" aria-labelledby="plfT">
+  <div class="plf-in">
+    <button type="button" class="nb plf-x" id="plfX" aria-label="Close">×</button>
+    <form id="plfForm" novalidate>
+      <span class="plf-eye" id="plfEye"></span>
+      <h3 id="plfT">Register</h3>
+      <div class="plf-sum"><div><small>Level</small><b id="plfLv"></b></div><div><small>Amount to pay</small><b id="plfAmt"></b></div></div>
+      <p class="plf-inc" id="plfInc"></p>
+      <div class="fg"><label for="plfName">Name</label><input id="plfName" autocomplete="given-name" maxlength="40"></div>
+      <div class="fg"><label for="plfSur">Surname</label><input id="plfSur" autocomplete="family-name" maxlength="40"></div>
+      <div class="fg"><label for="plfMail">Email</label><input id="plfMail" type="email" autocomplete="email" maxlength="80"></div>
+      <div class="fg"><label for="plfWa">WhatsApp number</label><input id="plfWa" type="tel" autocomplete="tel" placeholder="+263 77 123 4567" maxlength="24"></div>
+      <div class="fg" id="plfBookW" hidden><label for="plfBook">Choose your book</label><select id="plfBook"></select></div>
+      <p class="plf-msg">You will receive a confirmation from the admin when you submit this correct information.</p>
+      <p class="plf-err" id="plfErr" role="alert"></p>
+      <button type="submit" class="plf-go" id="plfGo">Send on WhatsApp</button>
+    </form>
+    <div class="plf-done" id="plfDone" hidden>
+      <span class="plf-ok" aria-hidden="true">✓</span>
+      <h3>Thank you, <span id="plfWho"></span></h3>
+      <p>Your details are ready to send to the admin on WhatsApp (<b>+263 77 428 0811</b>). If WhatsApp did not open, tap the green button.</p>
+      <p>You will receive a confirmation from the admin when you submit this correct information.</p>
+      <a class="plf-go wa" id="plfWaLink" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+      <button type="button" class="plf-go ghost" id="plfCard">Open my member card</button>
+    </div>
+  </div>
+</div>
+<div class="mb" id="mb" role="dialog" aria-modal="true" aria-labelledby="mbT">
+  <div class="mb-wrap">
+    <header class="mb-top"><button type="button" class="nb" id="mbX" aria-label="Close member card">×</button><h2 id="mbT">My card</h2><span class="mb-av" id="mbAv" aria-hidden="true">G</span></header>
+    <div class="mb-body" id="mbBody"></div>
+    <nav class="mb-tabs" id="mbTabs" aria-label="Member area">
+      <button type="button" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Card</button>
+      <button type="button" data-v="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Favourites</button>
+      <button type="button" data-v="lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Lists</button>
+      <button type="button" data-v="price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.2"/></svg>Prices</button>
+    </nav>
+  </div>
 </div>
 
 <div class="reader" id="reader" role="dialog" aria-label="Article"></div>
@@ -2810,7 +3241,7 @@ function goTo(t,instant){
     try{set("recipes",(__N.rec||JSON.parse($("#recdata").textContent).length)+" recipes")}catch(e){}
     try{set("directory",(__N.dir||JSON.parse($("#dirdata").textContent).length)+" chefs")}catch(e){}
     try{const n=cnt("#videos .vc");if(n)set("videos",n+" videos")}catch(e){}
-    try{const n=cnt("#bkgrid>*");if(n)set("books",n+" books")}catch(e){}
+    try{const n=cnt("#bxCats .bxc");if(n)set("books",n+" books")}catch(e){}
     try{const n=cnt("#articles .hrow>*");if(n)set("articles",n+" articles")}catch(e){}
     set("theme",R.dataset.theme==="light"?"Light menu":"Dark menu");
   }
@@ -2928,22 +3359,454 @@ $("#openDir").onclick=()=>setDirList(true);$("#backFeat").onclick=()=>setDirList
 addEventListener("keydown",e=>{if(e.key==="Escape"&&dirEl.classList.contains("show-list")&&SL[si]===dirEl&&!overlayOpen()){setDirList(false)}});
 showF(0);
 
-/* ---------- books ---------- */
+/* ---------- books: chapters + book card ---------- */
+window.CKWA={n:"263774280811",d:"+263 77 428 0811",url:t=>"https://wa.me/263774280811?text="+encodeURIComponent(t)};
 const BOOKS=[
- {img:"book2",tag:"Featured · Visit Kadoma, March–April issue",t:"Chikafu",sub:"An African food diary of a United Nations Special Ambassador for Gastronomy.",by:"Carl Joshua Ncube"},
- {img:"book1",tag:"Book",t:"Chikafu",sub:"The 100 recipe diary of a Zimbabwean celebrity chef.",by:"Carl Joshua Ncube"},
- {img:"book3",tag:"Edition",t:"Chikafu 2024",sub:"The 2024 edition of Chef Carl Joshua Ncube's Chikafu.",by:"Carl Joshua Ncube"},
- {img:"book4",tag:"Book",t:"Recipes",sub:"Recipes from Chef Carl Joshua Ncube's kitchen.",by:"Carl Joshua Ncube"},
- {img:"book5",tag:"Booklet",t:"How to Run a Gazebo Food Stall",sub:"A street food manifesto booklet for anyone cooking under a gazebo.",by:"Carl Joshua Ncube"}
+ {img:"book2",cat:"The Chikafu library",tag:"Featured · Visit Kadoma, March–April issue",t:"Chikafu",sub:"An African food diary of a United Nations Special Ambassador for Gastronomy.",by:"Carl Joshua Ncube",price:"$20",
+  syn:"Chikafu is the African food diary of Chef Carl Joshua Ncube, a United Nations Special Ambassador for Gastronomy.\n\nIt was featured in the Visit Kadoma magazine, March–April issue."},
+ {img:"book1",cat:"The Chikafu library",tag:"Book",t:"Chikafu",sub:"The 100 recipe diary of a Zimbabwean celebrity chef.",by:"Carl Joshua Ncube",price:"$20",
+  syn:"One hundred recipes from Chef Carl Joshua Ncube, set down as a diary by a Zimbabwean celebrity chef.\n\nCook your way through the dishes, one entry at a time."},
+ {img:"book3",cat:"The Chikafu library",tag:"Edition",t:"Chikafu 2024",sub:"The 2024 edition of Chef Carl Joshua Ncube's Chikafu.",by:"Carl Joshua Ncube",price:"$20",
+  syn:"The 2024 edition of Chikafu, Chef Carl Joshua Ncube's food diary, with the recipes and stories of that year."},
+ {img:"book4",cat:"The Chikafu library",tag:"Book",t:"Recipes",sub:"Recipes from Chef Carl Joshua Ncube's kitchen.",by:"Carl Joshua Ncube",price:"$20",
+  syn:"A collection of recipes straight from Chef Carl Joshua Ncube's kitchen, written to be cooked at home."},
+ {img:"book5",cat:"The Chikafu library",tag:"Booklet",t:"How to Run a Gazebo Food Stall",sub:"A street food manifesto booklet for anyone cooking under a gazebo.",by:"Carl Joshua Ncube",price:"$10",
+  syn:"A street food manifesto in booklet form, for anyone who wants to cook and sell food under a gazebo.\n\nStraight talk from Chef Carl Joshua Ncube on running a small food stall."},
+ {img:"img/books/01.jpg",cat:"Recipe collections",tag:"Cookbook",t:"Two at the Table",sub:"Recipes for two, from a kitchen where cooking is a shared language.",by:"Carl Joshua Ncube",price:"$15",cv:["two at the","TABLE"],
+  syn:"Cooking for two is its own craft. This collection scales every dish to a pair: slow breakfasts, quick weeknight suppers, a proper date-night menu and the plates that taste better with someone across the table.\n\nChef Carl adds notes on pacing, portions and cooking side by side without getting in each other's way."},
+ {img:"img/books/02.jpg",cat:"Recipe collections",tag:"Best seller",t:"January Recipes",sub:"Cabbage, fresh starts and the best of the new year's harvest.",by:"Carl Joshua Ncube",price:"$12",
+  syn:"A January collection built around what is fresh at the start of the year, with cabbage at its best, plus greens and the first of the rainy-season harvest.\n\nSimple, filling dishes to start the year well, from Chef Carl Joshua Ncube."},
+ {img:"img/books/03.jpg",cat:"Recipe collections",tag:"Zero-proof",t:"The Coolest Mocktails",sub:"Refined recipes without alcohol for home & bar.",by:"Carl Joshua Ncube",price:"$15",
+  syn:"Refined, alcohol-free recipes for home and bar: layered mocktails, sparkling coolers and zero-proof takes on wines and cocktails.\n\nEach recipe is built for balance, so the drink feels like an occasion without the alcohol."},
+ {img:"img/books/04.jpg",cat:"Recipe collections",tag:"Cookbook",t:"Sunday Best",sub:"Dressed-up feasts for family lunches and long afternoons.",by:"Carl Joshua Ncube",price:"$15",cv:["sunday","BEST"],
+  syn:"The Sunday lunch, done properly. Roasts, stews, generous sides and a pudding to finish, with menus that let the cook enjoy the table too.\n\nChef Carl's chapter notes cover timing, serving and the small touches that turn a family meal into an occasion."},
+ {img:"img/books/08.jpg",cat:"Recipe collections",tag:"Vegetable-led",t:"Roots & Greens",sub:"Vegetable-forward cooking, from the ground up.",by:"Carl Joshua Ncube",price:"$15",cv:["roots &","GREENS"],
+  syn:"Carrots, beets, leaves and everything that grows near the soil. Vegetable-led dishes with big flavour: roasted, charred, pickled and simmered.\n\nLearn to buy well, cook each vegetable at its best and let the plate speak for itself."},
+ {img:"img/books/11.jpg",cat:"Recipe collections",tag:"Technique",t:"A Pinch of Salt",sub:"The book of seasoning, brines and balance.",by:"Carl Joshua Ncube",price:"$15",cv:["a pinch of","SALT"],
+  syn:"Salt is where good cooking begins. This book looks at when and how to season, with brines, cures and finishing salts.\n\nIt also shows how acid, heat and sweetness balance the plate, so every dish tastes finished."},
+ {img:"img/books/12.jpg",cat:"Recipe collections",tag:"Slow cooking",t:"The Night Kitchen",sub:"Slow braises, deep broths and one-pot comfort.",by:"Carl Joshua Ncube",price:"$15",cv:["the night","KITCHEN"],
+  syn:"Recipes for the quiet hours: slow braises, smoky stews, long-simmered broths and one-pot suppers that look after themselves.\n\nA calm, after-hours collection for cooks who like the pot on low and the house smelling good."},
+ {img:"img/books/05.jpg",cat:"The chef's craft",tag:"Plating",t:"The Art of the Plate",sub:"Restaurant finish at home: balance, colour and height.",by:"Carl Joshua Ncube",price:"$15",cv:["the art of","THE PLATE"],
+  syn:"How a plate is built. Chef Carl walks through balance, colour, texture and height, from the first spoon of sauce to the final garnish.\n\nEvery chapter pairs a plating idea with a recipe you can cook and serve the same evening."},
+ {img:"img/books/06.jpg",cat:"The chef's craft",tag:"Knife skills",t:"The Sharp Edge",sub:"Knife skills and the discipline of the kitchen.",by:"Carl Joshua Ncube",price:"$15",cv:["the sharp","EDGE"],
+  syn:"Everything starts with the knife. Choosing one, holding it, cutting safely and cutting fast, from the basic dice to the finest slice.\n\nRecipes in each chapter put the new cut to work, so the skill sticks."},
+ {img:"img/books/07.jpg",cat:"The chef's craft",tag:"Foundations",t:"Steady Hands",sub:"Mise en place, stocks, sauces and the patience behind them.",by:"Carl Joshua Ncube",price:"$15",cv:["steady","HANDS"],
+  syn:"The foundations professional kitchens rely on: mise en place, stocks, mother sauces, doughs and doing things in the right order.\n\nCalm, clear lessons that make every other recipe easier."},
+ {img:"img/books/09.jpg",cat:"The chef's craft",tag:"Notebook",t:"A Chef's Notebook",sub:"Tools, routines and notes from the working kitchen.",by:"Carl Joshua Ncube",price:"$15",cv:["a chef's","NOTEBOOK"],
+  syn:"A working chef's notebook on craft: sharpening and caring for tools, daily routines and the habits that keep a kitchen running.\n\nShort recipes sit in the margins, written the way they are scribbled on the line."},
+ {img:"img/books/10.jpg",cat:"The chef's craft",tag:"Signature dishes",t:"The Chef's Table",sub:"Signature dishes and menus from the chef's own table.",by:"Carl Joshua Ncube",price:"$15",cv:["the chef's","TABLE"],
+  syn:"The dishes Chef Carl cooks when the guests are friends. Signature plates, multi-course menus and the stories behind them.\n\nDesigned to be cooked in a home kitchen, with a running order for each menu."}
 ];
-cmsApply("books",BOOKS);
-const bkgrid=$("#bkgrid");
-BOOKS.forEach((b,i)=>{
-  const el=document.createElement("article");el.className="bk"+(b.feat?" feat":"");
-  el.innerHTML=`<div class="cv"><img src="${IMGSRC(b.img)}" alt="Cover of ${b.t}" loading="lazy"></div><div class="tx"><small>${b.tag}</small><h3>${b.t}</h3><p class="sub">${b.sub}</p><p class="by">By ${b.by}</p><button class="pill" type="button">Order</button></div>`;
-  el.querySelector(".pill").onclick=()=>{$("#ct").value="Order a book";$("#cm").value=`I would like to order: ${b.t}${b.t==="Chikafu"?" ("+b.sub.replace(/\.$/,"")+")":""}.`;goTo("contact")};
-  bkgrid.appendChild(el);
-});
+(function(){
+  cmsApply("books",BOOKS);
+  const BK=BOOKS;
+  BK.forEach(b=>{b.cat=b.cat||"Recipe collections";b.syn=b.syn||b.sub||"";b.price=b.price||"";b.by=b.by||"Carl Joshua Ncube";b.cv=Array.isArray(b.cv)?b.cv.filter(Boolean):[];b.sub=b.sub||"";b.tag=b.tag||"Book"});
+  const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const src=(b,t)=>{const v=IMGSRC(b.img||"");return t&&/^img\/books\/\d+\.jpg$/.test(v)?v.replace(/(\d+)\.jpg$/,"t$1.jpg"):v};
+  const mk=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  function cover(b,t){
+    const w=mk("span","bxcv"+(b.cv.length?" ov":""));
+    const im=mk("img");im.src=src(b,t);im.alt="";im.decoding="async";if(t)im.loading="lazy";w.appendChild(im);
+    if(b.cv.length){const o=mk("span","bxov");o.appendChild(mk("small","","CHIKAFU BOOKS"));
+      if(b.cv.length>1)o.appendChild(mk("i","",b.cv[0]));o.appendChild(mk("b","",b.cv[b.cv.length-1]));o.appendChild(mk("em","",b.by));w.appendChild(o)}
+    return w}
+  const CATS=[...new Set(BK.map(b=>b.cat))];
+  const wrap=$("#bxCats"),chipsEl=$("#bxChips"),count=$("#bxCount"),search=$("#bxSearch");
+  $("#bxLede").textContent=BK.length+" titles in "+CATS.length+" chapters. Slide through a chapter, then pick a cover for the synopsis, the price and how to order.";
+  let q="";
+  search.addEventListener("input",()=>{q=norm(search.value.trim());render()});
+  function render(){
+    wrap.replaceChildren();chipsEl.replaceChildren();let total=0;
+    CATS.forEach(cat=>{
+      const its=BK.map((b,i)=>[b,i]).filter(([b])=>b.cat===cat&&(!q||norm(b.t+" "+b.sub+" "+b.tag+" "+b.syn).includes(q)));
+      const chip=mk("button","",cat);chip.type="button";const cs=mk("small","",its.length);chip.appendChild(cs);chip.disabled=!its.length;
+      chip.onclick=()=>{const n=wrap.querySelector('[data-cat="'+cat.replace(/"/g,'\\"')+'"]');if(n)n.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"})};chipsEl.appendChild(chip);
+      if(!its.length)return;total+=its.length;
+      const sec=mk("div","rcat");sec.dataset.cat=cat;
+      const hd=mk("div","rcat-h");const h=mk("h3","",cat);h.appendChild(mk("small","",its.length));
+      const ar=mk("div","arrows");const bp=mk("button","","←"),bn=mk("button","","→");bp.type=bn.type="button";
+      bp.setAttribute("aria-label","Scroll "+cat+" left");bn.setAttribute("aria-label","Scroll "+cat+" right");ar.append(bp,bn);hd.append(h,ar);
+      const tr=mk("div","rtrack");tr.setAttribute("role","region");tr.setAttribute("aria-label",cat);
+      its.forEach(([b,i])=>{
+        const c=mk("button","bxc");c.type="button";c.setAttribute("aria-haspopup","dialog");c.setAttribute("aria-label",b.t+(b.price?", "+b.price:"")+". Open book");
+        const cp=mk("span","cp");cp.append(mk("span","cn",b.t),mk("span","ck",b.price||b.tag));
+        c.append(cover(b,1),cp);c.onclick=()=>openBook(i,c);tr.appendChild(c)});
+      const step=()=>Math.max(200,tr.clientWidth*.8);
+      bp.onclick=()=>tr.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"});bn.onclick=()=>tr.scrollBy({left:step(),behavior:reduce?"auto":"smooth"});
+      const prog=()=>{const m=tr.scrollWidth-tr.clientWidth;bp.disabled=tr.scrollLeft<=2;bn.disabled=m<=2||tr.scrollLeft>=m-2};
+      tr.addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);setTimeout(prog,60);
+      sec.append(hd,tr);wrap.appendChild(sec)});
+    if(!total)wrap.appendChild(mk("p","rnone","No books match that search. Try another word."));
+    count.textContent=q?total+" of "+BK.length+" books":BK.length+" books"}
+  /* ----- book card ----- */
+  const m=$("#bxm"),sSyn=$("#bxSyn"),sPri=$("#bxPri"),sPay=$("#bxPay");
+  const tabs=[["syn",$("#bxTabSyn"),sSyn],["pri",$("#bxTabPri"),sPri],["pay",$("#bxTabPay"),sPay]];
+  let open=false,idx=0,sheet=null,from=null;
+  const place=()=>{const f=frame();m.style.left=f.x+"px";m.style.width=f.w+"px"};
+  function setSheet(w){
+    tabs.forEach(([id,tab,sh])=>{const on=w===id,was=sh.classList.contains("up");tab.setAttribute("aria-expanded",String(on));
+      if(on){sh.classList.add("up");sh.classList.remove("leaving");sh.inert=false;sh.querySelector(".bxm-sc").scrollTop=0}
+      else if(was){sh.classList.remove("up");sh.classList.add("leaving");sh.inert=true;setTimeout(()=>sh.classList.remove("leaving"),560)}});
+    sheet=w;m.classList.toggle("sheet",!!w)}
+  tabs.forEach(([id,tab])=>tab.onclick=()=>setSheet(sheet===id?null:id));
+  const fact=(k,v)=>{const e=mk("li");e.append(mk("b","",k),mk("span","",v));return e};
+  function fill(k){
+    const b=BK[k];idx=k;
+    $("#bxmCt").textContent=b.cat+" · "+(k+1)+" of "+BK.length;$("#bxmCat").textContent=b.tag;$("#bxmName").textContent=b.t;$("#bxmTag").textContent=b.sub;
+    $("#bxmCv").replaceChildren(cover(b));
+    $("#bxmSynT").replaceChildren(...String(b.syn).split(/\n\s*\n/).filter(Boolean).map(p=>mk("p","",p)));
+    $("#bxmFacts").replaceChildren(fact("Author",b.by),fact("Chapter",b.cat),fact("Label",b.tag));
+    $("#bxmP").textContent=b.price||"Ask us";
+    $("#bxmWa").href=CKWA.url('Hello Chikafu, I would like to order "'+b.t+'" by '+b.by+(b.price?" ("+b.price+")":"")+". Please send me the payment instructions.\nName: ")}
+  function openBook(k,card){
+    if(k<0||k>=BK.length)return false;from=card||document.body;place();fill(k);setSheet(null);
+    m.classList.add("on");document.documentElement.classList.add("dm-open");open=true;setTimeout(()=>$("#bxmX").focus({preventScroll:true}),300);return true}
+  window.openBook=openBook;
+  function close(){if(!open)return;open=false;setSheet(null);m.classList.remove("on");document.documentElement.classList.remove("dm-open");try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}
+  function step(d){const k=(idx+d+BK.length)%BK.length;setSheet(null);const st=$("#bxmStage");st.style.opacity="0";setTimeout(()=>{fill(k);st.style.opacity=""},170)}
+  $("#bxmX").onclick=close;$("#bxmPrev").onclick=()=>step(-1);$("#bxmNext").onclick=()=>step(1);
+  $("#bxmPlans").onclick=e=>{e.preventDefault();close();setTimeout(()=>goTo("pricing"),120)};
+  $("#bxmBook").onclick=()=>setSheet("pay");
+  $("#bxJoin").onclick=()=>goTo("pricing");
+  addEventListener("keydown",e=>{if(!open)return;
+    if(e.key==="Escape"){e.stopPropagation();if(sheet)setSheet(null);else close()}
+    else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);
+    else if(e.key==="Tab"){const f=[...m.querySelectorAll("button:not(:disabled),a[href],.bxm-sc")].filter(b=>!b.closest("[inert]")&&b.offsetParent!==null);if(!f.length)return;const a=document.activeElement,i=f.indexOf(a);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}},true);
+  addEventListener("resize",()=>{if(open)place()});
+  render();
+})();
+
+/* ---------- plans: three tiers and WhatsApp registration ---------- */
+const TIERS=[
+ {id:"taste",name:"Taste",tag:"Recipes online",std:10,offer:0,until:"2026-12-31",badge:"",book:0,perks:["Web access to all Chikafu recipes","New recipes as they are added"]},
+ {id:"table",name:"Table",tag:"Recipes and one book",std:50,offer:20,until:"2026-12-31",badge:"Most popular",book:1,perks:["Everything in Taste","Your choice of one of Carl's books"]},
+ {id:"feast",name:"Feast",tag:"Recipes and every book",std:100,offer:50,until:"2026-12-31",badge:"Best value",book:0,perks:["Everything in Taste","All of Carl's books","Including the titles coming in 2027"]}
+];
+(function(){
+  cmsApply("plan",TIERS);
+  TIERS.forEach((t,i)=>{t.id=t.id||"p"+(i+1);t.std=Number(t.std)||0;t.offer=Number(t.offer)||0;t.perks=Array.isArray(t.perks)?t.perks:[];t.book=Number(t.book)||0});
+  const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const endOf=t=>{const d=new Date((t.until||"")+"T23:59:59");return isNaN(d)?null:d};
+  const on=t=>{const e=endOf(t);return !!e&&Date.now()<=e.getTime()&&t.offer<t.std};
+  const price=t=>on(t)?t.offer:t.std;
+  const money=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
+  const dlab=t=>{const d=endOf(t);return d?d.getDate()+" "+MONTHS[d.getMonth()]:""};
+  const mk=(tg,cls,txt)=>{const e=document.createElement(tg);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  const grid=$("#plGrid");
+  function render(){
+    grid.replaceChildren();
+    TIERS.forEach((t,i)=>{
+      const card=mk("article","plc"+(t.badge?" hot":""));card.dataset.id=t.id;
+      if(t.badge)card.appendChild(mk("span","plc-bd",t.badge));
+      card.appendChild(mk("small","plc-n","Level "+(i+1)));
+      card.appendChild(mk("h3","plc-t",t.name));card.appendChild(mk("p","plc-g",t.tag));
+      const pr=mk("div","plc-p");const now=mk("b","",money(price(t)));pr.appendChild(now);
+      if(on(t)){const was=mk("s","",money(t.std));was.setAttribute("aria-label","was "+money(t.std));pr.appendChild(was)}card.appendChild(pr);
+      card.appendChild(mk("p","plc-o",on(t)?(t.offer===0?"Free registration until "+dlab(t):"Launch price until "+dlab(t)):"Subscription price"));
+      const ul=mk("ul","plc-l");t.perks.forEach(p=>ul.appendChild(mk("li","",p)));card.appendChild(ul);
+      const b=mk("button","plc-b",on(t)&&t.offer===0?"Register free":"Choose "+t.name);b.type="button";b.onclick=()=>openForm(t,b);card.appendChild(b);
+      grid.appendChild(card)});
+    const any=TIERS.find(on),o=$("#plOffer");
+    if(any){const e=endOf(any),days=Math.max(0,Math.ceil((e.getTime()-Date.now())/864e5));o.textContent="Launch offer until "+dlab(any)+" · "+(days>1?days+" days left":days===1?"last day":"ends today");o.hidden=false}else o.hidden=true}
+  const f=$("#plf"),form=$("#plfForm"),done=$("#plfDone");
+  let cur=null,open=false,from=null;
+  const place=()=>{const fr=frame();f.style.left=fr.x+"px";f.style.width=fr.w+"px"};
+  function openForm(t,btn){
+    cur=t;from=btn;place();form.hidden=false;done.hidden=true;$("#plfErr").textContent="";
+    $("#plfEye").textContent="Level "+(TIERS.indexOf(t)+1);$("#plfT").textContent=t.offer===0&&on(t)?"Register free for "+t.name:"Join "+t.name;
+    $("#plfLv").textContent=t.name;$("#plfAmt").textContent=money(price(t));
+    $("#plfInc").textContent=t.perks.join(" · ")+(on(t)?". "+(t.offer===0?"Free registration":"Launch price")+" until "+dlab(t)+" (usually "+money(t.std)+").":".");
+    const bw=$("#plfBookW");bw.hidden=!t.book;
+    if(t.book){const s=$("#plfBook");s.replaceChildren(...BOOKS.map(b=>{const o=document.createElement("option"),dup=BOOKS.filter(x=>x.t===b.t).length>1,lab=dup?b.t+" ("+(b.sub.length>36?b.sub.slice(0,34)+"…":b.sub)+")":b.t;o.textContent=lab;o.value=lab;return o}))}
+    f.classList.add("on");document.documentElement.classList.add("dm-open");open=true;setTimeout(()=>$("#plfName").focus({preventScroll:true}),300)}
+  function close(){if(!open)return;open=false;f.classList.remove("on");document.documentElement.classList.remove("dm-open");try{from&&from.focus({preventScroll:true})}catch(e){}}
+  $("#plfX").onclick=close;
+  form.addEventListener("submit",e=>{
+    e.preventDefault();const g=id=>$(id).value.trim(),err=$("#plfErr");
+    const name=g("#plfName"),sur=g("#plfSur"),mail=g("#plfMail"),wa=g("#plfWa");
+    if(!name||!sur){err.textContent="Please enter your name and surname.";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){err.textContent="Please enter a valid email address.";return}
+    if(wa.replace(/\D/g,"").length<9){err.textContent="Please enter your WhatsApp number with the country code.";return}
+    err.textContent="";
+    const book=cur.book?$("#plfBook").value:"",amount=price(cur);
+    const m=CKMember.join({name,surname:sur,email:mail,wa,tier:{id:cur.id,name:cur.name},amount:money(amount),book});
+    const msg="Hello Chikafu admin, I would like to join Chikafu.\n"+
+      "Level: "+cur.name+" ("+money(amount)+(on(cur)?", "+(cur.offer===0?"free registration":"launch price")+" until "+dlab(cur):"")+")\n"+
+      (book?"Book choice: "+book+"\n":"")+
+      "Name: "+name+"\nSurname: "+sur+"\nEmail: "+mail+"\nWhatsApp: "+wa+"\nMember ID: "+m.code;
+    const url=CKWA.url(msg);$("#plfWaLink").href=url;$("#plfWho").textContent=name;
+    form.hidden=true;done.hidden=false;try{window.open(url,"_blank","noopener")}catch(x){}
+    $("#plfWaLink").focus({preventScroll:true})});
+  $("#plfCard").onclick=()=>{close();setTimeout(()=>CKMember.open("home"),200)};
+  $("#plSign").onclick=e=>CKMember.open("home",e.currentTarget);
+  addEventListener("keydown",e=>{if(!open)return;
+    if(e.key==="Escape"){e.stopPropagation();close()}
+    else if(e.key==="Tab"){const fl=[...f.querySelectorAll("button:not(:disabled),input,select,a[href]")].filter(b=>b.offsetParent!==null&&!b.closest("[hidden]"));if(!fl.length)return;const a=document.activeElement,i=fl.indexOf(a);
+      if(e.shiftKey&&i<=0){e.preventDefault();fl[fl.length-1].focus()}else if(!e.shiftKey&&(i===fl.length-1||i<0)){e.preventDefault();fl[0].focus()}}},true);
+  addEventListener("resize",()=>{if(open)place()});
+  render();
+})();
+
+/* ---------- membership: plans, member card, favourites, shopping lists, price compare ---------- */
+window.CKMember=(function(){
+  const STORES=["OK Zimbabwe","TM Pick n Pay","Spar","Local market"];
+  const AISLES=["Fresh produce","Meat & poultry","Dairy & eggs","Pantry","Herbs & spices"];
+  const P=(id,n,u,a,re,p)=>({id,n,u,a,re:new RegExp(re,"i"),p});
+  /* sample prices in US dollars: OK Zimbabwe, TM Pick n Pay, Spar, Local market (null = not sold there) */
+  const PROD=[
+   P("tpaste","Tomato paste","70 g tin","Pantry","tomato (paste|puree|purée)",[.8,.85,.9,.75]),
+   P("coco","Coconut milk","400 ml tin","Pantry","coconut (milk|cream)",[2.1,2.2,2.3,null]),
+   P("olive","Olive oil","500 ml","Pantry","olive oil",[7.9,8.4,8.6,null]),
+   P("sesame","Sesame seeds","100 g","Pantry","sesame",[1.6,1.7,1.8,1.4]),
+   P("balsamic","Balsamic vinegar","250 ml","Pantry","balsamic",[3.4,3.6,3.9,null]),
+   P("vinegar","White wine vinegar","500 ml","Pantry","vinegar",[2.5,2.7,2.9,null]),
+   P("dijon","Dijon mustard","200 g","Pantry","dijon|mustard",[2.9,3.1,3.3,null]),
+   P("honey","Honey","500 g","Pantry","honey",[4.4,4.8,5,4]),
+   P("soy","Soy sauce","250 ml","Pantry","soy sauce",[1.9,2,2.1,null]),
+   P("broth","Chicken stock cubes","12 cubes","Pantry","broth|stock",[1.2,1.3,1.4,1.1]),
+   P("wine","Cooking white wine","750 ml","Pantry","\\bwine\\b",[5.5,5.8,6.2,null]),
+   P("sugar","Sugar","2 kg","Pantry","sugar",[2.9,3,3.1,2.7]),
+   P("flour","Flour","2 kg","Pantry","flour",[2.3,2.4,2.5,2.1]),
+   P("cstarch","Cornstarch","250 g","Pantry","corn ?starch",[1.4,1.5,1.6,null]),
+   P("rice","Rice","2 kg","Pantry","\\brice\\b",[3.6,3.8,3.9,3.2]),
+   P("millet","Millet","1 kg","Pantry","millet",[2.6,2.8,null,2.2]),
+   P("beans","Beans, dry","500 g","Pantry","beans",[2.4,2.5,2.6,2.2]),
+   P("oil","Cooking oil","2 L","Pantry","\\boil\\b",[4.9,5.2,5.4,4.5]),
+   P("salt","Salt","1 kg","Pantry","\\bsalt\\b",[.75,.8,.85,.6]),
+   P("bpepper","Bell peppers","each","Fresh produce","bell pepper|capsicum|green pepper|red pepper|yellow pepper|peppers\\b",[.9,1,1,.8]),
+   P("chilli","Chilli and cayenne","50 g","Herbs & spices","chil+[ie]|cayenne|sriracha",[1.5,1.6,1.7,1.2]),
+   P("pepper","Black pepper","50 g","Herbs & spices","pepper",[1.9,2.1,2.2,1.6]),
+   P("garlic","Garlic","3 bulbs","Herbs & spices","garlic",[.5,.55,.6,.4]),
+   P("ginger","Ginger","100 g","Herbs & spices","ginger",[.9,1,1.1,.7]),
+   P("paprika","Paprika","50 g","Herbs & spices","paprika",[1.5,1.6,1.7,null]),
+   P("cumin","Cumin","50 g","Herbs & spices","cumin",[1.8,1.9,2,null]),
+   P("thyme","Thyme, dried","20 g","Herbs & spices","thyme",[1.4,1.5,1.6,null]),
+   P("oregano","Oregano, dried","20 g","Herbs & spices","oregano",[1.4,1.5,1.6,null]),
+   P("rosemary","Rosemary","20 g","Herbs & spices","rosemary",[1.4,1.5,1.6,null]),
+   P("parsley","Parsley","bunch","Herbs & spices","parsley",[.6,.7,.7,.5]),
+   P("coriander","Coriander","bunch","Herbs & spices","coriander|cilantro",[.6,.7,.7,.5]),
+   P("mint","Mint","bunch","Herbs & spices","\\bmint\\b",[.6,.7,.7,.5]),
+   P("basil","Basil","bunch","Herbs & spices","basil",[.8,.9,.9,.7]),
+   P("cinnamon","Cinnamon","50 g","Herbs & spices","cinnamon",[1.6,1.7,1.8,null]),
+   P("turmeric","Turmeric","50 g","Herbs & spices","turmeric",[1.5,1.6,1.7,null]),
+   P("bay","Bay leaves","10 g","Herbs & spices","bay (leaf|leaves)",[1.1,1.2,1.2,null]),
+   P("butternut","Butternut squash","each","Fresh produce","butternut|squash|pumpkin",[1.5,1.6,1.7,1.2]),
+   P("butter","Butter","500 g","Dairy & eggs","\\bbutter\\b",[4.8,4.9,5.2,null]),
+   P("milk","Milk","1 L","Dairy & eggs","\\bmilk\\b",[1.6,1.7,1.8,null]),
+   P("cream","Cream","250 ml","Dairy & eggs","\\bcream\\b",[2.2,2.4,2.5,null]),
+   P("eggs","Eggs","dozen","Dairy & eggs","\\beggs?\\b",[3.2,3.4,3.6,2.8]),
+   P("cheese","Cheese","250 g","Dairy & eggs","parmesan|cheese|cheddar|feta|mozzarella",[3.9,4.2,4.4,null]),
+   P("onion","Onions","1 kg","Fresh produce","\\bonions?\\b|scallion|shallot",[1.4,1.5,1.6,1.2]),
+   P("tomato","Tomatoes","1 kg","Fresh produce","tomato",[2.2,2.4,2.5,1.8]),
+   P("carrot","Carrots","1 kg","Fresh produce","carrot",[1.3,1.4,1.5,1]),
+   P("potato","Potatoes","2 kg","Fresh produce","potato",[2.6,2.8,2.9,2.2]),
+   P("celery","Celery","head","Fresh produce","celery",[1.2,1.3,1.4,1]),
+   P("cabbage","Cabbage","head","Fresh produce","cabbage",[1.4,1.5,1.6,1]),
+   P("lemon","Lemons and limes","500 g","Fresh produce","lemon|lime",[1.8,1.9,2,1.5]),
+   P("cucumber","Cucumber","each","Fresh produce","cucumber",[.6,.7,.7,.5]),
+   P("mushroom","Mushrooms","250 g","Fresh produce","mushroom",[2.4,2.5,2.6,2]),
+   P("peas","Peas, frozen","500 g","Fresh produce","\\bpeas?\\b",[2.1,2.2,2.3,null]),
+   P("corn","Sweetcorn","tin","Fresh produce","sweetcorn|\\bcorn\\b",[1.2,1.3,1.4,null]),
+   P("chicken","Chicken","1 kg","Meat & poultry","chicken",[5.2,5.4,5.6,4.8]),
+   P("beef","Beef","1 kg","Meat & poultry","beef|steak",[7.8,8.2,8.6,7]),
+   P("pork","Pork","1 kg","Meat & poultry","pork|belly|chops",[6.4,6.7,7,5.8]),
+   P("bacon","Bacon","200 g","Meat & poultry","bacon",[3.6,3.8,4,null]),
+   P("sausage","Sausages","500 g","Meat & poultry","sausage",[4.2,4.4,4.6,3.8])
+  ];
+  const byId=id=>PROD.find(p=>p.id===id);
+  const matchP=l=>PROD.find(p=>p.re.test(l));
+  const best=p=>{let b=null;p.p.forEach((v,i)=>{if(v!=null&&(!b||v<b.v))b={i,v}});return b};
+  const money=n=>"$"+Number(n).toFixed(2);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const digits=s=>String(s||"").replace(/\D/g,"");
+  /* recipes (same data the recipe planner uses) */
+  const REC=JSON.parse($("#recdata").textContent);cmsApply("rec",REC);
+  const recBy=t=>REC.find(r=>r.t===t);
+  /* store on this device */
+  const KEY="ck_members_v1";let D;
+  try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.m)D={m:{},cur:""};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+  const me=()=>D.m[D.cur]||null;
+  const BONUS={taste:100,table:300,feast:600};
+  const pts=(m,t,p)=>{m.pts=(m.pts||0)+p;m.log.unshift({t,p,d:Date.now()});m.log=m.log.slice(0,60)};
+  const rnd=n=>Array.from({length:n},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+  function join(o){
+    const key=String(o.email).trim().toLowerCase();let m=D.m[key],isNew=!m;
+    if(!m){m=D.m[key]={name:"",surname:"",email:key,wa:"",code:"CK-"+rnd(6),num:String(1000+Math.floor(Math.random()*9000)),since:Date.now(),pts:0,log:[],fav:[],lists:[]}}
+    m.name=o.name;m.surname=o.surname;m.wa=o.wa;m.tier=o.tier.id;m.tierName=o.tier.name;m.amount=o.amount;m.book=o.book||"";m.status="pending";
+    if(isNew)pts(m,"Welcome to Chikafu "+o.tier.name,BONUS[o.tier.id]||100);
+    D.cur=key;save();chip();return m}
+  function signIn(email,wa){
+    const m=D.m[String(email).trim().toLowerCase()];
+    if(!m)return "We could not find that email on this device. Join a plan first, or check the spelling.";
+    const a=digits(wa),b=digits(m.wa);if(a.length<7||a.slice(-9)!==b.slice(-9))return "That WhatsApp number does not match this email.";
+    D.cur=m.email;save();chip();return ""}
+  function signOut(){D.cur="";save();chip()}
+  /* fold menu profile button */
+  function chip(){
+    const p=$("#fmProf");if(!p)return;const m=me();
+    p.querySelector(".fm-av").textContent=m?(m.name||"M").charAt(0).toUpperCase():"G";
+    p.querySelector(".fm-tx b").textContent=m?m.name+" "+m.surname:"Guest";
+    p.querySelector(".fm-tx small").textContent=m?m.tierName+" member · "+m.pts+" pts":"Sign in or join";
+    p.title=m?"My member card":"Sign in or join"}
+  /* favourites */
+  const isFav=t=>{const m=me();return !!(m&&m.fav.includes(t))};
+  function toggleFav(t){
+    const m=me();if(!m)return null;const i=m.fav.indexOf(t);
+    if(i>=0){m.fav.splice(i,1)}else{m.fav.push(t);if(!(m.favSeen||(m.favSeen=[])).includes(t)){m.favSeen.push(t);pts(m,"Saved "+t,10)}}
+    save();chip();markFavs();return i<0}
+  function markFavs(){
+    const m=me(),set=new Set(m?m.fav:[]);
+    document.querySelectorAll("#recipes .rc").forEach(c=>{const n=c.querySelector(".cn");c.classList.toggle("isfav",!!(n&&set.has(n.textContent)))})}
+  /* ---------- overlay ---------- */
+  const el=$("#mb"),body=$("#mbBody"),tabs=$("#mbTabs");
+  let st={view:"home",list:null,create:null,pq:"",pa:"All"},isOpen=false,from=null;
+  const IC={
+   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+   list:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',
+   tag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.2"/></svg>',
+   card:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>'};
+  const dateS=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})};
+  function homeV(m){
+    const mm=String(new Date(m.since).getMonth()+1).padStart(2,"0")+"/"+String(new Date(m.since).getFullYear()).slice(2);
+    return `<div class="mcard"><div class="mc-top"><span class="mc-brand">chikafu</span><span class="mc-tier">${esc(m.tierName)}</span></div>
+     <div class="mc-mid"><svg class="mc-chip" viewBox="0 0 48 36" aria-hidden="true"><rect width="48" height="36" rx="7" fill="#e8c46b"/><path d="M0 12h14v12H0M34 12h14v12H34M14 0v36M34 0v36M14 18h20" stroke="#a9842c" stroke-width="1.4" fill="none"/></svg>
+     <svg class="mc-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7M11 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"/></svg></div>
+     <div class="mc-num">•••• •••• •••• ${esc(m.num)}</div>
+     <div class="mc-bot"><div><small>Member</small><b>${esc(m.name+" "+m.surname)}</b></div><div><small>Since</small><b>${mm}</b></div><div class="mc-pts"><b>${m.pts.toLocaleString()}</b><small>points</small></div></div></div>
+     <div class="mpts"><div><small>Available points</small><b>${m.pts.toLocaleString()}</b></div><span class="mst">Awaiting admin confirmation</span></div>
+     <p class="mid">Member ID <b>${esc(m.code)}</b>. Quote it when the admin confirms your membership on WhatsApp.</p>
+     <div class="macts"><button type="button" data-act="go" data-v="fav">${IC.heart}<b>Favourites</b><small>${m.fav.length}</small></button><button type="button" data-act="go" data-v="lists">${IC.list}<b>Lists</b><small>${m.lists.length}</small></button><button type="button" data-act="go" data-v="price">${IC.tag}<b>Prices</b><small>Compare</small></button></div>
+     <div class="mh"><h3>Recent activity</h3></div>
+     <ul class="mlog">${m.log.slice(0,6).map(l=>`<li><span class="mlg">${l.p>0?IC.heart:IC.card}</span><div><b>${esc(l.t)}</b><small>${dateS(l.d)}</small></div><em>${l.p>0?"+":""}${l.p}</em></li>`).join("")}</ul>
+     <p class="mnote">Points are collected for member rewards. Earn them by saving favourites (10), making a shopping list (20) and finishing one (30).</p>
+     <button type="button" class="mlo" data-act="out">Sign out</button>`}
+  function favV(m){
+    if(!m.fav.length)return `<div class="mh"><h3>Favourite recipes</h3></div><div class="mempty">${IC.heart}<b>No favourites yet</b><span>Open any recipe and tap Save to favourites.</span><button type="button" class="mbtn" data-act="recipes">Browse recipes</button></div>`;
+    return `<div class="mh"><h3>Favourite recipes</h3><span>${m.fav.length}</span></div><div class="mfav">${m.fav.map(t=>{const r=recBy(t);return `<div class="mf"><button type="button" class="mf-o" data-act="rec" data-t="${esc(t)}"><span class="mf-i">${r&&r.img?`<img src="${esc(RIMG(r.img))}" alt="" loading="lazy">`:""}</span><b>${esc(t)}</b><small>${esc(r?r.ch:"")}</small></button><button type="button" class="mf-x" data-act="unfav" data-t="${esc(t)}" aria-label="Remove ${esc(t)} from favourites">${IC.heart}</button></div>`}).join("")}</div>
+     <button type="button" class="mbtn wide" data-act="newlist" data-fav="1">Make a shopping list from my favourites</button>`}
+  /* shopping list generation */
+  const cleanQ=l=>l.replace(/^[\d\/.,\s-]+(tbsp|tsp|cups?|g|kg|ml|l|oz|lb|cloves?|stalks?|large|small|medium|pinch|handful|bunch|head|heads)?\b\s*(of\s+)?/i,"").replace(/\s*\(.*?\)\s*/g," ").replace(/,.*$/,"").trim();
+  const IGN=/^(cold |warm |hot |boiling |cooled )?(water|ice)\b|to taste|^optional/i;
+  function buildList(titles,name){
+    const map=new Map();
+    titles.forEach(t=>{const r=recBy(t);if(!r)return;r.ing.forEach(raw=>{
+      const p=matchP(raw),lab=p?p.n:cleanQ(raw);if(!lab||IGN.test(lab)||IGN.test(raw)&&!p)return;
+      const k=p?p.id:lab.toLowerCase();let it=map.get(k);if(!it){it={k,label:lab.charAt(0).toUpperCase()+lab.slice(1),pid:p?p.id:"",qty:[],from:[],done:false};map.set(k,it)}
+      it.qty.push(raw);if(!it.from.includes(t))it.from.push(t)})});
+    return {id:Date.now().toString(36),name:name||"Shopping list",items:[...map.values()],made:Date.now(),recipes:titles.slice(),bonus:false}}
+  const aisleOf=i=>{const p=i.pid&&byId(i.pid);return p?p.a:"Other items"};
+  function basket(L){
+    const pr=L.items.filter(i=>i.pid).map(i=>byId(i.pid)).filter(Boolean);
+    const per=STORES.map((s,k)=>{let t=0,n=0;pr.forEach(p=>{if(p.p[k]!=null){t+=p.p[k];n++}});return{s,t,n}});
+    const mix=pr.reduce((a,p)=>a+(best(p)?best(p).v:0),0);
+    return{per,mix,total:pr.length,full:per.filter(x=>x.n===pr.length&&pr.length)}}
+  function listsV(m){
+    if(st.create)return createV(m);
+    if(st.list){const L=m.lists.find(l=>l.id===st.list);if(L)return listV(m,L);st.list=null}
+    return `<div class="mh"><h3>Shopping lists</h3><button type="button" class="mbtn sm" data-act="newlist">+ New list</button></div>`+
+    (m.lists.length?`<ul class="mls">${m.lists.map(l=>{const d=l.items.filter(i=>i.done).length;return `<li><button type="button" data-act="openlist" data-id="${l.id}"><span class="ml-i">${IC.list}</span><div><b>${esc(l.name)}</b><small>${l.items.length} items · ${d} done · ${dateS(l.made)}</small></div><i style="--p:${l.items.length?Math.round(d/l.items.length*100):0}%"></i></button></li>`}).join("")}</ul>`:
+    `<div class="mempty">${IC.list}<b>No lists yet</b><span>Pick recipes and Chikafu writes the shopping list for you, as a to-do list.</span><button type="button" class="mbtn" data-act="newlist">Make my first list</button></div>`)}
+  function createV(m){
+    const c=st.create,all=[...m.fav,...REC.map(r=>r.t).filter(t=>!m.fav.includes(t))];
+    const q=(c.q||"").toLowerCase(),shown=all.filter(t=>!q||t.toLowerCase().includes(q));
+    return `<div class="mh"><h3>New shopping list</h3><button type="button" class="mbtn sm ghost" data-act="cancel">Cancel</button></div>
+     <label class="mlab">List name<input id="mcName" value="${esc(c.name)}" maxlength="40"></label>
+     <label class="mlab">Find a recipe<input id="mcQ" type="search" value="${esc(c.q||"")}" placeholder="Search recipes" autocomplete="off"></label>
+     <p class="mnote">${c.sel.length} recipe${c.sel.length===1?"":"s"} selected. Favourites are shown first.</p>
+     <ul class="mpick">${shown.slice(0,60).map(t=>{const on=c.sel.includes(t);return `<li><button type="button" role="checkbox" aria-checked="${on}" class="${on?"on":""}" data-act="pick" data-t="${esc(t)}"><span class="mck">✓</span><b>${esc(t)}</b>${m.fav.includes(t)?`<em>${IC.heart}</em>`:""}</button></li>`}).join("")||"<li class='mnote'>No recipes match.</li>"}</ul>
+     <button type="button" class="mbtn wide" data-act="make" ${c.sel.length?"":"disabled"}>Make my list${c.sel.length?" ("+c.sel.length+")":""}</button>`}
+  function listV(m,L){
+    const d=L.items.filter(i=>i.done).length,groups={};
+    L.items.forEach((i,k)=>{(groups[aisleOf(i)]||(groups[aisleOf(i)]=[])).push([i,k])});
+    const order=[...AISLES,"Other items"].filter(a=>groups[a]);
+    const B=basket(L);
+    return `<div class="mh"><button type="button" class="mbtn sm ghost" data-act="back">← Lists</button><span>${d}/${L.items.length} done</span></div>
+     <h3 class="mlt">${esc(L.name)}</h3><div class="mbar"><i style="width:${L.items.length?d/L.items.length*100:0}%"></i></div>
+     ${order.map(a=>`<h4 class="mah">${a}</h4><ul class="mtodo">${groups[a].map(([i,k])=>{const p=i.pid&&byId(i.pid),b=p&&best(p);return `<li class="${i.done?"done":""}"><button type="button" class="mck" role="checkbox" aria-checked="${i.done}" aria-label="${esc(i.label)}" data-act="tick" data-k="${k}">✓</button><div><b>${esc(i.label)}</b><small>${esc(i.qty.slice(0,3).join(" · "))}${i.qty.length>3?" …":""}</small>${i.from.length?`<small class="fr">${esc(i.from.slice(0,2).join(", "))}${i.from.length>2?" +"+(i.from.length-2):""}</small>`:""}</div>${b?`<span class="mpr">${money(b.v)}<em>${STORES[b.i]}</em></span>`:""}<button type="button" class="mdel" data-act="rmi" data-k="${k}" aria-label="Remove ${esc(i.label)}">×</button></li>`}).join("")}</ul>`).join("")}
+     <form class="madd" id="mcAdd"><input id="mcItem" placeholder="Add an item" autocomplete="off" maxlength="60"><button class="mbtn sm">Add</button></form>
+     ${B.total?`<div class="mbk"><h4>Price estimate · one pack of each priced item</h4><p class="mbest"><b>${money(B.mix)}</b><span>if you buy each item where it is cheapest</span></p><ul>${B.per.map(x=>`<li><span>${x.s}</span><b>${money(x.t)}</b><small>${x.n}/${B.total} items</small></li>`).join("")}</ul><small>Sample prices for illustration, not live shop prices.</small></div>`:""}
+     <div class="mrow"><button type="button" class="mbtn ghost" data-act="clear">Clear ticked</button><button type="button" class="mbtn ghost danger" data-act="dellist">Delete list</button></div>`}
+  function priceV(m){
+    const q=st.pq.toLowerCase(),rows=PROD.filter(p=>(st.pa==="All"||p.a===st.pa)&&(!q||p.n.toLowerCase().includes(q))).sort((x,y)=>x.n.localeCompare(y.n));
+    return `<div class="mh"><h3>Compare prices</h3></div><p class="mnote">Sample prices in US dollars at four kinds of shop. The cheapest is marked.</p>
+     <label class="mlab">Find a product<input id="mpQ" type="search" value="${esc(st.pq)}" placeholder="Eggs, onions, olive oil…" autocomplete="off"></label>
+     <div class="mchips" role="group" aria-label="Aisles">${["All",...AISLES].map(a=>`<button type="button" class="${st.pa===a?"on":""}" data-act="aisle" data-a="${a}">${a}</button>`).join("")}</div>
+     <ul class="mprod">${rows.map(p=>{const b=best(p),hi=Math.max(...p.p.filter(v=>v!=null));return `<li><div class="mp-h"><b>${p.n}</b><small>${p.u}</small><button type="button" class="mp-add" data-act="addp" data-id="${p.id}" aria-label="Add ${p.n} to my list">+ List</button></div><div class="mp-g">${p.p.map((v,i)=>`<span class="${b&&b.i===i?"lo":""}"><small>${STORES[i]}</small><b>${v==null?"—":money(v)}</b></span>`).join("")}</div>${b&&hi>b.v?`<small class="mp-s">Save up to ${money(hi-b.v)} at ${STORES[b.i]}</small>`:""}</li>`}).join("")||"<li class='mnote'>No products match.</li>"}</ul>`}
+  function signV(){
+    return `<div class="mso"><div class="mh"><h3>Member sign in</h3></div><p class="mnote">Sign in with the email and WhatsApp number you registered with. Your card, points, favourites and lists are kept on the device you registered on.</p>
+     <form id="mbSign" novalidate><label class="mlab">Email<input id="msE" type="email" autocomplete="email"></label><label class="mlab">WhatsApp number<input id="msW" type="tel" autocomplete="tel"></label><p class="merr" id="msErr" role="alert"></p><button class="mbtn wide">Sign in</button></form>
+     <p class="mor">New here?</p><button type="button" class="mbtn wide alt" data-act="plans">See plans and join</button></div>`}
+  const TITLES={home:"My card",fav:"Favourites",lists:"Lists",price:"Prices"};
+  function render(keep){
+    const m=me();$("#mbT").textContent=m?TITLES[st.view]||"My card":"Member card";
+    $("#mbAv").textContent=m?(m.name||"M").charAt(0).toUpperCase():"G";
+    tabs.hidden=!m;
+    body.innerHTML=!m?signV():st.view==="fav"?favV(m):st.view==="lists"?listsV(m):st.view==="price"?priceV(m):homeV(m);
+    tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===st.view?"page":"false"));
+    if(!keep)body.scrollTop=0}
+  const toastS=m=>{try{toast(m)}catch(e){}};
+  body.addEventListener("click",e=>{
+    const b=e.target.closest("[data-act]");if(!b)return;const m=me(),a=b.dataset.act;
+    if(a==="go"){st.view=b.dataset.v;st.list=null;st.create=null;render()}
+    else if(a==="out"){signOut();st={view:"home",list:null,create:null,pq:"",pa:"All"};render();markFavs()}
+    else if(a==="plans"){close();setTimeout(()=>goTo("pricing"),150)}
+    else if(a==="recipes"){close();setTimeout(()=>goTo("recipes"),150)}
+    else if(a==="rec"){const t=b.dataset.t;close();setTimeout(()=>{window.openRecipe&&window.openRecipe(t)},380)}
+    else if(a==="unfav"){toggleFav(b.dataset.t);render(1)}
+    else if(a==="newlist"){st.view="lists";st.list=null;st.create={name:"Shopping list "+(m.lists.length+1),q:"",sel:b.dataset.fav?m.fav.slice():[]};render()}
+    else if(a==="cancel"){st.create=null;render()}
+    else if(a==="pick"){const c=st.create,t=b.dataset.t,i=c.sel.indexOf(t);if(i<0)c.sel.push(t);else c.sel.splice(i,1);c.name=$("#mcName").value;render(1)}
+    else if(a==="make"){const c=st.create;c.name=$("#mcName").value.trim()||c.name;const L=buildList(c.sel,c.name);m.lists.unshift(L);pts(m,"Made list "+L.name,20);save();chip();st.create=null;st.list=L.id;render();toastS("List ready · +20 points")}
+    else if(a==="openlist"){st.list=b.dataset.id;render()}
+    else if(a==="back"){st.list=null;render()}
+    else if(a==="tick"){const L=m.lists.find(l=>l.id===st.list),i=L.items[+b.dataset.k];i.done=!i.done;
+      if(L.items.length&&L.items.every(x=>x.done)&&!L.bonus){L.bonus=true;pts(m,"Finished list "+L.name,30);toastS("List complete · +30 points");chip()}
+      save();render(1)}
+    else if(a==="rmi"){const L=m.lists.find(l=>l.id===st.list);L.items.splice(+b.dataset.k,1);save();render(1)}
+    else if(a==="clear"){const L=m.lists.find(l=>l.id===st.list);L.items=L.items.filter(i=>!i.done);save();render(1)}
+    else if(a==="dellist"){if(b.dataset.sure){m.lists=m.lists.filter(l=>l.id!==st.list);st.list=null;save();render()}else{b.dataset.sure=1;b.textContent="Press again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete list"}},2600)}}
+    else if(a==="aisle"){st.pa=b.dataset.a;render(1)}
+    else if(a==="addp"){const p=byId(b.dataset.id);let L=m.lists[0];if(!L){L={id:Date.now().toString(36),name:"Quick list",items:[],made:Date.now(),recipes:[],bonus:false};m.lists.unshift(L);pts(m,"Made list Quick list",20);chip()}
+      const x=L.items.find(i=>i.pid===p.id);if(x){toastS(p.n+" is already on "+L.name)}else{L.items.push({k:p.id,label:p.n,pid:p.id,qty:[p.u],from:[],done:false});toastS("Added "+p.n+" to "+L.name)}save()}
+  });
+  body.addEventListener("input",e=>{
+    if(e.target.id==="mcQ"){st.create.q=e.target.value;st.create.name=$("#mcName").value;const p=e.target.selectionStart;render(1);const n=$("#mcQ");n.focus();n.setSelectionRange(p,p)}
+    else if(e.target.id==="mpQ"){st.pq=e.target.value;const p=e.target.selectionStart;render(1);const n=$("#mpQ");n.focus();n.setSelectionRange(p,p)}
+    else if(e.target.id==="mcName"&&st.create)st.create.name=e.target.value});
+  body.addEventListener("submit",e=>{
+    e.preventDefault();
+    if(e.target.id==="mbSign"){const r=signIn($("#msE").value,$("#msW").value);if(r){$("#msErr").textContent=r;return}st.view="home";render();markFavs()}
+    else if(e.target.id==="mcAdd"){const v=$("#mcItem").value.trim();if(!v)return;const m=me(),L=m.lists.find(l=>l.id===st.list),p=matchP(v);L.items.push({k:"c"+Date.now(),label:v.charAt(0).toUpperCase()+v.slice(1),pid:p?p.id:"",qty:[],from:[],done:false});save();render(1);$("#mcItem").focus()}});
+  tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.view=b.dataset.v;st.list=null;st.create=null;render()});
+  const place=()=>{const f=frame();el.style.left=f.x+"px";el.style.width=f.w+"px"};
+  function open(view,card){
+    from=card||document.activeElement;if(view)st.view=view;if(!me())st.view="home";place();render();markFavs();
+    el.classList.add("on");document.documentElement.classList.add("dm-open");isOpen=true;setTimeout(()=>$("#mbX").focus({preventScroll:true}),250)}
+  function close(){if(!isOpen)return;isOpen=false;el.classList.remove("on");document.documentElement.classList.remove("dm-open");try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}
+  $("#mbX").onclick=close;
+  addEventListener("keydown",e=>{if(!isOpen)return;
+    if(e.key==="Escape"){e.stopPropagation();close()}
+    else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not(:disabled),input,a[href]")].filter(b=>b.offsetParent!==null);if(!f.length)return;const a=document.activeElement,i=f.indexOf(a);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}},true);
+  addEventListener("resize",()=>{if(isOpen)place()});
+  /* fold menu profile button */
+  const fp=$("#fmProf");
+  if(fp)fp.addEventListener("click",()=>{if(innerWidth<900||document.documentElement.classList.contains("mob")){const x=$("#fmX");x&&x.click()}setTimeout(()=>open("home",fp),60)});
+  /* recipe reader: save to favourites */
+  const fb=$("#rmFav");
+  function favSync(){if(!fb)return;const t=($("#rmName")||{}).textContent||"",on=isFav(t);fb.setAttribute("aria-pressed",String(on));fb.classList.toggle("on",on);fb.querySelector("span").textContent=on?"Saved to favourites":"Save to favourites"}
+  if(fb){
+    fb.onclick=()=>{const t=$("#rmName").textContent;
+      if(!me()){toastS("Sign in or join to save favourites");$("#rmX").click();setTimeout(()=>open("home",fb),420);return}
+      const on=toggleFav(t);favSync();toastS(on?"Saved to favourites":"Removed from favourites")};
+    new MutationObserver(favSync).observe($("#rmName"),{childList:true,characterData:true,subtree:true});favSync()}
+  /* mark saved recipes on the planner cards */
+  const rs=$("#recipes");if(rs){let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(markFavs,80)}).observe(rs,{childList:true,subtree:true})}
+  chip();setTimeout(markFavs,400);
+  return{join,open,close,me,signIn,signOut,PROD};
+})();
 
 /* ---------- one-row carousels: videos, books, articles ---------- */
 document.querySelectorAll(".hrow").forEach(tr=>{
@@ -3030,9 +3893,12 @@ const CATS=[
  {id:"arts",name:"Articles",sec:"articles",title:d=>d.t||"",sub:d=>(d.cat||"")+(d.min?" · "+d.min+" min":""),img:d=>IMGSRC(d.img),req:["t","img","body"],
   neu:()=>({img:"",cat:"",min:3,t:"",ex:"",body:[]}),
   fld:[["t","Headline","text"],["cat","Category","cat"],["min","Minutes to read","number"],["ex","Teaser","area"],["img","Image","image"],["body","Article","paras","Leave a blank line between paragraphs."]]},
- {id:"books",name:"Books",sec:"books",title:d=>d.t||"",sub:d=>d.tag||"",img:d=>IMGSRC(d.img),req:["t","img"],
-  neu:()=>({img:"",tag:"Book",t:"",sub:"",by:"Carl Joshua Ncube"}),
-  fld:[["t","Title","text"],["tag","Label","text","For example Book or Edition."],["sub","Description","area"],["by","Author","text"],["img","Cover","image"]]},
+ {id:"books",name:"Books",sec:"books",title:d=>d.t||"",sub:d=>(d.cat||"")+(d.price?" · "+d.price:""),img:d=>IMGSRC(d.img),req:["t","img"],
+  neu:()=>({img:"",cat:"Recipe collections",tag:"Book",t:"",sub:"",by:"Carl Joshua Ncube",price:"",syn:"",cv:[]}),
+  fld:[["t","Title","text"],["cat","Chapter","cat","Pick one or type a new chapter."],["tag","Label","text","For example Cookbook or Best seller."],["sub","One-line description","area"],["syn","Synopsis","big","A blank line between paragraphs."],["price","Price","text","For example $15."],["by","Author","text"],["img","Cover","image","A tall cover (5 wide by 8 high) looks best."],["cv","Cover title lines","lines","Optional, for a plain photo only: line 1 in italics, line 2 in capitals. Leave empty when the cover already has a title."]]},
+ {id:"plan",name:"Plans",sec:"pricing",title:d=>d.name||"",sub:d=>"$"+(d.std||0)+" usual · $"+(d.offer||0)+" launch",img:()=>"",req:["name"],
+  neu:()=>({id:"",name:"",tag:"",std:0,offer:0,until:"",badge:"",book:0,perks:[]}),
+  fld:[["name","Plan name","text"],["tag","Short line","text"],["std","Usual price (US$)","number"],["offer","Launch price (US$)","number","Use 0 for free registration."],["until","Launch price ends","text","Year-month-day, for example 2026-12-31."],["badge","Badge","text","For example Most popular. Leave empty for none."],["book","Member picks a book","number","1 = yes, 0 = no."],["perks","What the plan includes","lines","One per line."]]},
  {id:"amb",name:"Ambassador gallery",sec:"ambassador",title:d=>d.c||"",sub:()=>"",img:d=>IMGSRC(d.f),req:["c","f"],
   neu:()=>({f:"",w:832,h:1100,c:""}),
   fld:[["c","Caption","text"],["f","Photo","image"]]},
