@@ -1634,6 +1634,102 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .rc.isfav::after{content:"";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4534f'%3E%3Cpath d='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.400 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 html.dm-open .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 </style>
+<style>
+.amc{position:relative;width:min(100cqw,100cqh*9/16);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;container-type:inline-size;color:#fff;isolation:isolate}
+.am-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,.78) 66%,#000 100%);pointer-events:none}
+.am-logo{position:absolute;top:4.2cqw;left:50%;translate:-50% 0;width:24cqw;height:auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));pointer-events:none}
+.am-share{position:absolute;bottom:6.2cqw;right:5cqw;z-index:3;display:flex;align-items:center;gap:1.6cqw;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:2cqw 3.4cqw;font-weight:700;font-size:3.1cqw;cursor:pointer}
+.am-share svg{width:3.8cqw;height:3.8cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.am-share:hover{background:#f2b83b;color:#111;border-color:#f2b83b}
+.am-txt{position:absolute;left:0;right:0;bottom:0;padding:0 6cqw 5cqw}
+.am-reg{display:block;font-size:2.7cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#f2b83b;margin-bottom:1.6cqw}
+.amc h2{margin:0 0 3cqw;font-family:Quicksand,"Hanken Grotesk",system-ui,sans-serif;font-weight:700;font-size:9.4cqw;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.am-pw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.am-pw.open{grid-template-rows:1fr}
+.am-pw>div{min-height:0;overflow:hidden;position:relative}
+.am-p{position:absolute;left:0;right:0;bottom:0;opacity:0;translate:0 18%;pointer-events:none;transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.2,1);max-height:64cqw;overflow:auto;font-size:3.9cqw;line-height:1.5;scrollbar-width:thin;padding-bottom:3cqw}
+.am-p.on{opacity:1;translate:0 0;pointer-events:auto;position:relative}
+.am-p p{margin:0;color:#f1ece4}
+.am-p h4{margin:0 0 1.6cqw;font-size:2.6cqw;letter-spacing:.14em;text-transform:uppercase;color:#f2b83b}
+.am-tabs{display:flex;gap:3.4cqw;justify-content:flex-start;margin-top:2.4cqw}
+.am-tabs button{display:flex;flex-direction:column;align-items:center;gap:1cqw;width:15cqw;border:0;background:none;color:#fff;cursor:pointer;font-size:2.5cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0}
+.am-tabs i{display:grid;place-items:center;width:12.5cqw;height:12.5cqw;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);transition:background .25s,color .25s,border-color .25s,scale .25s}
+.am-tabs svg{width:5.6cqw;height:5.6cqw;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am-tabs button:hover i{scale:1.06}
+.am-tabs button[aria-pressed="true"] i{background:#f2b83b;color:#111;border-color:#f2b83b}
+/* ===== articles: card in the Yumi style ===== */
+.am{position:fixed;z-index:64;top:0;height:100%;background:#000;color:#fff;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;display:flex;flex-direction:column}
+.am.on{visibility:visible;opacity:1;transition:opacity .3s}
+.am-top{flex:none;display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));position:relative;z-index:5;background:linear-gradient(#000,transparent)}
+.am-top .ct{margin-right:auto;font-size:.8rem;letter-spacing:.12em;color:#cfc8d8;text-transform:uppercase;font-weight:600}
+.am-top button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.am-top button:hover{background:#f2b83b;color:#111;border-color:#f2b83b}
+.am-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:size;padding:0 0 max(10px,env(safe-area-inset-bottom,0px))}
+.am-img{position:absolute;inset:0;overflow:hidden;background:#17142e}
+.am-img img{position:absolute;display:block;opacity:0;transition:opacity .4s}
+.am-img .bg{inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.5) saturate(1.15);transform:scale(1.2)}
+.am-img .mn{inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 30%)}
+.am-img.ld .mn{opacity:1}
+.am-img.fit .bg{opacity:1}
+.am-img.fit .mn{inset:auto;left:0;top:calc(var(--bt,10)*1%);height:calc(var(--bh,50)*1%);object-fit:contain}
+.am-img.nf{background:linear-gradient(150deg,#d4534f,#2f2a5e)}
+.amc h2{font-size:7.4cqw;line-height:1.08;margin:0 0 2.4cqw}
+.amc h2.long{font-size:6.2cqw}
+.am-ex{margin:0 0 1.2cqw;font-size:4.1cqw;line-height:1.42;color:#f1ece4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.amc.pan .am-ex{display:none}
+.amc.pan h2{font-size:6cqw;margin-bottom:2cqw}
+.am-p{max-height:88cqw}
+.am-p.on p,.am-p.on h4{max-width:100%}
+.am-p p{margin:0 0 3cqw}
+.am-p h4{margin:2cqw 0 1.4cqw;color:#f2b83b}
+.am-p textarea{width:100%;box-sizing:border-box;height:62cqw;resize:none;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.45);color:#f1ece4;border-radius:3cqw;padding:3cqw;font:inherit;font-size:3.5cqw;line-height:1.5}
+.am-acts{display:flex;flex-wrap:wrap;gap:2cqw;margin-top:2.4cqw}
+.am-acts button{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:2cqw 3.6cqw;font-weight:700;font-size:3.2cqw;cursor:pointer}
+.am-acts button:hover{background:#f2b83b;color:#111;border-color:#f2b83b}
+.am-share{bottom:6.2cqw}
+.amc:not(.pan) .am-tabs{margin-right:30cqw}
+/* list cards */
+.ax{position:relative;flex:0 0 auto;width:clamp(190px,24cqw,250px);aspect-ratio:9/16;border:0;padding:0;border-radius:18px;overflow:hidden;background:#111;color:#fff;text-align:left;cursor:pointer;container-type:inline-size;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.ax:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.ax:focus-visible{outline:2px solid #f2b83b;outline-offset:3px}
+.ax .am-logo{top:6cqw;width:30cqw}
+.ax .tx{position:absolute;left:0;right:0;bottom:0;padding:0 7cqw 7cqw;display:block}
+.ax small{display:block;font-size:3.9cqw;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#f2b83b;margin-bottom:2cqw}
+.ax h3{margin:0 0 2.6cqw;font-family:Quicksand,"Hanken Grotesk",system-ui,sans-serif;font-weight:700;font-size:9cqw;line-height:1.08;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ax p{margin:0;font-size:4.8cqw;line-height:1.4;color:#f1ece4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ax .am-shade{background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 36%,rgba(0,0,0,.8) 68%,#000 100%)}
+.ax .soon{position:absolute;top:5cqw;right:5cqw;z-index:2;background:#f2b83b;color:#111;font-weight:700;font-size:3.4cqw;border-radius:99px;padding:1cqw 3cqw}
+/* Backstage: batch import */
+.adm-listh .adm-b#admBatch{padding:7px 12px}
+.bt h3{margin:0 0 4px;font-size:1.15rem}
+.bt .sub{margin:0 0 14px;color:#b9b2cf;font-size:.9rem;line-height:1.45}
+.bt-box{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bt-box input[type=file]{display:none}
+.bt-drive{border:1px solid #2b2742;border-radius:14px;padding:10px 14px;margin-bottom:12px;background:#100d20}
+.bt-drive summary{cursor:pointer;font-weight:600}
+.bt-drive label{display:block;margin:10px 0}
+.bt-drive label span{display:block;font-size:.8rem;color:#b9b2cf;margin-bottom:4px}
+.bt-drive input{width:100%;box-sizing:border-box;border:1px solid #3a3560;background:#14102a;border-radius:12px;padding:9px 12px;outline:0;color:inherit}
+.bt-drive small{color:#8f88aa;font-size:.76rem}
+.bt-sch{border:1px solid #2b2742;border-radius:14px;margin:0 0 12px;padding:8px 14px 12px}
+.bt-sch legend{padding:0 6px;font-weight:600;font-size:.9rem}
+.bt-sch label{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.92rem;flex-wrap:wrap}
+.bt-sch input[type=number],.bt-sch input[type=date]{border:1px solid #3a3560;background:#14102a;border-radius:10px;padding:5px 8px;color:inherit;outline:0;color-scheme:dark}
+.bt-sch input[type=number]{width:64px}
+.bt-rows{display:grid;gap:8px;margin:0 0 12px}
+.bt-row{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;border:1px solid #2b2742;border-radius:12px;padding:8px 10px;background:#100d20}
+.bt-row.bad{border-color:#d4534f}
+.bt-row .th{width:54px;height:54px;border-radius:9px;background:#241f48 center/cover no-repeat}
+.bt-row b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-row small{display:block;color:#b9b2cf;font-size:.78rem;margin-top:2px}
+.bt-row .st{font-size:.74rem;font-weight:700;border-radius:99px;padding:3px 10px;background:#1f7a63;color:#fff;white-space:nowrap}
+.bt-row.bad .st{background:#d4534f}
+.bt-row .st.sch{background:#f2b83b;color:#111}
+.bt-row .x{border:0;background:none;color:#b9b2cf;font-size:1.1rem;cursor:pointer;margin-left:6px}
+.bt-sum{font-size:.88rem;color:#d9d1ec;margin:0 0 10px}
+.bt-fmt{margin-top:16px;border-top:1px solid #2b2742;padding-top:12px;font-size:.85rem;color:#b9b2cf}
+.bt-fmt pre{white-space:pre-wrap;background:#100d20;border:1px solid #2b2742;border-radius:12px;padding:10px 12px;color:#e7dfd3;font-size:.8rem;line-height:1.5}
+</style>
 <style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000}</style>
 </head>
 <body>
@@ -2143,6 +2239,40 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
   </div>
 </div>
 
+<div class="am" id="am" role="dialog" aria-modal="true" aria-label="Article card">
+  <div class="am-top">
+    <span class="ct" id="amCt"></span>
+    <button type="button" id="amPrev" aria-label="Previous article">←</button>
+    <button type="button" id="amNext" aria-label="Next article">→</button>
+    <button type="button" id="amX" aria-label="Close">×</button>
+  </div>
+  <div class="am-body">
+    <article class="amc" id="amc">
+      <div class="am-img" id="amImg"><img class="bg" alt="" decoding="async"><img class="mn" alt="" decoding="async"></div>
+      <div class="am-shade"></div>
+      <img class="am-logo" alt="Yumi" id="amLogo">
+      <button type="button" class="am-share" id="amShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 14v5h14v-5"/></svg><span>Share card</span></button>
+      <div class="am-txt">
+        <span class="am-reg" id="amReg"></span>
+        <h2 id="amT"></h2>
+        <p class="am-ex" id="amEx"></p>
+        <div class="am-pw" id="amPw"><div>
+          <section class="am-p" data-p="read" id="amRead" tabindex="-1" aria-label="Article"></section>
+          <section class="am-p" data-p="text" id="amTxt" aria-label="Article text">
+            <textarea id="amTa" readonly rows="8" aria-label="Article text, ready to copy"></textarea>
+            <div class="am-acts"><button type="button" id="amCopy">Copy text</button><button type="button" id="amSave">Save .txt</button><button type="button" id="amWaT">WhatsApp text</button></div>
+          </section>
+        </div></div>
+        <div class="am-tabs" role="group" aria-label="Article options">
+          <button type="button" data-p="read" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.500 4.600 12 6.500c2.500-1.900 5.500-2 8-1v13c-2.500-1-5.500-.9-8 1-2.500-1.900-5.500-2-8-1z"/><path d="M12 6.500v13"/></svg></i>Read</button>
+          <button type="button" data-p="text" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h9.500L19 7v13.500H6z"/><path d="M9 11h7M9 14.500h7M9 18h4"/></svg></i>Text</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="ycs" id="ams" role="dialog" aria-label="Share card"><img alt="Article card"><p id="amsNote"></p><div><button type="button" class="go" id="amsWa">Share on WhatsApp</button><a id="amsDl" href="#">Save image</a><button type="button" id="amsCp">Copy text</button><button type="button" id="amsX">Close</button></div></div>
+
 <div class="reader" id="reader" role="dialog" aria-label="Article"></div>
 
 <div class="dim" id="dim"></div>
@@ -2432,6 +2562,17 @@ document.addEventListener("fullscreenchange",()=>{$("#vfs").textContent=document
 
 /* ---------- articles ---------- */
 const ARTICLES=[
+ {"img": "img/articles/a01.jpg", "cat": "Family", "min": 2, "t": "Two cooks, one table", "ex": "The best recipes in any home are the ones that get cooked together.", "body": ["Ask anyone where they learned to cook and the answer is rarely a school. It is a person: a mother at the stove, an uncle at the fire, a partner who always seems to know when the onions are ready.", "The kitchen is where a household talks. One person chops, the other stirs. One tastes, the other adjusts the salt. Nobody keeps score, and the food is better for it.", "At Chikafu we want every recipe on the site to feel like an invitation to the same thing: set a second place, hand someone a spoon, and cook together."]},
+ {"img": "img/articles/a02.jpg", "cat": "Chef's note", "min": 3, "t": "Why Chikafu began", "ex": "One home for African recipes, drinks, chefs, stories and books.", "body": ["African food has always travelled with its people, but the stories behind it are scattered. A recipe sits in a notebook, a technique lives in someone's memory, a great chef has no stage.", "Chikafu brings those pieces into one place. Recipes with clear methods, mocktails and wines to pour beside them, a directory of chefs across the continent, videos, articles and books.", "Chef Carl Joshua Ncube is the platform's ambassador, and the idea is simple: if you can cook it, you should be able to share it, and if you want to learn it, you should be able to find it."]},
+ {"img": "img/articles/a03.jpg", "cat": "Drinks", "min": 2, "t": "Three teas, three moods", "ex": "MUTEA iced tea comes in Ruby Red, Leaf Green and Sunny Yellow. Pick the one that matches your day.", "body": ["MUTEA is flavoured iced tea in a glass bottle, served cold with the condensation still running down the side. The three labels are colour coded so you can choose without reading a word.", "Ruby Red is the bold one, for a day that needs a lift. Leaf Green is the fresh one, for the long afternoon. Sunny Yellow is the easy one, for porch time and good company.", "Pour it over ice, add a slice of lemon or a sprig of mint, and it sits happily beside a plate of grilled meat or a bowl of salad."]},
+ {"img": "img/articles/a04.jpg", "cat": "Community", "min": 3, "t": "Christmas lunch for Victoria Falls", "ex": "The Yumi meal pack pilot: real plates, cooked with care, for people who rarely get a seat at the table.", "body": ["This Christmas, Chef Carl Joshua Ncube is launching a pilot project to cook proper lunches and dinners for families in the Victoria Falls communities. Not just food, but a feast made with care.", "Each Yumi meal pack holds roast meat with gravy, golden potatoes, a slow-cooked beef stew and a fresh salad, packed hot and ready to hand over on Christmas Day.", "The pilot has a target of $2,000 and every little helps. To donate, message +263 77 428 0811 on WhatsApp or scan the QR code on the poster."]},
+ {"img": "img/articles/a05.jpg", "cat": "Training", "min": 2, "t": "Home Makers: skills for the people who keep our homes", "ex": "A training programme for domestic workers, built around craft and dignity.", "body": ["Behind every well-run household is someone who cooks, cleans, cares and organises, often without any formal recognition. Home Makers exists to change that.", "The programme teaches the practical skills of the trade, from kitchen hygiene and cooking to table service and household routines, in short lessons that fit around a working week.", "Graduates leave with a record of what they have learned and the confidence to ask for work that matches their skill. Employers get people they can trust to do the job well."]},
+ {"img": "img/articles/a06.jpg", "cat": "Podcast", "min": 2, "t": "On the mic with Chef Ncube", "ex": "Conversations about food, culture and building something in Africa.", "body": ["Some stories are better told than written. The Chikafu podcast sits a chef down at a microphone in a quiet room and lets the conversation run.", "Expect talk about the first dish someone ever cooked, the mistakes that taught them the most, how a pantry shapes a cuisine, and what it takes to turn a passion into a business.", "New episodes will appear in the Videos section and on the podcast feed. If you have a guest or a question you would like us to put on the table, send it through the contact form."]},
+ {"img": "img/articles/a07.jpg", "cat": "Spirits", "min": 2, "t": "TOTOTO: Kachasu, refined", "ex": "A small-batch premium spirit dressed in woven-pattern gold.", "body": ["Kachasu is a traditional spirit with deep roots across southern Africa, usually made at home and shared at gatherings. TOTOTO Kachasu Blend takes that heritage and gives it a careful, small-batch finish.", "The 750ml bottle carries a label inspired by woven patterns, in deep red and gold, with a wooden stopper and a gold collar. At 44% alcohol by volume, it is a spirit to sip slowly.", "Serve it neat, over a large cube of ice, or as the base of a stirred drink. Please drink responsibly. This product is for adults only."]},
+ {"img": "img/articles/a08.jpg", "cat": "Pantry", "min": 2, "t": "From the field to the pan: sunflower", "ex": "Seeds, oil and petals: what a sunflower gives the kitchen.", "body": ["A field of sunflowers is a pantry in waiting. The seeds are pressed into oil that fries a golden fish, dresses a salad or lifts a loaf of bread.", "Roast the seeds with a little salt and they become a snack. Grind them with a pinch of salt and a splash of oil and you have a spread for toast and vegetables.", "Sunflower oil has a mild taste and takes high heat well, which is why it sits in so many African kitchens. Look for cold-pressed oil when you want more of the nutty flavour."], "fp": "50% 25%"},
+ {"img": "img/articles/a09.jpg", "cat": "Technique", "min": 3, "t": "Cooking on the rock: the three-legged pot", "ex": "A cast-iron pot, a small fire and plenty of patience.", "body": ["The three-legged cast-iron pot is the workhorse of outdoor cooking in southern Africa. Its legs lift it just above the coals, and its heavy lid holds in heat and steam.", "Start with a modest fire and let it burn down to coals. Brown the meat first, then add onions, vegetables and a little liquid, layering rather than stirring. Place a few coals on the lid for even heat.", "Then wait. A good pot is ready in two to three hours, tender and rich. Open it only to check the liquid, and serve with sadza or fresh bread."], "fp": "45% 25%"},
+ {"img": "img/articles/a10.jpg", "cat": "Style", "min": 2, "t": "A table dressed in red", "ex": "Red cloth, red chairs, red rugs: colour as a welcome.", "body": ["Colour is part of hospitality. A room full of warm reds tells a guest, before a word is spoken, that they are expected and the evening will be generous.", "The same goes for the plate. Tomatoes, peppers, beetroot, hibiscus and red wine all bring depth and a sense of occasion, and they photograph beautifully for the card you share.", "When you plan a dinner, pick one colour and let it run through the table, the drinks and the food. It makes the evening feel considered without costing much."], "fp": "50% 20%"},
+ {"img": "img/articles/a11.jpg", "cat": "Radio", "min": 2, "t": "2Raw Online Media: sound for the kitchen", "ex": "Global sound, live 24/7. Music to cook to.", "body": ["Good food needs good company, and for many cooks that company is the radio. 2Raw Online Media streams music around the clock, from global sounds to the music that moves the room.", "Put it on while you chop, stir and taste. A steady beat makes a long prep feel short, and a good song at the right moment turns dinner into a party.", "Tune in live, any time of day, and send us the song that gets you cooking."], "fp": "50% 30%"},
  {img:"dish09",cat:"Culture",min:3,t:"One pot, many names",ex:"Sadza, nshima, pap and ugali: the same maize, stirred across a continent.",
   body:["Maize meal porridge sits at the centre of the table across southern and eastern Africa. In Zimbabwe it is sadza. In Zambia it is nshima, in South Africa pap, and in Kenya and Tanzania ugali.","The grain and the stirring are the same. What changes is thickness, the way it is served and what sits beside it: a relish of greens, a stew, grilled meat or beans.","Sadza is eaten with the hand. Pinch off a piece, roll it into a ball, press a dip into it with your thumb and use it to scoop up the relish."]},
  {img:"dish07",cat:"Technique",min:4,t:"Sadza without lumps",ex:"A thin porridge first, then the meal, added slowly. That is the whole trick.",
@@ -2443,15 +2584,138 @@ const ARTICLES=[
 ];
 cmsApply("arts",ARTICLES);
 const alist=$("#alist"),reader=$("#reader");
-ARTICLES.forEach((a,i)=>{const b=document.createElement("button");b.type="button";b.className="ac";
-  b.innerHTML=`<img src="${IMGSRC(a.img)}" alt="" loading="lazy"><span class="tx"><small>${a.cat} · ${a.min} min read</small><h3>${a.t}</h3><p>${a.ex}</p></span>`;
-  b.onclick=()=>openArticle(i);alist.appendChild(b)});
-function openArticle(i){
-  const a=ARTICLES[i],f=frame(),w=Math.min(f.w,680);
-  reader.style.cssText=`left:${f.x+(f.w-w)/2}px;width:${w}px;top:${Math.min(60,innerHeight*.08)}px;bottom:0`;
-  reader.innerHTML=`<img src="${IMGSRC(a.img)}" alt=""><div class="bd"><small>${a.cat} · ${a.min} min read</small><h3>${a.t}</h3>${a.body.map(p=>`<p>${p}</p>`).join("")}</div>`;
-  reader.scrollTop=0;reader.classList.add("on");dim.classList.add("on");dim.style.background="rgba(0,0,0,.8)";sX.classList.add("on");sX.dataset.mode="art";
-}
+(function(){
+  const FITR=.78,SITE="https://www.chikafu.org",SANS='"Hanken Grotesk",Arial,sans-serif',QS='Quicksand,"Hanken Grotesk",Arial,sans-serif';
+  const aesc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const TODAY=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+  /* scheduled articles stay hidden until their publish date; newest first */
+  const LIVE=ARTICLES.map((a,i)=>[a,i]).filter(x=>!x[0].pub||x[0].pub<=TODAY).sort((x,y)=>{const p=x[0].pub||"",q=y[0].pub||"";return p===q?x[1]-y[1]:(p<q?1:-1)}).map(x=>x[0]);
+  const meta=a=>(a.cat||"Article")+(a.min?" · "+a.min+" min read":"");
+  const paras=a=>(Array.isArray(a.body)?a.body:[]).filter(Boolean);
+  const fullText=a=>[a.t.toUpperCase(),meta(a),"",a.ex||"",""].concat(paras(a).map(p=>p.replace(/^##\s*/,"")+"\n")).concat(["Chikafu · www.chikafu.org"]).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+  const waText=a=>"*"+a.t+"*\n"+(a.ex||"")+"\n\nRead more: "+SITE+"/#articles";
+  const slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"article";
+  const fpOf=a=>{const m=String(a.fp||"").match(/(\d+)%\s+(\d+)%/);return m?[m[1]/100,m[2]/100]:[.5,.3]};
+  /* put a photo in a card: tall photos fill it, wide ones sit on a blurred copy of themselves */
+  function placeImg(box,a){
+    const bg=box.querySelector(".bg"),mn=box.querySelector(".mn"),src=IMGSRC(a.img);
+    box.classList.remove("ld","fit","nf");
+    if(a.fp)box.style.setProperty("--fp",a.fp);else box.style.removeProperty("--fp");
+    mn.onload=()=>{const r=mn.naturalWidth/Math.max(1,mn.naturalHeight);
+      if(r>FITR){const h=.5625/r;box.style.setProperty("--bh",(h*100).toFixed(2));box.style.setProperty("--bt",(Math.max(.09,.30-h/2)*100).toFixed(2));box.classList.add("fit")}
+      box.classList.add("ld")};
+    mn.onerror=()=>box.classList.add("nf");
+    if(!src){box.classList.add("nf");return}
+    bg.src=src;mn.src=src;if(mn.complete&&mn.naturalWidth)mn.onload();
+  }
+  /* ----- cards in the carousel ----- */
+  LIVE.forEach((a,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="ax";b.setAttribute("aria-label",a.t);
+    b.innerHTML='<div class="am-img"><img class="bg" alt=""><img class="mn" alt="" loading="lazy"></div><div class="am-shade"></div><img class="am-logo" alt="Yumi"><span class="tx"><small>'+aesc(meta(a))+'</small><h3>'+aesc(a.t)+'</h3><p>'+aesc(a.ex)+'</p></span>';
+    b.querySelector(".am-logo").src=window.YUMI||"";
+    placeImg(b.querySelector(".am-img"),a);
+    b.onclick=()=>openArticle(i,b);alist.appendChild(b)});
+  /* ----- the card ----- */
+  const AM=$("#am"),amc=$("#amc"),PW=$("#amPw"),tabs=[...document.querySelectorAll(".am-tabs button")],panels=[...document.querySelectorAll(".am-p")];
+  let idx=0,from=null,panel=null,isOpen=false;
+  const place=()=>{const f=frame();AM.style.left=f.x+"px";AM.style.width=f.w+"px"};
+  function setPanel(p){
+    panel=p||null;
+    panels.forEach(x=>x.classList.toggle("on",x.dataset.p===panel));
+    tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===panel)));
+    PW.classList.toggle("open",!!panel);amc.classList.toggle("pan",!!panel);
+    const on=panels.find(x=>x.dataset.p===panel);if(on)on.scrollTop=0}
+  tabs.forEach(b=>b.onclick=()=>setPanel(panel===b.dataset.p?null:b.dataset.p));
+  function fill(i){
+    const a=LIVE[i];idx=i;
+    $("#amCt").textContent=(i+1)+" of "+LIVE.length;
+    $("#amReg").textContent=meta(a);
+    const h=$("#amT");h.textContent=a.t;h.classList.toggle("long",a.t.length>38);
+    $("#amEx").textContent=a.ex||"";
+    $("#amLogo").src=window.YUMI||"";
+    placeImg($("#amImg"),a);
+    $("#amRead").innerHTML=paras(a).map(p=>/^##\s/.test(p)?"<h4>"+aesc(p.replace(/^##\s*/,""))+"</h4>":"<p>"+aesc(p)+"</p>").join("");
+    $("#amTa").value=fullText(a);
+    setPanel(null)}
+  window.openArticle=function(i,card){
+    if(!LIVE.length)return;from=card||null;place();fill(Math.max(0,Math.min(LIVE.length-1,i||0)));
+    AM.classList.add("on");document.documentElement.classList.add("dm-open");isOpen=true;
+    setTimeout(()=>$("#amX").focus({preventScroll:true}),250)};
+  function close(){
+    if(!isOpen)return;isOpen=false;sheetClose();AM.classList.remove("on");document.documentElement.classList.remove("dm-open");
+    try{from&&document.body.contains(from)&&from.focus({preventScroll:true})}catch(e){}}
+  function step(d){if(LIVE.length<2)return;const k=(idx+d+LIVE.length)%LIVE.length;if(!reduce){amc.style.transition="opacity .15s";amc.style.opacity="0";setTimeout(()=>{fill(k);amc.style.opacity=""},160)}else fill(k)}
+  $("#amX").onclick=close;$("#amPrev").onclick=()=>step(-1);$("#amNext").onclick=()=>step(1);
+  addEventListener("resize",()=>{if(isOpen)place()});
+  addEventListener("keydown",e=>{
+    if(!isOpen)return;
+    if(e.key==="Escape"){e.stopPropagation();e.preventDefault();if($("#ams").classList.contains("on"))sheetClose();else close()}
+    else if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$("#ams").classList.contains("on")){step(e.key==="ArrowRight"?1:-1)}
+    else if(e.key==="Tab"){const root=$("#ams").classList.contains("on")?$("#ams"):AM;const f=[...root.querySelectorAll("button:not(:disabled),a[href],textarea")].filter(x=>x.offsetParent!==null);if(!f.length)return;const k=f.indexOf(document.activeElement);
+      if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(k===f.length-1||k<0)){e.preventDefault();f[0].focus()}}
+  },true);
+  /* ----- extract the text ----- */
+  function copy(txt,okMsg){
+    const done=()=>{try{toast(okMsg||"Text copied")}catch(e){}};
+    const fb=()=>{const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){toast("Could not copy. Select the text and copy it.")}t.remove()};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb()}
+  const saveBlob=(b,name)=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+  const waOpen=t=>{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")};
+  $("#amCopy").onclick=()=>copy(fullText(LIVE[idx]));
+  $("#amSave").onclick=()=>saveBlob(new Blob([fullText(LIVE[idx])],{type:"text/plain;charset=utf-8"}),"chikafu-"+slug(LIVE[idx].t)+".txt");
+  $("#amWaT").onclick=()=>waOpen(waText(LIVE[idx])+"\n\n"+paras(LIVE[idx]).join("\n\n"));
+  $("#amTa").addEventListener("focus",e=>e.target.select());
+  /* ----- share card (JPG, 1080 x 1920) ----- */
+  const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  const wrap=(g,t,w,max)=>{const out=[];let l="";String(t||"").split(/\s+/).filter(Boolean).forEach(x=>{const n=l?l+" "+x:x;if(g.measureText(n).width>w&&l){out.push(l);l=x}else l=n});if(l)out.push(l);if(max&&out.length>max){out.length=max;out[max-1]=out[max-1].replace(/[\s,.;:]*\S*$/,"")+"…"}return out};
+  async function drawCard(a,usePhoto){
+    const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+    g.fillStyle="#111";g.fillRect(0,0,W,H);g.textBaseline="alphabetic";
+    const im=usePhoto?await loadImg(IMGSRC(a.img)):null,logo=await loadImg(window.YUMI);
+    if(im){const r=im.width/im.height;
+      if(r<=FITR){const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s,f=fpOf(a);g.drawImage(im,(W-w)*f[0],(H-h)*f[1],w,h)}
+      else{const sc=document.createElement("canvas");sc.width=27;sc.height=48;const sg=sc.getContext("2d"),s=Math.max(27/im.width,48/im.height);sg.drawImage(im,(27-im.width*s)/2,(48-im.height*s)/2,im.width*s,im.height*s);
+        g.imageSmoothingEnabled=true;try{g.imageSmoothingQuality="high"}catch(e){}g.drawImage(sc,0,0,W,H);g.fillStyle="rgba(0,0,0,.45)";g.fillRect(0,0,W,H);
+        const h=W/r,bt=Math.max(.09,.30-h/H/2)*H;g.drawImage(im,0,bt,W,h)}
+    }else{const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#d4534f");gr.addColorStop(1,"#2f2a5e");g.fillStyle=gr;g.fillRect(0,0,W,H)}
+    let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"rgba(0,0,0,.55)");gr.addColorStop(.22,"rgba(0,0,0,0)");gr.addColorStop(.38,"rgba(0,0,0,0)");gr.addColorStop(.66,"rgba(0,0,0,.78)");gr.addColorStop(1,"#000");g.fillStyle=gr;g.fillRect(0,0,W,H);
+    if(logo){const lw=300,lh=lw*logo.height/logo.width;g.save();g.shadowColor="rgba(0,0,0,.45)";g.shadowBlur=14;g.drawImage(logo,(W-lw)/2,52,lw,lh);g.restore()}
+    const M=76;g.textAlign="left";
+    g.font="400 40px "+SANS;const tl=wrap(g,a.ex,W-2*M,4),tlh=56,ty0=1700-(tl.length-1)*tlh;
+    let fs=92,hl;for(;fs>=56;fs-=4){g.font="700 "+fs+"px "+QS;hl=wrap(g,a.t,W-2*M);if(hl.length<=4&&hl.every(l=>g.measureText(l).width<=W-2*M))break}
+    const hlh=fs*1.1,hy1=ty0-90,hy0=hy1-(hl.length-1)*hlh;
+    g.fillStyle="#f2b83b";g.font="700 28px "+SANS;try{g.letterSpacing="5px"}catch(e){}g.fillText(meta(a).toUpperCase(),M,hy0-fs-14);try{g.letterSpacing="0px"}catch(e){}
+    g.fillStyle="#fff";g.font="700 "+fs+"px "+QS;hl.forEach((l,k)=>g.fillText(l,M,hy0+k*hlh));
+    g.fillStyle="#f1ece4";g.font="400 40px "+SANS;tl.forEach((l,k)=>g.fillText(l,M,ty0+k*tlh));
+    g.fillStyle="#fff";g.font="700 34px "+SANS;const c1="READ MORE AT ";g.fillText(c1,M,1816);const cw=g.measureText(c1).width;g.font="800 34px "+SANS;g.fillText("www.chikafu.org",M+cw,1816);
+    return cv}
+  const toBlob=cv=>new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",.92)}catch(e){rej(e)}});
+  const sheet=$("#ams");let shared=null;
+  function sheetClose(){sheet.classList.remove("on");if(shared&&shared.url)setTimeout(()=>{try{URL.revokeObjectURL(shared.url)}catch(e){}},500)}
+  $("#amsX").onclick=sheetClose;
+  $("#amsCp").onclick=()=>copy(fullText(LIVE[idx]));
+  $("#amsWa").onclick=async()=>{
+    if(!shared)return;const a=shared.a,text=waText(a);
+    if(shared.file&&navigator.canShare&&navigator.canShare({files:[shared.file]})){
+      try{await navigator.share({files:[shared.file],title:a.t,text});return}catch(e){if(e&&e.name==="AbortError")return}}
+    saveBlob(shared.blob,shared.fn);waOpen(text);try{toast("Card saved. Attach it in the WhatsApp chat.")}catch(e){}};
+  $("#amShare").onclick=async()=>{
+    const btn=$("#amShare"),lab=btn.querySelector("span");if(btn.disabled)return;btn.disabled=true;lab.textContent="Preparing…";
+    const a=LIVE[idx];
+    try{
+      try{await Promise.all([document.fonts.load("700 90px Quicksand"),document.fonts.load('400 40px "Hanken Grotesk"')])}catch(e){}
+      let blob,usedPhoto=true;
+      try{blob=await toBlob(await drawCard(a,true))}catch(e){usedPhoto=false;blob=await toBlob(await drawCard(a,false))}
+      const fn="chikafu-"+slug(a.t)+".jpg",url=URL.createObjectURL(blob),file=new File([blob],fn,{type:"image/jpeg"});
+      shared={a,blob,fn,url,file};
+      sheet.querySelector("img").src=url;const dl=$("#amsDl");dl.href=url;dl.download=fn;
+      $("#amsNote").textContent=usedPhoto?"":"The photo could not be copied into the card, so it uses Chikafu colours instead.";
+      sheet.classList.add("on");setTimeout(()=>$("#amsWa").focus({preventScroll:true}),100);
+    }catch(e){try{toast("Could not make the card. Try again.")}catch(_){}}
+    lab.textContent="Share card";btn.disabled=false};
+  window.CKarticles={live:()=>LIVE.slice(),today:TODAY};
+})();
+
 function closeReader(){if(!reader.classList.contains("on"))return;reader.classList.remove("on");if(!Spot.open&&!pop.open){dim.classList.remove("on");sX.classList.remove("on");setTimeout(()=>{dim.style.background=""},450)}delete sX.dataset.mode}
 dim.addEventListener("click",closeReader);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeReader()});
@@ -3890,9 +4154,9 @@ const CATS=[
  {id:"vids",name:"Videos",sec:"videos",title:d=>((d.a||"")+" "+(d.b||"")).trim(),sub:d=>d.g||"",img:d=>IMGSRC(d.img),req:["a","b","img","file"],
   neu:()=>({img:"",file:"",a:"",b:"",g:"",d:""}),
   fld:[["a","Title, first line","text"],["b","Title, highlighted line","text"],["g","Tagline","text"],["d","Description","area"],["img","Cover image","image"],["file","Video file","text","A file name in the vid/ folder, or a full video link."]]},
- {id:"arts",name:"Articles",sec:"articles",title:d=>d.t||"",sub:d=>(d.cat||"")+(d.min?" · "+d.min+" min":""),img:d=>IMGSRC(d.img),req:["t","img","body"],
-  neu:()=>({img:"",cat:"",min:3,t:"",ex:"",body:[]}),
-  fld:[["t","Headline","text"],["cat","Category","cat"],["min","Minutes to read","number"],["ex","Teaser","area"],["img","Image","image"],["body","Article","paras","Leave a blank line between paragraphs."]]},
+ {id:"arts",name:"Articles",sec:"articles",title:d=>d.t||"",sub:d=>(d.pub&&d.pub>btToday()?"Scheduled "+d.pub+" · ":"")+(d.cat||"")+(d.min?" · "+d.min+" min":""),img:d=>IMGSRC(d.img),req:["t","img","body"],
+  neu:()=>({img:"",cat:"",min:3,t:"",ex:"",body:[],pub:btToday()}),
+  fld:[["t","Headline","text"],["cat","Category","cat"],["min","Minutes to read","number"],["ex","Teaser","area","The line under the headline on the card."],["img","Image","image","Tall photos fill the card. Wide photos sit on a blurred copy of themselves."],["body","Article","paras","Leave a blank line between paragraphs. Start a line with ## for a heading."],["pub","Publish on","date","Today or earlier shows it now. A later date keeps it hidden until that day."]]},
  {id:"books",name:"Books",sec:"books",title:d=>d.t||"",sub:d=>(d.cat||"")+(d.price?" · "+d.price:""),img:d=>IMGSRC(d.img),req:["t","img"],
   neu:()=>({img:"",cat:"Recipe collections",tag:"Book",t:"",sub:"",by:"Carl Joshua Ncube",price:"",syn:"",cv:[]}),
   fld:[["t","Title","text"],["cat","Chapter","cat","Pick one or type a new chapter."],["tag","Label","text","For example Cookbook or Best seller."],["sub","One-line description","area"],["syn","Synopsis","big","A blank line between paragraphs."],["price","Price","text","For example $15."],["by","Author","text"],["img","Cover","image","A tall cover (5 wide by 8 high) looks best."],["cv","Cover title lines","lines","Optional, for a plain photo only: line 1 in italics, line 2 in capitals. Leave empty when the cover already has a title."]]},
@@ -4045,11 +4309,11 @@ function render(){renderCats();renderList();renderEditor()}
 
 function renderCats(){
   q("#admCats").innerHTML=CATS.map(c=>{const n=c.single?"":itemsOf(c).filter(x=>!x.deleted).length;return `<button class="adm-cat${c.id===AD.cat?" on":""}" data-c="${c.id}">${esc(c.name)}${c.single?"":`<i>${n}</i>`}</button>`}).join("")+`<div class="adm-note">${modeNote()}</div>`;
-  q("#admCats").querySelectorAll(".adm-cat").forEach(b=>b.onclick=()=>{AD.cat=b.dataset.c;AD.id=null;AD.draft=null;AD.filter="";q("#admQ").value="";render()});
+  q("#admCats").querySelectorAll(".adm-cat").forEach(b=>b.onclick=()=>{AD.cat=b.dataset.c;AD.batch=false;AD.id=null;AD.draft=null;AD.filter="";q("#admQ").value="";render()});
 }
 function renderList(){
   const c=byId(AD.cat),L=q("#admList"),qq=AD.filter.toLowerCase();
-  q("#admAdd").style.display=c.single?"none":"";
+  q("#admAdd").style.display=c.single?"none":"";q("#admBatch").style.display=c.id==="arts"?"":"none";
   const rows=itemsOf(c).filter(x=>!qq||(c.title(x.data)+" "+c.sub(x.data)).toLowerCase().includes(qq));
   if(!rows.length){L.innerHTML=`<div class="adm-empty">${AD.filter?"Nothing matches.":"Nothing here yet. Press Add."}</div>`;return}
   L.innerHTML=rows.map(x=>{const im=c.img(x.data);const tag=x.deleted?`<span class="adm-tag d">deleted</span>`:x.isNew?`<span class="adm-tag">new</span>`:x.over?`<span class="adm-tag e">edited</span>`:"";
@@ -4058,7 +4322,7 @@ function renderList(){
 }
 function select(id){
   const c=byId(AD.cat),it=itemsOf(c).find(x=>x.id===id);if(!it)return;
-  AD.id=id;AD.draft=clone(it.data);AD.orig=clone(it.data);AD.arm=false;
+  AD.batch=false;AD.id=id;AD.draft=clone(it.data);AD.orig=clone(it.data);AD.arm=false;
   renderList();renderEditor();
   if(q("#adm").classList.contains("stack"))q("#admEd").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -4081,6 +4345,7 @@ function toStr(kind,v){
 function distinct(c,key){return [...new Set(itemsOf(c).map(x=>x.data[key]).filter(Boolean))].sort()}
 function renderEditor(){
   const c=byId(AD.cat),E=q("#admEd");
+  if(AD.batch&&c.id==="arts")return batchRender();
   if(!AD.draft){E.innerHTML=`<div class="adm-empty">Choose an item on the left, or press Add.</div>`;return}
   const it=itemsOf(c).find(x=>x.id===AD.id),isNew=!it||it.isNew&&!it.over&&!it.key;
   const d=AD.draft;
@@ -4089,6 +4354,7 @@ function renderEditor(){
     if(kind==="text")h=`<input type="text" data-k="${k}" data-kind="text" value="${esc(d[k])}">`;
     else if(kind==="number")h=`<input type="number" data-k="${k}" data-kind="number" value="${esc(d[k])}">`;
     else if(kind==="cat")h=`<input type="text" data-k="${k}" data-kind="text" list="dl_${k}" value="${esc(d[k])}"><datalist id="dl_${k}">${distinct(c,k).map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`;
+    else if(kind==="date")h=`<input type="date" data-k="${k}" data-kind="text" value="${esc(d[k])}" style="color-scheme:dark">`;
     else if(kind==="area")h=`<textarea data-k="${k}" data-kind="text" rows="3">${esc(d[k])}</textarea>`;
     else if(kind==="big")h=`<textarea class="big" data-k="${k}" data-kind="text">${esc(d[k])}</textarea>`;
     else if(kind==="lines"||kind==="paras"||kind==="links"||kind==="imgs"||kind==="pairs")h=`<textarea class="${kind==="paras"?"big":""}" data-k="${k}" data-kind="${kind}" rows="${kind==="paras"?10:6}">${esc(toStr(kind,d[k]))}</textarea>${kind==="imgs"?`<div style="margin-top:8px"><label class="adm-b up" style="display:inline-block;cursor:pointer">Add a photo<input type="file" accept="image/*" data-up="${k}" data-add="1" style="display:none"></label></div>`:""}`;
@@ -4166,9 +4432,133 @@ async function restore(){
   const c=byId(AD.cat),it=itemsOf(c).find(x=>x.id===AD.id);if(!it)return;
   try{await unpersist(it.key);AD.dirty=true;adT("Original restored.");select(AD.id)}catch(e){adT(e.message||"Failed",true)}
 }
+/* ---- batch import of articles (text files + images, or a Google Drive folder) ---- */
+const BT={files:[],rows:[],mode:"file",start:"",every:1,busy:false};
+const btToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const btAdd=(iso,n)=>{const p=iso.split("-").map(Number),d=new Date(p[0],p[1]-1,p[2]+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const btBase=n=>String(n).replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+const btIsImg=f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name);
+const btIsTxt=f=>/^text\//.test(f.type)||/\.(txt|md|markdown|text)$/i.test(f.name);
+function btDate(s){
+  s=String(s||"").trim();if(!s)return "";
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+  m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/);if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+  const d=new Date(s);if(!isNaN(d)){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  return "";
+}
+/* Title: ... / Category: ... / Teaser: ... / Minutes: ... / Publish: ... / Image: ... then a blank line and the article */
+function btParse(name,txt){
+  const lines=String(txt).replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").trim().split("\n"),meta={};
+  const re=/^(title|headline|category|teaser|excerpt|summary|minutes|min|read|publish|date|image|photo)\s*:\s*(.*)$/i;
+  const key={headline:"title",excerpt:"teaser",summary:"teaser",min:"minutes",read:"minutes",date:"publish",photo:"image"};
+  let i=0;
+  const eat=()=>{for(;;){let k=i;while(k<lines.length&&!lines[k].trim())k++;const m=lines[k]&&lines[k].match(re);if(!m)break;const kk=m[1].toLowerCase();meta[key[kk]||kk]=m[2].trim();i=k+1}};
+  eat();
+  if(!meta.title){let k=0;while(k<lines.length&&!lines[k].trim())k++;
+    if(k<lines.length&&!re.test(lines[k])){meta.title=lines[k].replace(/^#+\s*/,"").trim();i=k+1;eat()}}
+  const body=lines.slice(i).join("\n").trim().split(/\n\s*\n/).map(p=>p.replace(/\s*\n\s*/g," ").trim()).filter(Boolean);
+  const words=body.join(" ").split(/\s+/).filter(Boolean).length;
+  let ex=meta.teaser||"";if(!ex&&body[0]&&!/^##\s/.test(body[0])){ex=body[0];if(ex.length>150){ex=ex.slice(0,150).replace(/\s+\S*$/,"")+"…"}}
+  const mn=parseInt(meta.minutes,10);
+  return{name,t:meta.title||btBase(name),cat:meta.category||"Stories",ex,body,min:mn>0?mn:Math.max(1,Math.round(words/200)),pub:btDate(meta.publish),imgName:meta.image||""};
+}
+async function btBuild(){
+  const imgs=BT.files.filter(btIsImg),txts=BT.files.filter(btIsTxt).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const byName={};imgs.forEach(f=>{byName[f.name.toLowerCase()]=f;byName[btBase(f.name)]=byName[btBase(f.name)]||f});
+  const rows=[];
+  for(const f of txts){
+    const r=btParse(f.name,await f.text());r.file=f;
+    const slug=btBase(r.t);
+    r.img=(r.imgName&&(byName[r.imgName.toLowerCase()]||byName[btBase(r.imgName)]))||byName[btBase(f.name)]||byName[slug]||null;
+    r.err=!r.body.length?"The file has no article text":!r.img?"No matching image. Name it "+f.name.replace(/\.[^.]+$/,"")+".jpg or add an Image: line":"";
+    rows.push(r)}
+  BT.rows=rows;btFinal();
+}
+function btFinal(){
+  const today=btToday();let n=0;
+  BT.rows.forEach(r=>{
+    if(BT.mode==="now")r.final=today;
+    else if(BT.mode==="spread"){r.final=r.err?"":btAdd(BT.start||today,n*Math.max(1,BT.every||1));if(!r.err)n++}
+    else r.final=r.pub||today});
+}
+function btRows(){
+  const box=q("#btRows");if(!box)return;
+  const today=btToday(),ok=BT.rows.filter(r=>!r.err),sch=ok.filter(r=>r.final>today).length;
+  box.innerHTML=(BT.rows.length?`<p class="bt-sum">${BT.rows.length} text file${BT.rows.length===1?"":"s"} found. ${ok.length} ready to import${sch?`, ${sch} scheduled for a later date`:""}${BT.rows.length-ok.length?`, ${BT.rows.length-ok.length} need attention`:""}.</p>`:"")+
+   `<div class="bt-rows">`+BT.rows.map((r,i)=>`<div class="bt-row${r.err?" bad":""}"><span class="th"${r.img?` style="background-image:url('${r.url||(r.url=URL.createObjectURL(r.img))}')"`:""}></span><span><b>${esc(r.t)}</b><small>${esc(r.err||(r.cat+" · "+r.min+" min · "+r.body.length+" paragraph"+(r.body.length===1?"":"s")))}</small></span><span><span class="st${!r.err&&r.final>today?" sch":""}">${r.err?"Skipped":(r.final>today?"Goes live "+r.final:"Live "+(r.final===today?"today":r.final))}</span><button class="x" type="button" data-rm="${i}" aria-label="Remove">×</button></span></div>`).join("")+`</div>`;
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const r=BT.rows[+b.dataset.rm];BT.files=BT.files.filter(f=>f!==r.file&&f!==r.img);BT.rows.splice(+b.dataset.rm,1);btFinal();btRows()});
+  const go=q("#btGo");if(go){go.disabled=BT.busy||!ok.length;go.textContent=ok.length?"Import "+ok.length+" article"+(ok.length===1?"":"s"):"Import"}
+}
+async function btRefresh(){await btBuild();btRows()}
+async function btPick(list){BT.files=BT.files.concat([...list]);await btRefresh()}
+function btDriveId(raw){const m=String(raw).match(/folders\/([A-Za-z0-9_-]+)/)||String(raw).match(/[?&]id=([A-Za-z0-9_-]+)/)||String(raw).trim().match(/^([A-Za-z0-9_-]{12,})$/);return m?m[1]:""}
+async function btDrive(){
+  const id=btDriveId(q("#btFolder").value),key=q("#btKey").value.trim(),st=q("#btDriveMsg");
+  if(!id)return adT("Paste the link to the Drive folder.",true);
+  if(!key)return adT("Paste a Google API key.",true);
+  try{localStorage.setItem("ck_drive_folder",q("#btFolder").value.trim());localStorage.setItem("ck_drive_key",key)}catch(e){}
+  const api="https://www.googleapis.com/drive/v3/files",say=m=>{st.textContent=m};
+  const get=async(u,kind)=>{const r=await fetch(u);if(!r.ok){const e=new Error("Drive answered "+r.status);e.status=r.status;throw e}return kind==="json"?r.json():kind==="text"?r.text():r.blob()};
+  try{
+    say("Reading the folder…");let files=[],tok="";
+    do{const j=await get(api+"?q="+encodeURIComponent("'"+id+"' in parents and trashed=false")+"&fields="+encodeURIComponent("nextPageToken,files(id,name,mimeType)")+"&pageSize=200"+(tok?"&pageToken="+tok:"")+"&key="+encodeURIComponent(key),"json");files=files.concat(j.files||[]);tok=j.nextPageToken||""}while(tok);
+    const use=files.filter(f=>f.mimeType==="application/vnd.google-apps.document"||/^text\//.test(f.mimeType)||/^image\//.test(f.mimeType)||/\.(txt|md|jpe?g|png|webp)$/i.test(f.name));
+    if(!use.length){say("No text files or images found in that folder.");return}
+    const got=[];let n=0;
+    for(const f of use){n++;say("Downloading "+n+" of "+use.length+"…");
+      if(f.mimeType==="application/vnd.google-apps.document"){const t=await get(api+"/"+f.id+"/export?mimeType=text%2Fplain&key="+encodeURIComponent(key),"text");got.push(new File([t],f.name.replace(/\.[^.]+$/,"")+".txt",{type:"text/plain"}))}
+      else if(/^image\//.test(f.mimeType)||/\.(jpe?g|png|webp)$/i.test(f.name)){const b=await get(api+"/"+f.id+"?alt=media&key="+encodeURIComponent(key),"blob");got.push(new File([b],f.name,{type:b.type||f.mimeType||"image/jpeg"}))}
+      else{const t=await get(api+"/"+f.id+"?alt=media&key="+encodeURIComponent(key),"text");got.push(new File([t],f.name,{type:"text/plain"}))}}
+    say("Loaded "+got.length+" files from Drive.");await btPick(got);
+  }catch(e){say(e.status===403||e.status===404?"Drive refused. Share the folder as “Anyone with the link can view” and check that the API key allows the Drive API.":(e.status===400?"Drive did not accept the key or the folder link.":"Could not reach Google Drive. "+(e.message||"")))}
+}
+async function btImport(){
+  const ok=BT.rows.filter(r=>!r.err);if(!ok.length||BT.busy)return;
+  BT.busy=true;btRows();let done=0,fail=0;const go=q("#btGo"),t0=Date.now();
+  for(let i=0;i<ok.length;i++){
+    const r=ok[i];go.textContent="Importing "+(i+1)+" of "+ok.length+"…";
+    try{
+      const im=await shrink(r.img,1200),id="n"+t0.toString(36)+i;
+      await persist("arts--"+id,{type:"arts",data:{t:r.t,cat:r.cat,min:r.min,ex:r.ex,body:r.body,img:im.url,pub:r.final,_t:t0+i},deleted:false});
+      done++}catch(e){fail++;adT((r.t||r.name)+": "+(e.message||"could not save"),true);if(/room left/.test(e.message||""))break}
+  }
+  BT.busy=false;
+  if(done){AD.dirty=true;const today=btToday(),sch=ok.filter(r=>r.final>today).length;adT("Imported "+done+" article"+(done===1?"":"s")+(sch?", "+sch+" scheduled":"")+(fail?", "+fail+" failed":"")+".");
+    BT.files=[];BT.rows=[];renderList();renderCats()}
+  btRows();
+}
+const BT_TPL="Title: One pot, many names\nCategory: Culture\nTeaser: Sadza, nshima, pap and ugali: the same maize, stirred across a continent.\nMinutes: 3\nPublish: 2027-01-05\nImage: one-pot.jpg\n\nMaize meal porridge sits at the centre of the table across southern and eastern Africa.\n\nThe grain and the stirring are the same. What changes is the thickness and what sits beside it.\n\n## A heading inside the article\n\nStart a line with ## to make a heading.\n";
+function batchRender(){
+  const E=q("#admEd");let saved={f:"",k:""};try{saved.f=localStorage.getItem("ck_drive_folder")||"";saved.k=localStorage.getItem("ck_drive_key")||""}catch(e){}
+  if(!BT.start)BT.start=btAdd(btToday(),1);
+  E.innerHTML=`<div class="adm-ed bt"><h3>Batch import articles</h3><p class="sub">Each text file becomes one article. Give the image the same name as its text file (sadza.txt and sadza.jpg), or write an Image: line inside the text file.</p>
+   <div class="bt-box"><label class="adm-b up">Choose text files and images<input id="btFiles" type="file" multiple accept=".txt,.md,.text,text/plain,text/markdown,image/*"></label><button class="adm-b" id="btTpl" type="button">Example text file</button></div>
+   <details class="bt-drive"${saved.k?" open":""}><summary>Or load a Google Drive folder</summary>
+    <label><span>Folder link</span><input id="btFolder" type="text" placeholder="https://drive.google.com/drive/folders/…" value="${esc(saved.f)}"></label>
+    <label><span>Google API key</span><input id="btKey" type="password" autocomplete="off" placeholder="AIza…" value="${esc(saved.k)}"><small>Share the folder as “Anyone with the link can view”. The key is kept in this browser only.</small></label>
+    <button class="adm-b" id="btLoad" type="button">Load from Drive</button> <small id="btDriveMsg"></small></details>
+   <fieldset class="bt-sch"><legend>When should they go live?</legend>
+    <label><input type="radio" name="btm" value="file"${BT.mode==="file"?" checked":""}> Use the Publish: date in each file (no date means today)</label>
+    <label><input type="radio" name="btm" value="now"${BT.mode==="now"?" checked":""}> Publish everything today</label>
+    <label><input type="radio" name="btm" value="spread"${BT.mode==="spread"?" checked":""}> Spread them out: one every <input type="number" id="btEvery" min="1" max="30" value="${BT.every}"> day(s) starting <input type="date" id="btStart" value="${BT.start}"></label></fieldset>
+   <div id="btRows"></div>
+   <div class="adm-acts"><button class="adm-b gold" id="btGo" disabled>Import</button><button class="adm-b" id="btClear" type="button">Clear</button></div>
+   <div class="bt-fmt"><b>Text file format</b><pre>${esc(BT_TPL)}</pre>The first lines can be Title, Category, Teaser, Minutes, Publish and Image, in any order. Everything after a blank line is the article, one paragraph per blank line. Title, Teaser and Minutes are worked out for you when left out. Scheduled articles stay hidden on the site until their date.</div></div>`;
+  q("#btFiles").onchange=e=>{btPick(e.target.files);e.target.value=""};
+  q("#btTpl").onclick=()=>{const b=new Blob([BT_TPL],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="example-article.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+  q("#btLoad").onclick=btDrive;
+  E.querySelectorAll('[name="btm"]').forEach(r=>r.onchange=()=>{BT.mode=r.value;btFinal();btRows()});
+  q("#btEvery").oninput=e=>{BT.every=Math.max(1,parseInt(e.target.value,10)||1);BT.mode="spread";E.querySelector('[name="btm"][value="spread"]').checked=true;btFinal();btRows()};
+  q("#btStart").oninput=e=>{BT.start=e.target.value||btAdd(btToday(),1);BT.mode="spread";E.querySelector('[name="btm"][value="spread"]').checked=true;btFinal();btRows()};
+  q("#btGo").onclick=btImport;
+  q("#btClear").onclick=()=>{BT.files=[];BT.rows=[];btRows()};
+  btFinal();btRows();
+}
+function batchView(){AD.batch=true;AD.id=null;AD.draft=null;renderList();renderEditor();if(q("#adm").classList.contains("stack"))q("#admEd").scrollIntoView({behavior:"smooth",block:"start"})}
+
 function add(){
   const c=byId(AD.cat),id="n"+Date.now().toString(36);
-  AD.id=id;AD.draft=c.neu();AD.orig=clone(AD.draft);AD.arm=false;
+  AD.batch=false;AD.id=id;AD.draft=c.neu();AD.orig=clone(AD.draft);AD.arm=false;
   /* a draft is not in the list until it is saved */
   renderList();renderEditor();
   q("#admEd").querySelector("input,textarea")&&q("#admEd").querySelector("input,textarea").focus();
@@ -4186,7 +4576,7 @@ function build(){
   const d=document.createElement("div");d.id="adm";d.className="adm";d.setAttribute("role","dialog");d.setAttribute("aria-label","Backstage admin");
   d.innerHTML=`<div class="adm-top"><img src="img/logo-dark.jpg" alt="" onerror="this.remove()"><b>Backstage</b><span class="sp"></span><button class="adm-b" id="admExp">Export</button><button class="adm-b" id="admOut">Sign out</button><button class="adm-b gold" id="admClose">Close</button></div>
   <div id="admLogin" style="display:none;flex:1;overflow:auto;padding:20px"></div>
-  <div id="admApp" class="adm-body" style="display:none"><div class="adm-col"><div class="adm-cats" id="admCats"></div></div><div class="adm-col"><div class="adm-listh"><input id="admQ" type="search" placeholder="Search" aria-label="Search"><button class="adm-b gold" id="admAdd">+ Add</button></div><div id="admList"></div></div><div class="adm-col" id="admEd"></div></div>`;
+  <div id="admApp" class="adm-body" style="display:none"><div class="adm-col"><div class="adm-cats" id="admCats"></div></div><div class="adm-col"><div class="adm-listh"><input id="admQ" type="search" placeholder="Search" aria-label="Search"><button class="adm-b" id="admBatch" style="display:none">Batch</button><button class="adm-b gold" id="admAdd">+ Add</button></div><div id="admList"></div></div><div class="adm-col" id="admEd"></div></div>`;
   document.body.appendChild(d);
   const t=document.createElement("div");t.id="admToast";t.className="adm-toast";document.body.appendChild(t);
   /* keep the site's own keys, wheel and touch from moving the slides underneath */
@@ -4194,7 +4584,7 @@ function build(){
   q("#admClose").onclick=()=>closeAdmin();
   q("#admExp").onclick=exportJson;
   q("#admOut").onclick=async()=>{try{sessionStorage.removeItem("admDemo")}catch(e){}if(AD.mode==="neon"){try{await aj("/sign-out",{})}catch(e){}}AD.mode="";AD.id=null;AD.draft=null;loginView("in");show("login");if(AD.dirty)adT("Signed out.")};
-  q("#admAdd").onclick=add;
+  q("#admAdd").onclick=add;q("#admBatch").onclick=batchView;
   q("#admQ").oninput=e=>{AD.filter=e.target.value;renderList()};
   d.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdmin()});
 }
