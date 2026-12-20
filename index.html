@@ -1730,6 +1730,76 @@ html.dm-open .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .bt-fmt{margin-top:16px;border-top:1px solid #2b2742;padding-top:12px;font-size:.85rem;color:#b9b2cf}
 .bt-fmt pre{white-space:pre-wrap;background:#100d20;border:1px solid #2b2742;border-radius:12px;padding:10px 12px;color:#e7dfd3;font-size:.8rem;line-height:1.5}
 </style>
+<style>
+/* ===== black card ===== */
+.kc{aspect-ratio:1.586;perspective:1400px;container-type:inline-size;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;width:100%}
+.kc:focus-visible{outline:3px solid #f2b83b;outline-offset:4px;border-radius:5cqw}
+.kc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.kc.flip .kc-in{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.kc-in{transition:none}}
+.kc-f,.kc-b{position:absolute;inset:0;border-radius:5.2cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#fff;box-shadow:0 22px 40px -18px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.1)}
+.kc-f{padding:5.6cqw 6.4cqw 5.2cqw;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(130% 100% at 100% 0,#37373e 0,#17171a 42%,#070708 100%)}
+.kc-f::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px);pointer-events:none}
+.kc-f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.08) 50%,transparent 62%);pointer-events:none}
+.kc-f>*{position:relative;z-index:1}
+.kc-b{transform:rotateY(180deg);background:radial-gradient(120% 100% at 0 100%,#26262b 0,#111114 50%,#060607 100%)}
+.kc-top{display:flex;justify-content:space-between;align-items:center}
+.kc-logo{width:24cqw;height:auto;display:block;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.kc-logo.s{width:17cqw}
+.kc-tier{font:700 2.3cqw "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:1.6cqw 3.4cqw;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.kc-mid{display:flex;align-items:center;gap:3.4cqw}
+.kc-chip{width:12.5cqw;flex:none}
+.kc-nfc{width:7cqw;height:7cqw;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;opacity:.85;flex:none}
+.kc-ph{margin-left:auto;width:17cqw;height:17cqw;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#2c2c33;color:#f2b83b;font:700 7cqw Quicksand,system-ui,sans-serif;box-shadow:0 0 0 .6cqw #f2b83b,0 6px 16px rgba(0,0,0,.5)}
+.kc-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.kc-num{font:600 5.2cqw ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.kc-bot{display:flex;align-items:flex-end;gap:5cqw}
+.kc-bot small{display:block;font:600 1.9cqw "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:.6cqw}
+.kc-bot b{font:700 3.3cqw "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;display:block;max-width:44cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kc-st{margin-left:auto;text-align:right}
+.kc-st b{font:700 6.6cqw/1 Quicksand,system-ui,sans-serif;text-transform:none;letter-spacing:0;max-width:none}
+.kc-mag{position:absolute;left:0;right:0;top:9%;height:17%;background:linear-gradient(#050506,#2b2723 46%,#0c0b0b);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(255,255,255,.05)}
+.kc-sig{position:absolute;left:6cqw;right:6cqw;top:34%;height:14%;display:flex;border-radius:1cqw;overflow:hidden}
+.kc-sg{flex:1;background:repeating-linear-gradient(0deg,#f4f1ea 0 1.1cqw,#e1dccf 1.1cqw 1.35cqw);color:#222;font:italic 600 5cqw "Playfair Display",Georgia,serif;display:flex;align-items:center;padding-left:3cqw;white-space:nowrap;overflow:hidden}
+.kc-cv{width:17cqw;background:#fff;color:#111;font:700 4.4cqw ui-monospace,Menlo,monospace;display:grid;place-items:center;letter-spacing:.08em}
+.kc-fine{position:absolute;left:6cqw;right:6cqw;top:53%;margin:0;font-size:2.4cqw;line-height:1.55;color:#a9a9b4}
+.kc-bb{position:absolute;left:6cqw;right:6cqw;bottom:5cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
+.kc-bb small{display:block;font:600 1.9cqw "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.kc-bb b{font:700 3.6cqw ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.kc-holo{width:9cqw;height:9cqw;border-radius:50%;background:conic-gradient(#f2b83b,#d4534f,#2f2a5e,#1f7a63,#f2b83b);opacity:.85;margin-left:auto;margin-right:auto}
+.kc-hint{margin:10px 0 0;text-align:center;font-size:.76rem;color:#8a90a8}
+/* member profile picture block */
+.mprof{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;margin:0 0 16px;box-shadow:0 2px 12px rgba(20,24,58,.07)}
+.mp-av{position:relative;flex:none;width:72px;height:72px;border-radius:50%;border:0;padding:0;overflow:hidden;background:#2f2a5e;color:#f2b83b;font:800 1.9rem Quicksand,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 3px #f2b83b}
+.mp-av img{width:100%;height:100%;object-fit:cover;display:block}
+.mp-av i{position:absolute;left:0;right:0;bottom:0;height:26px;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.mp-av i svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mprof b{display:block;font-size:1.05rem}
+.mprof small{display:block;color:#6b7190;font-size:.8rem;margin:1px 0 8px;overflow-wrap:anywhere}
+.mprof .mp-b{display:flex;gap:8px;flex-wrap:wrap}
+.mprof .mp-b button{border:1px solid #d5d9e6;background:#fff;color:#14183a;border-radius:99px;padding:6px 13px;font:600 .78rem var(--body);cursor:pointer}
+.mprof .mp-b button:hover{border-color:#2f2a5e}
+.mb-av,.fm-av{background-size:cover;background-position:center}
+/* Backstage profile */
+.adm-prof{display:none;flex:1;overflow:auto;padding:22px}
+.ap{max-width:980px;margin:0 auto}
+.ap h2{margin:0 0 4px}
+.ap .sub{margin:0 0 20px;color:#b9b2cf;font-size:.92rem}
+.ap-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.adm.stack .ap-grid{grid-template-columns:1fr}
+.ap .kc-hint{color:#8f88aa}
+.ap-form{display:grid;gap:14px}
+.ap-ph{display:flex;align-items:center;gap:14px}
+.ap-ph .av{width:84px;height:84px;border-radius:50%;background:#241f48 center/cover no-repeat;display:grid;place-items:center;color:#f2b83b;font:800 2rem Quicksand,system-ui,sans-serif;box-shadow:0 0 0 3px #f2b83b;overflow:hidden}
+.ap-ph input[type=file]{display:none}
+.ap-form label.f{display:block}
+.ap-form label.f span{display:block;font-size:.8rem;color:#b9b2cf;margin-bottom:4px}
+.ap-form label.f input{width:100%;box-sizing:border-box;border:1px solid #3a3560;background:#14102a;border-radius:12px;padding:10px 12px;outline:0;color:inherit}
+.ap-form label.f input:focus{border-color:#f2b83b}
+.ap-form label.f input[readonly]{opacity:.65}
+.adm-top #admProfBtn{display:none;align-items:center;gap:8px}
+.adm-top #admProfBtn i{width:22px;height:22px;border-radius:50%;background:#241f48 center/cover;display:none}
+</style>
 <style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000}</style>
 </head>
 <body>
@@ -3812,6 +3882,38 @@ const TIERS=[
   render();
 })();
 
+/* ---------- black card (front + back with magnetic strip) shared by the member area and Backstage ---------- */
+window.CKcard=(function(){
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  /* o: {name, tier, num, since, statV, statL, photo, code, fine} */
+  function html(o){
+    const d=new Date(o.since||Date.now()),mm=String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getFullYear()).slice(2);
+    const ini=(o.name||"?").trim().charAt(0).toUpperCase(),logo=window.YUMI||"";
+    const cv=String(o.code||"").replace(/\D/g,"").slice(-3).padStart(3,"0");
+    return `<div class="kc" tabindex="0" role="button" aria-pressed="false" aria-label="Card for ${esc(o.name)}. Press to turn it over."><div class="kc-in">
+      <div class="kc-f"><div class="kc-top"><img class="kc-logo" alt="Yumi" src="${logo}"><span class="kc-tier">${esc(o.tier)}</span></div>
+       <div class="kc-mid"><svg class="kc-chip" viewBox="0 0 48 36" aria-hidden="true"><rect width="48" height="36" rx="7" fill="#e8c46b"/><path d="M0 12h14v12H0M34 12h14v12H34M14 0v36M34 0v36M14 18h20" stroke="#a9842c" stroke-width="1.4" fill="none"/></svg>
+        <svg class="kc-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7M11 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"/></svg>
+        <span class="kc-ph">${o.photo?`<img alt="" src="${esc(o.photo)}">`:esc(ini)}</span></div>
+       <div class="kc-num">•••• •••• •••• ${esc(o.num)}</div>
+       <div class="kc-bot"><div><small>${esc(o.who||"Member")}</small><b>${esc(o.name)}</b></div><div><small>Since</small><b>${mm}</b></div><div class="kc-st"><b>${esc(o.statV)}</b><small>${esc(o.statL)}</small></div></div></div>
+      <div class="kc-b"><div class="kc-mag"></div>
+       <div class="kc-sig"><span class="kc-sg">${esc(o.name)}</span><span class="kc-cv">${cv}</span></div>
+       <p class="kc-fine">${esc(o.fine||"Chikafu member card. Not a payment card. Points are rewards only and have no cash value.")} Questions: +263 77 428 0811 · www.chikafu.org</p>
+       <div class="kc-bb"><div><small>${esc(o.idLabel||"Member ID")}</small><b>${esc(o.code)}</b></div><span class="kc-holo" aria-hidden="true"></span><img class="kc-logo s" alt="Yumi" src="${logo}"></div></div>
+     </div></div><p class="kc-hint">Tap the card to turn it over</p>`}
+  function flip(c){const on=c.classList.toggle("flip");c.setAttribute("aria-pressed",String(on))}
+  document.addEventListener("click",e=>{const c=e.target.closest(".kc");if(c)flip(c)});
+  document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("kc")){e.preventDefault();flip(e.target)}});
+  /* square, face-friendly crop of a chosen photo, as a small JPEG */
+  function crop(file,size){return new Promise((res,rej)=>{
+    const fr=new FileReader();fr.onerror=()=>rej(new Error("Could not read that file."));
+    fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("That is not an image."));
+      im.onload=()=>{const s=Math.min(im.width,im.height),cv=document.createElement("canvas");cv.width=cv.height=size||360;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,(im.width-s)/2,(im.height-s)*.3,s,s,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.86))};
+      im.src=fr.result};fr.readAsDataURL(file)})}
+  return{html,crop};
+})();
+
 /* ---------- membership: plans, member card, favourites, shopping lists, price compare ---------- */
 window.CKMember=(function(){
   const STORES=["OK Zimbabwe","TM Pick n Pay","Spar","Local market"];
@@ -3907,10 +4009,11 @@ window.CKMember=(function(){
     const a=digits(wa),b=digits(m.wa);if(a.length<7||a.slice(-9)!==b.slice(-9))return "That WhatsApp number does not match this email.";
     D.cur=m.email;save();chip();return ""}
   function signOut(){D.cur="";save();chip()}
+  function setAv(e,m){if(!e)return;if(m&&m.photo){e.style.backgroundImage="url('"+m.photo+"')";e.textContent=""}else{e.style.backgroundImage="";e.textContent=m?(m.name||"M").charAt(0).toUpperCase():"G"}}
   /* fold menu profile button */
   function chip(){
     const p=$("#fmProf");if(!p)return;const m=me();
-    p.querySelector(".fm-av").textContent=m?(m.name||"M").charAt(0).toUpperCase():"G";
+    setAv(p.querySelector(".fm-av"),m);
     p.querySelector(".fm-tx b").textContent=m?m.name+" "+m.surname:"Guest";
     p.querySelector(".fm-tx small").textContent=m?m.tierName+" member · "+m.pts+" pts":"Sign in or join";
     p.title=m?"My member card":"Sign in or join"}
@@ -3932,13 +4035,12 @@ window.CKMember=(function(){
    tag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.2"/></svg>',
    card:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>'};
   const dateS=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})};
+  const cardOf=m=>({name:m.name+" "+m.surname,tier:m.tierName+" member",num:m.num,since:m.since,statV:(m.pts||0).toLocaleString(),statL:"points",photo:m.photo||"",code:m.code,who:"Member",idLabel:"Member ID"});
+  const camI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+  const profileV=m=>`<div class="mprof"><button type="button" class="mp-av" data-act="photo" aria-label="Change profile picture">${m.photo?`<img alt="" src="${esc(m.photo)}">`:esc((m.name||"M").charAt(0).toUpperCase())}<i>${camI}</i></button><input type="file" id="mpFile" accept="image/*" hidden><div><b>${esc(m.name+" "+m.surname)}</b><small>${esc(m.email)} · ${esc(m.tierName)} member</small><div class="mp-b"><button type="button" data-act="photo">${m.photo?"Change photo":"Add a photo"}</button>${m.photo?'<button type="button" data-act="unphoto">Remove</button>':""}</div></div></div>`;
   function homeV(m){
     const mm=String(new Date(m.since).getMonth()+1).padStart(2,"0")+"/"+String(new Date(m.since).getFullYear()).slice(2);
-    return `<div class="mcard"><div class="mc-top"><span class="mc-brand">chikafu</span><span class="mc-tier">${esc(m.tierName)}</span></div>
-     <div class="mc-mid"><svg class="mc-chip" viewBox="0 0 48 36" aria-hidden="true"><rect width="48" height="36" rx="7" fill="#e8c46b"/><path d="M0 12h14v12H0M34 12h14v12H34M14 0v36M34 0v36M14 18h20" stroke="#a9842c" stroke-width="1.4" fill="none"/></svg>
-     <svg class="mc-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7M11 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"/></svg></div>
-     <div class="mc-num">•••• •••• •••• ${esc(m.num)}</div>
-     <div class="mc-bot"><div><small>Member</small><b>${esc(m.name+" "+m.surname)}</b></div><div><small>Since</small><b>${mm}</b></div><div class="mc-pts"><b>${m.pts.toLocaleString()}</b><small>points</small></div></div></div>
+    return `${profileV(m)}${CKcard.html(cardOf(m))}
      <div class="mpts"><div><small>Available points</small><b>${m.pts.toLocaleString()}</b></div><span class="mst">Awaiting admin confirmation</span></div>
      <p class="mid">Member ID <b>${esc(m.code)}</b>. Quote it when the admin confirms your membership on WhatsApp.</p>
      <div class="macts"><button type="button" data-act="go" data-v="fav">${IC.heart}<b>Favourites</b><small>${m.fav.length}</small></button><button type="button" data-act="go" data-v="lists">${IC.list}<b>Lists</b><small>${m.lists.length}</small></button><button type="button" data-act="go" data-v="price">${IC.tag}<b>Prices</b><small>Compare</small></button></div>
@@ -4005,7 +4107,7 @@ window.CKMember=(function(){
   const TITLES={home:"My card",fav:"Favourites",lists:"Lists",price:"Prices"};
   function render(keep){
     const m=me();$("#mbT").textContent=m?TITLES[st.view]||"My card":"Member card";
-    $("#mbAv").textContent=m?(m.name||"M").charAt(0).toUpperCase():"G";
+    setAv($("#mbAv"),m);
     tabs.hidden=!m;
     body.innerHTML=!m?signV():st.view==="fav"?favV(m):st.view==="lists"?listsV(m):st.view==="price"?priceV(m):homeV(m);
     tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===st.view?"page":"false"));
@@ -4013,6 +4115,8 @@ window.CKMember=(function(){
   const toastS=m=>{try{toast(m)}catch(e){}};
   body.addEventListener("click",e=>{
     const b=e.target.closest("[data-act]");if(!b)return;const m=me(),a=b.dataset.act;
+    if(a==="photo"){const f=$("#mpFile");if(f)f.click();return}
+    if(a==="unphoto"){delete m.photo;save();chip();render(1);toastS("Photo removed");return}
     if(a==="go"){st.view=b.dataset.v;st.list=null;st.create=null;render()}
     else if(a==="out"){signOut();st={view:"home",list:null,create:null,pq:"",pa:"All"};render();markFavs()}
     else if(a==="plans"){close();setTimeout(()=>goTo("pricing"),150)}
@@ -4039,6 +4143,9 @@ window.CKMember=(function(){
     if(e.target.id==="mcQ"){st.create.q=e.target.value;st.create.name=$("#mcName").value;const p=e.target.selectionStart;render(1);const n=$("#mcQ");n.focus();n.setSelectionRange(p,p)}
     else if(e.target.id==="mpQ"){st.pq=e.target.value;const p=e.target.selectionStart;render(1);const n=$("#mpQ");n.focus();n.setSelectionRange(p,p)}
     else if(e.target.id==="mcName"&&st.create)st.create.name=e.target.value});
+  body.addEventListener("change",async e=>{
+    if(e.target.id!=="mpFile")return;const f=e.target.files&&e.target.files[0],m=me();if(!f||!m)return;
+    try{m.photo=await CKcard.crop(f,360);save();chip();render(1);toastS("Profile picture updated")}catch(x){toastS(x.message||"Could not use that photo")}});
   body.addEventListener("submit",e=>{
     e.preventDefault();
     if(e.target.id==="mbSign"){const r=signIn($("#msE").value,$("#msW").value);if(r){$("#msErr").textContent=r;return}st.view="home";render();markFavs()}
@@ -4245,7 +4352,7 @@ function modeNote(){
 function stack(){q("#adm").classList.toggle("stack",innerWidth<900||R.classList.contains("mob"))}
 
 /* ---- screens ---- */
-function show(view){q("#admExp").style.display=q("#admOut").style.display=view==="app"?"":"none";q("#admLogin").style.display=view==="login"?"flex":"none";q("#admApp").style.display=view==="app"?"":"none"}
+function show(view){profOff();{const pb=q("#admProfBtn");if(pb)pb.style.display=view==="app"?"inline-flex":"none"}q("#admExp").style.display=q("#admOut").style.display=view==="app"?"":"none";q("#admLogin").style.display=view==="login"?"flex":"none";q("#admApp").style.display=view==="app"?"":"none"}
 function loginView(mode,msg){
   const L=q("#admLogin");AD.lm=mode||"in";
   const reset=AD.lm==="reset";
@@ -4304,7 +4411,7 @@ async function trySession(){
   return false;
 }
 
-function enter(){show("app");AD.cat=AD.cat||"hero";AD.id=null;AD.draft=null;render()}
+function enter(){show("app");profNav();AD.cat=AD.cat||"hero";AD.id=null;AD.draft=null;render()}
 function render(){renderCats();renderList();renderEditor()}
 
 function renderCats(){
@@ -4432,6 +4539,33 @@ async function restore(){
   const c=byId(AD.cat),it=itemsOf(c).find(x=>x.id===AD.id);if(!it)return;
   try{await unpersist(it.key);AD.dirty=true;adT("Original restored.");select(AD.id)}catch(e){adT(e.message||"Failed",true)}
 }
+/* ---- my profile: picture and black card ---- */
+const profKey=()=>"profile--"+String(AD.email||"admin").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const profGet=()=>Object.assign({name:"",role:"",photo:"",since:0},(CMS[profKey()]||{}).data||{});
+const profHash=()=>{let h=7;String(AD.email||"admin").split("").forEach(c=>{h=(h*31+c.charCodeAt(0))>>>0});return h};
+const profName=p=>p.name||(String(AD.email||"Admin").split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())||"Admin");
+function profCardData(p){const h=profHash();return{name:profName(p),tier:p.role||"Backstage admin",num:String(1000+h%9000),since:p.since||Date.now(),statV:"Admin",statL:"access",photo:p.photo,code:"BS-"+h.toString(36).toUpperCase().padStart(6,"0").slice(-6),who:"Cardholder",idLabel:"Staff ID",fine:"Chikafu Backstage access card. For authorised staff only. Not a payment card."}}
+function profNav(){const b=q("#admProfBtn");if(!b)return;const p=profGet(),i=b.querySelector("i");i.style.display=p.photo?"inline-block":"none";i.style.backgroundImage=p.photo?"url('"+p.photo+"')":""}
+function profOff(){const P=q("#admProf");if(P)P.style.display="none";const A=q("#admApp");if(A&&AD.mode)A.style.display="";const b=q("#admProfBtn");if(b){const s=b.querySelector("span");if(s)s.textContent="Profile"}}
+function profToggle(){const P=q("#admProf");if(P.style.display==="block"){profOff();return}q("#admApp").style.display="none";P.style.display="block";q("#admProfBtn span").textContent="Content";profRender()}
+function profRender(){
+  const P=q("#admProf"),D=profGet();if(!D.since)D.since=Date.now();
+  P.innerHTML=`<div class="ap"><h2>My profile</h2><p class="sub">Your picture and Backstage card. Tap the card to see the back with the magnetic strip.</p>
+   <div class="ap-grid"><div><div id="apCard"></div></div><div class="ap-form">
+    <div class="ap-ph"><span class="av" id="apAv"></span><div style="display:grid;gap:8px"><label class="adm-b up">Upload a photo<input id="apFile" type="file" accept="image/*"></label><button class="adm-b" id="apRm" type="button">Remove photo</button></div></div>
+    <label class="f"><span>Name on the card</span><input id="apName" type="text" value="${esc(D.name)}" placeholder="${esc(profName({}))}"></label>
+    <label class="f"><span>Role</span><input id="apRole" type="text" value="${esc(D.role)}" placeholder="For example Site editor"></label>
+    <label class="f"><span>Signed in as</span><input type="text" readonly value="${esc(AD.email||"")}"></label>
+    <div class="adm-acts"><button class="adm-b gold" id="apSave" type="button">Save profile</button></div></div></div></div>`;
+  const draw=()=>{const old=q("#apCard .kc"),fl=old&&old.classList.contains("flip");q("#apCard").innerHTML=CKcard.html(profCardData(D));if(fl){const c=q("#apCard .kc");c.classList.add("flip");c.setAttribute("aria-pressed","true")}
+    const av=q("#apAv");av.style.backgroundImage=D.photo?"url('"+D.photo+"')":"";av.textContent=D.photo?"":profName(D).charAt(0).toUpperCase()};
+  draw();
+  q("#apName").oninput=e=>{D.name=e.target.value.trim();draw()};q("#apRole").oninput=e=>{D.role=e.target.value.trim();draw()};
+  q("#apFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{D.photo=await CKcard.crop(f,360);draw()}catch(x){adT(x.message,true)}e.target.value=""};
+  q("#apRm").onclick=()=>{D.photo="";draw()};
+  q("#apSave").onclick=async()=>{try{await persist(profKey(),{type:"profile",data:{name:D.name,role:D.role,photo:D.photo,since:D.since},deleted:false});profNav();adT("Profile saved.")}catch(x){adT(x.message||"Save failed",true)}};
+}
+
 /* ---- batch import of articles (text files + images, or a Google Drive folder) ---- */
 const BT={files:[],rows:[],mode:"file",start:"",every:1,busy:false};
 const btToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -4574,10 +4708,11 @@ function exportJson(){
 function build(){
   if(q("#adm"))return;
   const d=document.createElement("div");d.id="adm";d.className="adm";d.setAttribute("role","dialog");d.setAttribute("aria-label","Backstage admin");
-  d.innerHTML=`<div class="adm-top"><img src="img/logo-dark.jpg" alt="" onerror="this.remove()"><b>Backstage</b><span class="sp"></span><button class="adm-b" id="admExp">Export</button><button class="adm-b" id="admOut">Sign out</button><button class="adm-b gold" id="admClose">Close</button></div>
+  d.innerHTML=`<div class="adm-top"><img src="img/logo-dark.jpg" alt="" onerror="this.remove()"><b>Backstage</b><span class="sp"></span><button class="adm-b" id="admProfBtn" type="button"><i></i><span>Profile</span></button><button class="adm-b" id="admExp">Export</button><button class="adm-b" id="admOut">Sign out</button><button class="adm-b gold" id="admClose">Close</button></div>
   <div id="admLogin" style="display:none;flex:1;overflow:auto;padding:20px"></div>
   <div id="admApp" class="adm-body" style="display:none"><div class="adm-col"><div class="adm-cats" id="admCats"></div></div><div class="adm-col"><div class="adm-listh"><input id="admQ" type="search" placeholder="Search" aria-label="Search"><button class="adm-b" id="admBatch" style="display:none">Batch</button><button class="adm-b gold" id="admAdd">+ Add</button></div><div id="admList"></div></div><div class="adm-col" id="admEd"></div></div>`;
   document.body.appendChild(d);
+  {const pf=document.createElement("div");pf.id="admProf";pf.className="adm-prof";d.appendChild(pf);q("#admProfBtn").onclick=profToggle}
   const t=document.createElement("div");t.id="admToast";t.className="adm-toast";document.body.appendChild(t);
   /* keep the site's own keys, wheel and touch from moving the slides underneath */
   ["keydown","wheel","touchstart","touchmove","pointerdown"].forEach(ev=>d.addEventListener(ev,e=>{if(ev==="keydown"&&e.key==="Escape")return;e.stopPropagation()},{passive:true}));
