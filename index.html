@@ -1671,6 +1671,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
       <span class="dkm-cat" id="dkCat"></span>
       <h2 class="dkm-name" id="dkName"></h2>
       <p class="dkm-tag" id="dkTag"></p>
+      <div class="rm-dl" role="group" aria-label="Save this card"><button type="button" id="dkJpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download JPG</span></button><button type="button" id="dkPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download PDF</span></button></div>
     </div>
   </div>
   <section class="dkm-sheet" id="dkIng" aria-labelledby="dkhI" inert><div class="dkm-grab" aria-hidden="true"></div><h3 id="dkhI"><small>What you need</small>Ingredients</h3><div class="dkm-sc" tabindex="0"><ul class="ing" id="dkIngL"></ul></div></section>
@@ -1698,6 +1699,7 @@ setTimeout(function(){if(v&&(v.error||v.readyState===0))go()},5000);setTimeout(g
       <span class="wkm-cat" id="wkCat"></span>
       <h2 class="wkm-name" id="wkName"></h2>
       <p class="wkm-tag" id="wkTag"></p>
+      <div class="rm-dl" role="group" aria-label="Save this card"><button type="button" id="wkJpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download JPG</span></button><button type="button" id="wkPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Download PDF</span></button></div>
     </div>
   </div>
   <section class="wkm-sheet" id="wkTas" aria-labelledby="wkhT" inert><div class="wkm-grab" aria-hidden="true"></div><h3 id="wkhT"><small>In the glass</small>Tasting</h3><div class="wkm-sc sty" tabindex="0"><p id="wkNotes"></p><ul class="fx" id="wkFacts"></ul><a class="lnk" id="wkWeb" target="_blank" rel="noopener noreferrer">Official website</a></div></section>
@@ -2452,15 +2454,81 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
   render();
 })();
 
+/* ---------- shared JPG / PDF card maker for Drinks and Wines ---------- */
+window.CKshare=(function(){
+  const SANS='"Hanken Grotesk",Arial,sans-serif',SERIF='"Playfair Display",Georgia,serif';
+  const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  const wrap=(g,t,w)=>{const out=[];String(t||"").split(/\n/).forEach(par=>{let l="";par.split(/\s+/).filter(Boolean).forEach(x=>{const n=l?l+" "+x:x;if(g.measureText(n).width>w&&l){out.push(l);l=x}else l=n});if(l)out.push(l)});return out};
+  const sp=(g,px)=>{try{g.letterSpacing=px+"px"}catch(e){}};
+  /* o: {photo,eyebrow,title,tag,accent,cols:[{h,type:"dot"|"num"|"plain",items:[{b,t}]}]} */
+  async function draw(o,usePhoto){
+    const W=1080,H=1700,M=64,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+    g.fillStyle="#fff";g.fillRect(0,0,W,H);g.textBaseline="alphabetic";g.textAlign="center";
+    g.fillStyle=o.accent;g.font="700 24px "+SANS;sp(g,6);g.fillText(o.eyebrow.toUpperCase(),W/2,92);sp(g,0);
+    const ph=usePhoto?await loadImg(o.photo):null,PY=120,PH=700;
+    if(ph){const s=Math.min((W-2*M)/ph.width,PH/ph.height),w=ph.width*s,h=ph.height*s;const tc=document.createElement("canvas");tc.width=Math.round(w);tc.height=Math.round(h);const t=tc.getContext("2d");t.drawImage(ph,0,0,tc.width,tc.height);t.globalCompositeOperation="destination-in";
+    let m=t.createLinearGradient(0,0,tc.width,0);m.addColorStop(0,"rgba(0,0,0,0)");m.addColorStop(.09,"#000");m.addColorStop(.91,"#000");m.addColorStop(1,"rgba(0,0,0,0)");t.fillStyle=m;t.fillRect(0,0,tc.width,tc.height);
+    m=t.createLinearGradient(0,0,0,tc.height);m.addColorStop(0,"rgba(0,0,0,0)");m.addColorStop(.07,"#000");m.addColorStop(.93,"#000");m.addColorStop(1,"rgba(0,0,0,0)");t.fillStyle=m;t.fillRect(0,0,tc.width,tc.height);
+    g.globalCompositeOperation="multiply";g.drawImage(tc,(W-w)/2,PY+(PH-h)/2);g.globalCompositeOperation="source-over"}
+    /* title */
+    let ts=66,tl;for(;ts>=36;ts-=2){g.font="400 "+ts+"px "+SERIF;tl=wrap(g,o.title,W-2*M);if(tl.length<=2)break}
+    g.fillStyle="#1f1b17";let y=PY+PH+78;tl.forEach(l=>{g.fillText(l,W/2,y);y+=ts*1.12});
+    g.fillStyle="#5c5249";g.font="italic 400 27px "+SERIF;const tg=wrap(g,o.tag,W-2*M-80).slice(0,2);y+=4;tg.forEach(l=>{g.fillText(l,W/2,y);y+=36});
+    y+=22;g.strokeStyle="#e6dccd";g.lineWidth=2;g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();y+=54;
+    /* columns, text shrinks until both fit */
+    g.textAlign="left";const gap=48,cw=(W-2*M-gap*(o.cols.length-1))/o.cols.length,bottom=H-190;
+    const indent=o=>o==="plain"?0:o==="num"?44:28;
+    const build=f=>{const lh=f*1.36;const cols=o.cols.map(c=>{const ind=indent(c.type);let h=0;
+      const its=c.items.map(it=>{g.font="400 "+f+"px "+SANS;const tl=wrap(g,it.t,cw-ind);let bl=[];if(it.b){g.font="700 "+(f+1)+"px "+SANS;bl=wrap(g,it.b,cw-ind)}h+=(bl.length+tl.length)*lh+f*.5;return{bl,tl}});return{its,h,ind}});return{cols,lh}};
+    let fs=26,lay;for(;fs>=13;fs-=1){lay=build(fs);if(Math.max(...lay.cols.map(c=>c.h))<=bottom-y-46)break}
+    lay=build(fs);const lh=lay.lh;
+    o.cols.forEach((c,ci)=>{const x0=M+ci*(cw+gap),L=lay.cols[ci];let yy=y;
+      g.fillStyle=o.accent;g.font="700 21px "+SANS;sp(g,5);g.fillText(c.h.toUpperCase(),x0,yy);sp(g,0);yy+=44;
+      L.its.forEach((it,n)=>{
+        if(c.type==="dot"){g.fillStyle=o.accent;g.beginPath();g.arc(x0+7,yy-fs*.3,5,0,Math.PI*2);g.fill()}
+        if(c.type==="num"){g.fillStyle=o.accent;g.font="700 "+fs+"px "+SANS;g.fillText(String(n+1),x0,yy)}
+        if(it.bl.length){g.fillStyle="#1f1b17";g.font="700 "+(fs+1)+"px "+SANS;it.bl.forEach(l=>{g.fillText(l,x0+L.ind,yy);yy+=lh})}
+        g.fillStyle="#2f2a25";g.font="400 "+fs+"px "+SANS;it.tl.forEach(l=>{g.fillText(l,x0+L.ind,yy);yy+=lh});yy+=fs*.5})});
+    /* footer */
+    const lg=await loadImg("img/logo-light.jpg");
+    if(lg){const sx=22,sy=468,sw=1842,sh=382,w=380,h=w*sh/sw;g.drawImage(lg,sx,sy,sw,sh,M-6,H-60-h,w,h);g.fillStyle="#8c88ad";g.font="700 22px "+SANS;sp(g,3);g.fillText("CHIKAFU.ORG",M+404,H-60-h/2+8);sp(g,0)}
+    else{g.fillStyle="#2f2a5e";g.font="700 56px "+SANS;g.fillText("CHIKAFU",M,H-80)}
+    return cv}
+  const toJpeg=cv=>new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",.92)}catch(e){rej(e)}});
+  function pdf(jpeg,w,h){
+    const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+    const PW=595,PH=Math.round(595*h/w);add("%PDF-1.4\n");
+    offs[1]=len;add("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n");
+    offs[2]=len;add("2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n");
+    offs[3]=len;add(`3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>endobj\n`);
+    offs[4]=len;add(`4 0 obj<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>stream\n`);add(jpeg);add("\nendstream\nendobj\n");
+    const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;offs[5]=len;add(`5 0 obj<</Length ${cs.length}>>stream\n${cs}\nendstream\nendobj\n`);
+    const xr=len;add("xref\n0 6\n0000000000 65535 f \n");for(let i=1;i<=5;i++)add(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+    add(`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})}
+  const saveBlob=(b,name)=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+  async function save(kind,btn,o,slug){
+    if(btn.disabled)return;const lab=btn.querySelector("span"),old=lab.textContent;btn.disabled=true;lab.textContent="Preparing…";
+    try{
+      let cv;try{cv=await draw(o,true);var jb=await toJpeg(cv)}catch(e){cv=await draw(o,false);jb=await toJpeg(cv)}
+      const nm="chikafu-"+slug.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      if(kind==="jpg")saveBlob(jb,nm+".jpg");else saveBlob(pdf(new Uint8Array(await jb.arrayBuffer()),cv.width,cv.height),nm+".pdf");
+    }catch(e){lab.textContent="Could not save";setTimeout(()=>{lab.textContent=old;btn.disabled=false},1800);return}
+    lab.textContent=old;btn.disabled=false}
+  return{save}
+})();
+
 /* ---------- drinks: showcase, chapters, drink card ---------- */
 (function(){
   const DR=JSON.parse($("#drkdata").textContent);
-  const img=(d,t)=>"img/drinks/"+(t?"t":"")+String(d.n).padStart(2,"0")+".jpg";
+  DR.forEach(d=>{d.img="img/drinks/"+String(d.n).padStart(2,"0")+".jpg"});
+  cmsApply("drk",DR);DR.forEach((d,i)=>{if(!d.n)d.n=1000+i;d.ing=d.ing||[];d.steps=d.steps||[]});
+  const img=(d,t)=>{const v=IMGSRC(d.img||"");return t&&/^img\/drinks\/\d+\.jpg$/.test(v)?v.replace(/(\d+)\.jpg$/,"t$1.jpg"):v};
+  const noLab=d=>d.n>=1000?"New":"No. "+pad(d.n);
   const pad=n=>String(n).padStart(2,"0");
   const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const CATS=[...new Set(DR.map(d=>d.cat))];
   const byN=n=>DR.find(d=>d.n===n);
-  const H=[1,7,11,16,18,21,22,31,36,50].map(byN);
+  const H=[1,7,11,16,18,21,22,31,36,50].map(byN).filter(Boolean);if(H.length<3)DR.slice(0,10).forEach(d=>H.push(d));
   const split=nm=>{const w=nm.split(" "),k=Math.ceil(w.length/2);return w.length<2?[nm]:[w.slice(0,k).join(" "),w.slice(k).join(" ")]};
   /* ----- showcase (same behaviour as the home hero) ----- */
   const dx=$("#dx");
@@ -2511,7 +2579,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
       const tr=document.createElement("div");tr.className="rtrack";tr.setAttribute("role","region");tr.setAttribute("aria-label",cat+" mocktails");
       its.forEach(d=>{
         const b=document.createElement("button");b.type="button";b.className="dkc";b.dataset.n=d.n;b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-label",d.name+". Open recipe");
-        b.innerHTML='<span class="im"><img src="'+img(d,1)+'" alt="" loading="lazy" decoding="async"></span><span class="cp"><span class="cn"></span><span class="ck">No. '+pad(d.n)+'</span></span>';
+        b.innerHTML='<span class="im"><img src="'+img(d,1)+'" alt="" loading="lazy" decoding="async"></span><span class="cp"><span class="cn"></span><span class="ck">'+noLab(d)+'</span></span>';
         b.querySelector(".cn").textContent=d.name;b.onclick=()=>openDrink(d.n,b);tr.appendChild(b)});
       const step=()=>Math.max(200,tr.clientWidth*.8);
       bp.onclick=()=>tr.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"});bn.onclick=()=>tr.scrollBy({left:step(),behavior:reduce?"auto":"smooth"});
@@ -2534,15 +2602,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
   const li=t=>{const e=document.createElement("li");const s=document.createElement("span");s.textContent=t;e.appendChild(s);return e};
   function fill(k){
     const d=DR[k];idx=k;
-    $("#dkCt").textContent=d.cat+" · "+d.n+" of "+DR.length;$("#dkCat").textContent="No. "+pad(d.n)+" · 0% alcohol";$("#dkName").textContent=d.name;$("#dkTag").textContent=d.tag;
+    $("#dkCt").textContent=d.cat+" · "+(idx+1)+" of "+DR.length;$("#dkCat").textContent=noLab(d)+" · 0% alcohol";$("#dkName").textContent=d.name;$("#dkTag").textContent=d.tag;
     const im=$("#dkImg");im.src=img(d);im.alt=d.name;
     $("#dkIngL").replaceChildren(...d.ing.map(li));
     $("#dkSteps").replaceChildren(...d.steps.map(t=>li(t.replace(/^([A-Za-z &]+):\s*/,"$1: "))));
-    $("#dkStory").textContent=d.story;$("#dkPair").textContent=d.pair}
+    $("#dkStory").textContent=d.story||"";$("#dkPair").textContent=d.pair||""}
   function openDrink(n,card){
     const k=DR.findIndex(d=>d.n===n);if(k<0)return false;
     from=card||document.body;place();fill(k);setSheet(null);
     m.classList.add("on");document.documentElement.classList.add("dm-open");open=true;setTimeout(()=>$("#dkX").focus({preventScroll:true}),300);return true}
+  const card=()=>{const d=DR[idx];return{photo:img(d),eyebrow:"The Coolest Mocktails · 0% alcohol",title:d.name,tag:d.tag||"",accent:"#1f7a63",cols:[{h:"Ingredients",type:"dot",items:d.ing.map(t=>({t}))},{h:"Method",type:"num",items:d.steps.map(t=>({t:t.replace(/^([A-Za-z &]+):\s*/,"$1: ")}))}]}};
+  $("#dkJpg").onclick=e=>CKshare.save("jpg",e.currentTarget,card(),DR[idx].name);$("#dkPdf").onclick=e=>CKshare.save("pdf",e.currentTarget,card(),DR[idx].name);
   window.openDrink=openDrink;
   function close(){if(!open)return;open=false;setSheet(null);m.classList.remove("on");document.documentElement.classList.remove("dm-open");try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}
   function step(d){const k=(idx+d+DR.length)%DR.length;setSheet(null);const st=$("#dkStage");st.style.opacity="0";setTimeout(()=>{fill(k);st.style.opacity=""},170)}
@@ -2561,12 +2631,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
 /* ---------- wines: showcase, chapters, wine card ---------- */
 (function(){
   const DR=JSON.parse($("#wnedata").textContent);
-  const img=(d,t)=>"img/wines/"+(t?"t":"")+String(d.n).padStart(2,"0")+".jpg";
+  DR.forEach(d=>{d.img="img/wines/"+String(d.n).padStart(2,"0")+".jpg"});
+  cmsApply("wne",DR);DR.forEach((d,i)=>{if(!d.n)d.n=1000+i;d.pair=d.pair||[];d.country=d.country||"";d.region=d.region||"";d.grape=d.grape||"";d.type=d.type||"";d.serve=d.serve||""});
+  const img=(d,t)=>{const v=IMGSRC(d.img||"");return t&&/^img\/wines\/\d+\.jpg$/.test(v)?v.replace(/(\d+)\.jpg$/,"t$1.jpg"):v};
+  const noLab=d=>d.n>=1000?"New":"No. "+pad(d.n);
   const pad=n=>String(n).padStart(2,"0");
   const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const CATS=[...new Set(DR.map(d=>d.cat))];
   const byN=n=>DR.find(d=>d.n===n);
-  const H=[1,13,19,21,30,36,39,45,47,49].map(byN);
+  const H=[1,13,19,21,30,36,39,45,47,49].map(byN).filter(Boolean);if(H.length<3)DR.slice(0,10).forEach(d=>H.push(d));
   const split=nm=>{const w=nm.split(" "),k=Math.ceil(w.length/2);return w.length<2?[nm]:[w.slice(0,k).join(" "),w.slice(k).join(" ")]};
   /* ----- showcase (same behaviour as the home hero) ----- */
   const wx=$("#wx");
@@ -2581,7 +2654,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
   function paint(i){
     const d=H[i],ls=split(d.hn||d.name);
     title.innerHTML=ls.map((l,k)=>'<span class="'+(k===ls.length-1?"it":"rl")+'">'+l+'</span>').join("");
-    desc.textContent=d.blurb;tag.textContent=d.type==="Dessert"||d.type==="Fortified"?d.type:d.type;btn.setAttribute("aria-label","See wine: "+d.name);
+    desc.textContent=d.blurb||d.tasting||"";tag.textContent=d.type==="Dessert"||d.type==="Fortified"?d.type:d.type;btn.setAttribute("aria-label","See wine: "+d.name);
     num.textContent=pad(i+1);bar.style.width=((i+1)/N*100)+"%"}
   function go(i,dir){
     i=(i+N)%N;if(i===cur)return;
@@ -2617,7 +2690,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
       const tr=document.createElement("div");tr.className="rtrack";tr.setAttribute("role","region");tr.setAttribute("aria-label",cat+" wines");
       its.forEach(d=>{
         const b=document.createElement("button");b.type="button";b.className="wkc";b.dataset.n=d.n;b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-label",d.name+". Open wine card");
-        b.innerHTML='<span class="im"><img src="'+img(d,1)+'" alt="" loading="lazy" decoding="async"></span><span class="cp"><span class="cn"></span><span class="ck">'+d.country+'</span></span>';
+        b.innerHTML='<span class="im"><img src="'+img(d,1)+'" alt="" loading="lazy" decoding="async"></span><span class="cp"><span class="cn"></span><span class="ck">'+(d.country||noLab(d))+'</span></span>';
         b.querySelector(".cn").textContent=d.name;b.onclick=()=>openWine(d.n,b);tr.appendChild(b)});
       const step=()=>Math.max(200,tr.clientWidth*.8);
       bp.onclick=()=>tr.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"});bn.onclick=()=>tr.scrollBy({left:step(),behavior:reduce?"auto":"smooth"});
@@ -2642,11 +2715,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
   const fact=(k,v)=>{const e=mk("li");e.append(mk("b","",k),mk("span","",v));return e};
   function fill(k){
     const d=DR[k];idx=k;
-    $("#wkCt").textContent=d.cat+" · "+d.n+" of "+DR.length;$("#wkCat").textContent="No. "+pad(d.n)+" · "+d.country;$("#wkName").textContent=d.name;$("#wkTag").textContent=d.region;
+    $("#wkCt").textContent=d.cat+" · "+(idx+1)+" of "+DR.length;$("#wkCat").textContent=noLab(d)+(d.country?" · "+d.country:"");$("#wkName").textContent=d.name;$("#wkTag").textContent=d.region;
     const im=$("#wkImg");im.src=img(d);im.alt=d.name;
-    $("#wkNotes").textContent=d.tasting;
+    $("#wkNotes").textContent=d.tasting||"";
     $("#wkFacts").replaceChildren(fact("Grape",d.grape),fact("Region",d.region),fact("Winemaker",d.maker),fact("Style",d.type));
-    const wb=$("#wkWeb");wb.href=d.web;wb.hidden=!d.web;
+    const wb=$("#wkWeb");if(d.web)wb.href=d.web;wb.hidden=!d.web;
     $("#wkPairs").replaceChildren(...d.pair.map(p=>{const e=mk("li");e.append(mk("b","",p[0]),mk("span","",p[1]));return e}));
     const sp=d.serve.split("|").map(s=>s.trim()),lab=["Temperature","Glass","Decanting"],ic=["°","◡","↺"];
     $("#wkServe").replaceChildren(...sp.map((t,i)=>{const e=mk("li"),n=mk("i","",ic[i]||"•"),dv=mk("div");n.setAttribute("aria-hidden","true");dv.append(mk("b","",lab[i]||"Note"),document.createTextNode(t));e.append(n,dv);return e}))}
@@ -2654,6 +2727,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ycs").classList
     const k=DR.findIndex(d=>d.n===n);if(k<0)return false;
     from=card||document.body;place();fill(k);setSheet(null);
     m.classList.add("on");document.documentElement.classList.add("dm-open");open=true;setTimeout(()=>$("#wkX").focus({preventScroll:true}),300);return true}
+  const card=()=>{const d=DR[idx],sp=(d.serve||"").split("|").map(s=>s.trim()).filter(Boolean);return{photo:img(d),eyebrow:"The 50 Wines Collection · "+(d.country||d.type),title:d.name,tag:d.region||"",accent:"#7a1f3d",cols:[{h:"Tasting",type:"plain",items:[{t:d.tasting||""},{b:"Grape",t:d.grape},{b:"Winemaker",t:d.maker||""}].filter(x=>x.t)},{h:"Pairings",type:"dot",items:d.pair.map(p=>({b:p[0],t:p[1]})).concat(sp.length?[{b:"Serve",t:sp.join(" · ")}]:[])}]}};
+  $("#wkJpg").onclick=e=>CKshare.save("jpg",e.currentTarget,card(),DR[idx].name);$("#wkPdf").onclick=e=>CKshare.save("pdf",e.currentTarget,card(),DR[idx].name);
   window.openWine=openWine;
   function close(){if(!open)return;open=false;setSheet(null);m.classList.remove("on");document.documentElement.classList.remove("dm-open");try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}
   function step(d){const k=(idx+d+DR.length)%DR.length;setSheet(null);const st=$("#wkStage");st.style.opacity="0";setTimeout(()=>{fill(k);st.style.opacity=""},170)}
@@ -2934,6 +3009,12 @@ const CATS=[
  {id:"rec",name:"Recipes",sec:"recipes",title:d=>d.t||"",sub:d=>(d.ch||"")+(d.tm?" · "+d.tm:""),img:d=>d.img?RIMG(d.img):"",req:["t","ch"],
   neu:()=>({t:"",ch:"",pg:"",img:"",ing:[],st:[],tm:"",kc:"",cal:""}),
   fld:[["t","Recipe name","text"],["ch","Category","cat","Pick one or type a new category."],["tm","Time","text","For example ~25 min."],["kc","Calories per serving","text"],["cal","Calories note","text"],["pg","Book page","text"],["img","Photo","image","Upload a photo, or type the file name that is in img/recipes/."],["ing","Ingredients","lines","One per line."],["st","Method","lines","One step per line."]]},
+ {id:"drk",name:"Drinks",sec:"drinks",title:d=>d.name||"",sub:d=>d.cat||"",img:d=>IMGSRC(d.img),req:["name","cat"],
+  neu:()=>({name:"",cat:"",tag:"",img:"",ing:[],steps:[],story:"",pair:""}),
+  fld:[["name","Drink name","text"],["cat","Chapter","cat","Pick one or type a new chapter."],["tag","One-line description","area"],["img","Photo","image","A photo on a plain white background looks best."],["ing","Ingredients","lines","One per line."],["steps","Method","lines","One step per line."],["story","Story","area"],["pair","Best paired with","area"]]},
+ {id:"wne",name:"Wines",sec:"wines",title:d=>d.name||"",sub:d=>(d.cat||"")+(d.country?" · "+d.country:""),img:d=>IMGSRC(d.img),req:["name","cat"],
+  neu:()=>({name:"",type:"",cat:"",country:"",region:"",grape:"",maker:"",web:"",tasting:"",blurb:"",pair:[],serve:"",img:""}),
+  fld:[["name","Wine name","text"],["cat","Chapter","cat","For example Red Wines."],["type","Style","text","Red, White, Sparkling, Rosé, Dessert or Fortified."],["country","Country","text"],["region","Region","text"],["grape","Grape","text"],["maker","Winemaker","text"],["web","Official website","text"],["img","Bottle photo","image","A bottle on a plain white background looks best."],["blurb","Short line for the home showcase","area"],["tasting","Tasting notes","big"],["pair","Pairings","pairs","One per line as Dish | Why it works."],["serve","Serving","text","Temperature | Glass | Decanting"]]},
  {id:"feat",name:"Featured chefs",sec:"directory",title:d=>d.n||"",sub:d=>d.c||"",img:d=>d.pi||"",req:["n","c"],
   neu:()=>({n:"Chef ",c:"",h:"",b:"",hi:"",pi:""}),
   fld:[["n","Name","text"],["c","Country","text","Capitals, for example KENYA."],["h","Headline","text"],["b","Short bio","area"],["hi","Banner image","image","Wide photo behind the name."],["pi","Portrait","image"]]},
@@ -3117,6 +3198,7 @@ function select(id){
 }
 function toVal(kind,s){
   if(kind==="lines"||kind==="imgs")return s.split("\n").map(x=>x.trim()).filter(Boolean);
+  if(kind==="pairs")return s.split("\n").map(x=>x.trim()).filter(Boolean).map(l=>{const i=l.indexOf("|");return i<0?[l,""]:[l.slice(0,i).trim(),l.slice(i+1).trim()]});
   if(kind==="paras")return s.split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g," ").trim()).filter(Boolean);
   if(kind==="links")return s.split("\n").map(x=>x.trim()).filter(Boolean).map(l=>{const i=l.indexOf("|");return i<0?{title:l,url:l}:{title:l.slice(0,i).trim(),url:l.slice(i+1).trim()}});
   if(kind==="number")return s===""?0:Number(s);
@@ -3125,6 +3207,7 @@ function toVal(kind,s){
 function toStr(kind,v){
   if(v==null)return "";
   if(kind==="lines"||kind==="imgs")return (Array.isArray(v)?v:[]).join("\n");
+  if(kind==="pairs")return (Array.isArray(v)?v:[]).map(x=>(x[0]||"")+" | "+(x[1]||"")).join("\n");
   if(kind==="paras")return (Array.isArray(v)?v:[]).join("\n\n");
   if(kind==="links")return (Array.isArray(v)?v:[]).map(x=>(x.title||"")+" | "+(x.url||"")).join("\n");
   return String(v);
@@ -3142,7 +3225,7 @@ function renderEditor(){
     else if(kind==="cat")h=`<input type="text" data-k="${k}" data-kind="text" list="dl_${k}" value="${esc(d[k])}"><datalist id="dl_${k}">${distinct(c,k).map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`;
     else if(kind==="area")h=`<textarea data-k="${k}" data-kind="text" rows="3">${esc(d[k])}</textarea>`;
     else if(kind==="big")h=`<textarea class="big" data-k="${k}" data-kind="text">${esc(d[k])}</textarea>`;
-    else if(kind==="lines"||kind==="paras"||kind==="links"||kind==="imgs")h=`<textarea class="${kind==="paras"?"big":""}" data-k="${k}" data-kind="${kind}" rows="${kind==="paras"?10:6}">${esc(toStr(kind,d[k]))}</textarea>${kind==="imgs"?`<div style="margin-top:8px"><label class="adm-b up" style="display:inline-block;cursor:pointer">Add a photo<input type="file" accept="image/*" data-up="${k}" data-add="1" style="display:none"></label></div>`:""}`;
+    else if(kind==="lines"||kind==="paras"||kind==="links"||kind==="imgs"||kind==="pairs")h=`<textarea class="${kind==="paras"?"big":""}" data-k="${k}" data-kind="${kind}" rows="${kind==="paras"?10:6}">${esc(toStr(kind,d[k]))}</textarea>${kind==="imgs"?`<div style="margin-top:8px"><label class="adm-b up" style="display:inline-block;cursor:pointer">Add a photo<input type="file" accept="image/*" data-up="${k}" data-add="1" style="display:none"></label></div>`:""}`;
     else if(kind==="image"){const v=d[k]||"",src=c.id==="rec"?RIMG(v):IMGSRC(v);
       h=`<div class="adm-img"><div class="pv" data-pv="${k}" style="${src?`background-image:url('${esc(src).replace(/'/g,"%27")}')`:""}"></div><div class="ct"><label class="adm-b up">Upload a photo<input type="file" accept="image/*" data-up="${k}"></label><input type="text" data-k="${k}" data-kind="image" placeholder="or paste an image link" value="${esc(/^data:/.test(v)?"":v)}">${/^data:/.test(v)?`<small style="color:#1f9d7a">Photo uploaded, ${Math.round(v.length/1024)} KB</small>`:""}</div></div>`}
     return `<label class="adm-f"><span>${esc(l)}</span>${h}${help?`<small>${esc(help)}</small>`:""}</label>`}).join("");
