@@ -1800,6 +1800,61 @@ html.dm-open .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .adm-top #admProfBtn{display:none;align-items:center;gap:8px}
 .adm-top #admProfBtn i{width:22px;height:22px;border-radius:50%;background:#241f48 center/cover;display:none}
 </style>
+<style>
+/* ===== public demo: floating call to action, drawer and tour ===== */
+#demoCta{position:fixed;z-index:58;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 24px);border:0;border-radius:999px;padding:10px 16px 10px 12px;background:#f2b83b;color:#2a1f00;font:700 .78rem/1.1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35) inset;transition:transform .25s,opacity .3s,visibility 0s,box-shadow .25s}
+#demoCta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(0,0,0,.6)}
+#demoCta:focus-visible{outline:3px solid #2f2a5e;outline-offset:3px}
+#demoCta .dc-d{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#2f2a5e;display:grid;place-items:center}
+#demoCta .dc-d svg{width:13px;height:13px;fill:#f2b83b}
+#demoCta .dc-d::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #f2b83b;opacity:0;animation:dcp 2.4s ease-out infinite}
+@keyframes dcp{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#demoCta .dc-d::after{animation:none}}
+html.dm-open #demoCta{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:520px){#demoCta{font-size:.68rem;padding:7px 13px 7px 8px;gap:7px}#demoCta .dc-d{width:22px;height:22px}#demoCta>span:last-child{white-space:normal;max-width:92px;line-height:1.15}}
+/* drawer */
+.mb.demo{justify-content:flex-end}
+.mb.demo .mb-wrap{transform:translateX(112%);transition:transform .65s cubic-bezier(.2,.85,.2,1)}
+.mb.demo.on .mb-wrap{transform:none}
+@container (min-width:600px){.mb.demo .mb-wrap{margin-right:16px}}
+@media (prefers-reduced-motion:reduce){.mb.demo .mb-wrap{transition:none}}
+.dm-ban{flex:none;display:flex;align-items:center;gap:8px;margin:0 20px 6px;padding:8px 8px 8px 12px;border-radius:14px;background:#2f2a5e;color:#fff;font-size:.74rem}
+.dm-ban b{background:#f2b83b;color:#2a1f00;border-radius:99px;padding:3px 9px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.dm-ban span{flex:1;min-width:0;opacity:.9;line-height:1.3}
+.dm-ban button{border:0;border-radius:99px;padding:7px 12px;font:700 .72rem var(--body);cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.dm-ban button.pr{background:#f2b83b;color:#2a1f00}
+.mst.ok{background:#d9f3e8;color:#0f5a43}
+.dm-send{position:absolute;z-index:3;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:9px 9px 9px 14px;border-radius:16px;background:#14183a;color:#fff;font-size:.78rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.dm-send[hidden]{display:none}
+.dm-send span{flex:1;line-height:1.3}
+.dm-send button{border:0;border-radius:99px;background:#25d366;color:#06361a;font:700 .76rem var(--body);padding:9px 14px;cursor:pointer}
+/* tour */
+.dt-ring{position:absolute;z-index:4;pointer-events:none;border-radius:20px;box-shadow:0 0 0 3px #f2b83b,0 0 0 9999px rgba(20,18,40,.38);transition:all .45s cubic-bezier(.2,.8,.2,1),opacity .25s;opacity:0}
+.dt{position:absolute;z-index:5;left:50%;width:min(340px,calc(100% - 28px));transform:translateX(-50%);background:#fff;color:#14183a;border-radius:20px;padding:16px 16px 14px;box-shadow:0 24px 60px -12px rgba(0,0,0,.55);font-family:var(--body);transition:top .45s cubic-bezier(.2,.8,.2,1),opacity .25s;animation:dti .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes dti{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.dt.mid{top:50%!important;transform:translate(-50%,-50%);animation:none}
+.dt-n{font:700 .64rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#d4534f;margin-bottom:4px}
+.dt h3{margin:0 0 5px;font:700 1.12rem/1.2 Quicksand,system-ui,sans-serif}
+.dt p{margin:0 0 12px;font-size:.88rem;line-height:1.5;color:#3d4262}
+.dt-dots{display:flex;gap:5px;margin:0 0 12px}
+.dt-dots i{width:7px;height:7px;border-radius:50%;background:#d5d9e6}
+.dt-dots i.on{background:#2f2a5e;width:20px;border-radius:99px}
+.dt-b{display:flex;align-items:center;gap:8px}
+.dt-b .sp{flex:1}
+.dt-b button{border:0;border-radius:99px;padding:10px 16px;font:700 .8rem var(--body);cursor:pointer}
+.dt-skip{background:none;color:#6b7190;padding:10px 4px!important}
+.dt-back{background:#e8ecf6;color:#2f2a5e}
+.dt-next{background:#d4534f;color:#fff}
+.dt-b button:focus-visible{outline:3px solid #f2b83b;outline-offset:2px}
+.dt form{display:grid;gap:8px;margin:0 0 4px}
+.dt form label{display:grid;gap:3px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7190}
+.dt form input,.dt form select{border:1px solid #d5d9e6;border-radius:12px;padding:9px 11px;font:500 .9rem var(--body);color:#14183a;background:#fff;text-transform:none;letter-spacing:0}
+.dt form .dt-err{margin:0;color:#b3261e;font-size:.78rem;min-height:1em}
+.dt form button.go{border:0;border-radius:99px;background:#25d366;color:#06361a;font:700 .86rem var(--body);padding:11px;cursor:pointer}
+.dt-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.dt-links button{border:0;background:#e8ecf6;color:#2f2a5e;border-radius:99px;padding:8px 12px;font:700 .76rem var(--body);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.dt,.dt-ring{transition:none;animation:none}}
+</style>
 <style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000}</style>
 </head>
 <body>
@@ -2566,7 +2621,7 @@ $("#vform").addEventListener("submit",e=>{
   let hit=-1;KEYS.forEach((ks,i)=>{if(hit<0&&ks.some(k=>q.includes(k)))hit=i});
   if(hit>=0){$("#vres").innerHTML=`We already have this one. Playing <b>${CLIPS[hit].t}</b>.`;playVegan(hit)}
   else{try{const l=JSON.parse(localStorage.getItem("chikafu-requests")||"[]");l.push(q);localStorage.setItem("chikafu-requests",JSON.stringify(l))}catch(_){}
-    $("#vres").innerHTML=`Request noted: <b>${q.replace(/</g,"&lt;")}</b>. This preview does not send requests anywhere yet.`}
+    CKWA.send("Video request from the website.",[["Requested topic",q]]);$("#vres").innerHTML=`Request noted: <b>${q.replace(/</g,"&lt;")}</b>. WhatsApp is opening so you can send it to us.`}
 });
 
 /* ---------- video gallery ---------- */
@@ -3694,7 +3749,13 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&dirEl.classList.contains("sh
 showF(0);
 
 /* ---------- books: chapters + book card ---------- */
-window.CKWA={n:"263774280811",d:"+263 77 428 0811",url:t=>"https://wa.me/263774280811?text="+encodeURIComponent(t)};
+window.CKWA={n:"263774280811",d:"+263 77 428 0811",url:t=>"https://wa.me/263774280811?text="+encodeURIComponent(t),log:[],onlog:null};
+/* every form sends its details to the Chikafu WhatsApp number. send() opens WhatsApp with the message ready. note() keeps small actions and adds them to the next message. */
+CKWA.fields=f=>f.filter(x=>x&&x[1]!==""&&x[1]!=null).map(x=>x[0]+": "+x[1]).join("\n");
+CKWA.compose=(title,f)=>"Hello Chikafu admin,\n"+title+(f&&f.length?"\n"+CKWA.fields(f):"")+"\n(Sent from www.chikafu.org)";
+CKWA.note=(title,f)=>{const t=new Date(),hm=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");CKWA.log.push(hm+" "+title+(f&&f.length?" ("+(f.filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(", "))+")":""));if(CKWA.log.length>25)CKWA.log.shift();try{CKWA.onlog&&CKWA.onlog()}catch(e){}};
+CKWA.send=(title,f)=>{let m=CKWA.compose(title,f);if(CKWA.log.length){m+="\n\nActivity so far:\n- "+CKWA.log.join("\n- ");CKWA.log.length=0;try{CKWA.onlog&&CKWA.onlog()}catch(e){}}
+  const u=CKWA.url(m);try{window.open(u,"_blank","noopener")}catch(e){}return u};
 const BOOKS=[
  {img:"book2",cat:"The Chikafu library",tag:"Featured · Visit Kadoma, March–April issue",t:"Chikafu",sub:"An African food diary of a United Nations Special Ambassador for Gastronomy.",by:"Carl Joshua Ncube",price:"$20",
   syn:"Chikafu is the African food diary of Chef Carl Joshua Ncube, a United Nations Special Ambassador for Gastronomy.\n\nIt was featured in the Visit Kadoma magazine, March–April issue."},
@@ -3992,7 +4053,7 @@ window.CKMember=(function(){
   /* store on this device */
   const KEY="ck_members_v1";let D;
   try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.m)D={m:{},cur:""};
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+  let DEMO=false,realD=null;const save=()=>{if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
   const me=()=>D.m[D.cur]||null;
   const BONUS={taste:100,table:300,feast:600};
   const pts=(m,t,p)=>{m.pts=(m.pts||0)+p;m.log.unshift({t,p,d:Date.now()});m.log=m.log.slice(0,60)};
@@ -4012,7 +4073,7 @@ window.CKMember=(function(){
   function setAv(e,m){if(!e)return;if(m&&m.photo){e.style.backgroundImage="url('"+m.photo+"')";e.textContent=""}else{e.style.backgroundImage="";e.textContent=m?(m.name||"M").charAt(0).toUpperCase():"G"}}
   /* fold menu profile button */
   function chip(){
-    const p=$("#fmProf");if(!p)return;const m=me();
+    const p=$("#fmProf");if(!p||DEMO)return;const m=me();
     setAv(p.querySelector(".fm-av"),m);
     p.querySelector(".fm-tx b").textContent=m?m.name+" "+m.surname:"Guest";
     p.querySelector(".fm-tx small").textContent=m?m.tierName+" member · "+m.pts+" pts":"Sign in or join";
@@ -4023,7 +4084,7 @@ window.CKMember=(function(){
     const m=me();if(!m)return null;const i=m.fav.indexOf(t);
     if(i>=0){m.fav.splice(i,1)}else{m.fav.push(t);if(!(m.favSeen||(m.favSeen=[])).includes(t)){m.favSeen.push(t);pts(m,"Saved "+t,10)}}
     save();chip();markFavs();return i<0}
-  function markFavs(){
+  function markFavs(){if(DEMO)return;
     const m=me(),set=new Set(m?m.fav:[]);
     document.querySelectorAll("#recipes .rc").forEach(c=>{const n=c.querySelector(".cn");c.classList.toggle("isfav",!!(n&&set.has(n.textContent)))})}
   /* ---------- overlay ---------- */
@@ -4041,13 +4102,13 @@ window.CKMember=(function(){
   function homeV(m){
     const mm=String(new Date(m.since).getMonth()+1).padStart(2,"0")+"/"+String(new Date(m.since).getFullYear()).slice(2);
     return `${profileV(m)}${CKcard.html(cardOf(m))}
-     <div class="mpts"><div><small>Available points</small><b>${m.pts.toLocaleString()}</b></div><span class="mst">Awaiting admin confirmation</span></div>
-     <p class="mid">Member ID <b>${esc(m.code)}</b>. Quote it when the admin confirms your membership on WhatsApp.</p>
+     <div class="mpts"><div><small>Available points</small><b>${m.pts.toLocaleString()}</b></div><span class="mst${DEMO?" ok":""}">${DEMO?"Active member":"Awaiting admin confirmation"}</span></div>
+     <p class="mid">Member ID <b>${esc(m.code)}</b>. ${DEMO?"This is a sample ID. Yours appears here when you register.":"Quote it when the admin confirms your membership on WhatsApp."}</p>
      <div class="macts"><button type="button" data-act="go" data-v="fav">${IC.heart}<b>Favourites</b><small>${m.fav.length}</small></button><button type="button" data-act="go" data-v="lists">${IC.list}<b>Lists</b><small>${m.lists.length}</small></button><button type="button" data-act="go" data-v="price">${IC.tag}<b>Prices</b><small>Compare</small></button></div>
      <div class="mh"><h3>Recent activity</h3></div>
      <ul class="mlog">${m.log.slice(0,6).map(l=>`<li><span class="mlg">${l.p>0?IC.heart:IC.card}</span><div><b>${esc(l.t)}</b><small>${dateS(l.d)}</small></div><em>${l.p>0?"+":""}${l.p}</em></li>`).join("")}</ul>
      <p class="mnote">Points are collected for member rewards. Earn them by saving favourites (10), making a shopping list (20) and finishing one (30).</p>
-     <button type="button" class="mlo" data-act="out">Sign out</button>`}
+     ${DEMO?'<button type="button" class="mbtn wide alt" data-act="plans">Register now</button>':'<button type="button" class="mlo" data-act="out">Sign out</button>'}`}
   function favV(m){
     if(!m.fav.length)return `<div class="mh"><h3>Favourite recipes</h3></div><div class="mempty">${IC.heart}<b>No favourites yet</b><span>Open any recipe and tap Save to favourites.</span><button type="button" class="mbtn" data-act="recipes">Browse recipes</button></div>`;
     return `<div class="mh"><h3>Favourite recipes</h3><span>${m.fav.length}</span></div><div class="mfav">${m.fav.map(t=>{const r=recBy(t);return `<div class="mf"><button type="button" class="mf-o" data-act="rec" data-t="${esc(t)}"><span class="mf-i">${r&&r.img?`<img src="${esc(RIMG(r.img))}" alt="" loading="lazy">`:""}</span><b>${esc(t)}</b><small>${esc(r?r.ch:"")}</small></button><button type="button" class="mf-x" data-act="unfav" data-t="${esc(t)}" aria-label="Remove ${esc(t)} from favourites">${IC.heart}</button></div>`}).join("")}</div>
@@ -4103,7 +4164,7 @@ window.CKMember=(function(){
   function signV(){
     return `<div class="mso"><div class="mh"><h3>Member sign in</h3></div><p class="mnote">Sign in with the email and WhatsApp number you registered with. Your card, points, favourites and lists are kept on the device you registered on.</p>
      <form id="mbSign" novalidate><label class="mlab">Email<input id="msE" type="email" autocomplete="email"></label><label class="mlab">WhatsApp number<input id="msW" type="tel" autocomplete="tel"></label><p class="merr" id="msErr" role="alert"></p><button class="mbtn wide">Sign in</button></form>
-     <p class="mor">New here?</p><button type="button" class="mbtn wide alt" data-act="plans">See plans and join</button></div>`}
+     <p class="mor">New here?</p><button type="button" class="mbtn wide alt" data-act="plans">See plans and join</button><button type="button" class="mbtn wide ghost" data-act="demo" style="margin-top:8px">Demo the member area first</button></div>`}
   const TITLES={home:"My card",fav:"Favourites",lists:"Lists",price:"Prices"};
   function render(keep){
     const m=me();$("#mbT").textContent=m?TITLES[st.view]||"My card":"Member card";
@@ -4119,6 +4180,7 @@ window.CKMember=(function(){
     if(a==="unphoto"){delete m.photo;save();chip();render(1);toastS("Photo removed");return}
     if(a==="go"){st.view=b.dataset.v;st.list=null;st.create=null;render()}
     else if(a==="out"){signOut();st={view:"home",list:null,create:null,pq:"",pa:"All"};render();markFavs()}
+    else if(a==="demo"){startDemo(b)}
     else if(a==="plans"){close();setTimeout(()=>goTo("pricing"),150)}
     else if(a==="recipes"){close();setTimeout(()=>goTo("recipes"),150)}
     else if(a==="rec"){const t=b.dataset.t;close();setTimeout(()=>{window.openRecipe&&window.openRecipe(t)},380)}
@@ -4126,7 +4188,7 @@ window.CKMember=(function(){
     else if(a==="newlist"){st.view="lists";st.list=null;st.create={name:"Shopping list "+(m.lists.length+1),q:"",sel:b.dataset.fav?m.fav.slice():[]};render()}
     else if(a==="cancel"){st.create=null;render()}
     else if(a==="pick"){const c=st.create,t=b.dataset.t,i=c.sel.indexOf(t);if(i<0)c.sel.push(t);else c.sel.splice(i,1);c.name=$("#mcName").value;render(1)}
-    else if(a==="make"){const c=st.create;c.name=$("#mcName").value.trim()||c.name;const L=buildList(c.sel,c.name);m.lists.unshift(L);pts(m,"Made list "+L.name,20);save();chip();st.create=null;st.list=L.id;render();toastS("List ready · +20 points")}
+    else if(a==="make"){const c=st.create;c.name=$("#mcName").value.trim()||c.name;const L=buildList(c.sel,c.name);m.lists.unshift(L);pts(m,"Made list "+L.name,20);save();chip();CKWA.note((DEMO?"[Demo] ":"")+"Made a shopping list",[["List",L.name],["Recipes",c.sel.join(", ")]]);st.create=null;st.list=L.id;render();toastS("List ready · +20 points")}
     else if(a==="openlist"){st.list=b.dataset.id;render()}
     else if(a==="back"){st.list=null;render()}
     else if(a==="tick"){const L=m.lists.find(l=>l.id===st.list),i=L.items[+b.dataset.k];i.done=!i.done;
@@ -4148,14 +4210,14 @@ window.CKMember=(function(){
     try{m.photo=await CKcard.crop(f,360);save();chip();render(1);toastS("Profile picture updated")}catch(x){toastS(x.message||"Could not use that photo")}});
   body.addEventListener("submit",e=>{
     e.preventDefault();
-    if(e.target.id==="mbSign"){const r=signIn($("#msE").value,$("#msW").value);if(r){$("#msErr").textContent=r;return}st.view="home";render();markFavs()}
-    else if(e.target.id==="mcAdd"){const v=$("#mcItem").value.trim();if(!v)return;const m=me(),L=m.lists.find(l=>l.id===st.list),p=matchP(v);L.items.push({k:"c"+Date.now(),label:v.charAt(0).toUpperCase()+v.slice(1),pid:p?p.id:"",qty:[],from:[],done:false});save();render(1);$("#mcItem").focus()}});
+    if(e.target.id==="mbSign"){const r=signIn($("#msE").value,$("#msW").value);if(r){$("#msErr").textContent=r;return}CKWA.note("Member signed in",[["Email",$("#msE").value.trim()]]);st.view="home";render();markFavs()}
+    else if(e.target.id==="mcAdd"){const v=$("#mcItem").value.trim();if(!v)return;const m=me(),L=m.lists.find(l=>l.id===st.list),p=matchP(v);L.items.push({k:"c"+Date.now(),label:v.charAt(0).toUpperCase()+v.slice(1),pid:p?p.id:"",qty:[],from:[],done:false});save();CKWA.note((DEMO?"[Demo] ":"")+"Added a list item",[["Item",v],["List",L.name]]);render(1);$("#mcItem").focus()}});
   tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.view=b.dataset.v;st.list=null;st.create=null;render()});
   const place=()=>{const f=frame();el.style.left=f.x+"px";el.style.width=f.w+"px"};
   function open(view,card){
     from=card||document.activeElement;if(view)st.view=view;if(!me())st.view="home";place();render();markFavs();
     el.classList.add("on");document.documentElement.classList.add("dm-open");isOpen=true;setTimeout(()=>$("#mbX").focus({preventScroll:true}),250)}
-  function close(){if(!isOpen)return;isOpen=false;el.classList.remove("on");document.documentElement.classList.remove("dm-open");try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}
+  function close(){if(!isOpen)return;isOpen=false;el.classList.remove("on");document.documentElement.classList.remove("dm-open");if(DEMO)demoExit();try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}
   $("#mbX").onclick=close;
   addEventListener("keydown",e=>{if(!isOpen)return;
     if(e.key==="Escape"){e.stopPropagation();close()}
@@ -4175,8 +4237,96 @@ window.CKMember=(function(){
     new MutationObserver(favSync).observe($("#rmName"),{childList:true,characterData:true,subtree:true});favSync()}
   /* mark saved recipes on the planner cards */
   const rs=$("#recipes");if(rs){let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(markFavs,80)}).observe(rs,{childList:true,subtree:true})}
+
+  /* ---------- public demo: drawer with a guided tour ---------- */
+  const DAY=864e5,wrapEl=el.querySelector(".mb-wrap");
+  function demoData(){
+    const t=Date.now(),fv=REC.slice(0,4).map(r=>r.t),L=buildList(fv.slice(0,2),"Sunday family lunch"),L2=buildList(fv.slice(2,3),"Midweek supper");
+    L.items.forEach((i,k)=>{if(k<4)i.done=true});L2.id=L.id+"b";
+    const m={name:"Tendai",surname:"Moyo",email:"demo@chikafu.org",wa:"",code:"CK-DEMO42",num:"2026",since:t-42*DAY,pts:1240,photo:"",
+      log:[{t:"Finished list Sunday family lunch",p:30,d:t-DAY},{t:"Made list Sunday family lunch",p:20,d:t-3*DAY},{t:"Saved "+fv[1],p:10,d:t-5*DAY},{t:"Saved "+fv[0],p:10,d:t-6*DAY},{t:"Welcome to Chikafu Table",p:300,d:t-42*DAY}],
+      fav:fv,favSeen:fv.slice(),lists:[L,L2],tier:"table",tierName:"Table",amount:"$20",book:"",status:"active"};
+    return{m:{"demo@chikafu.org":m},cur:"demo@chikafu.org"}}
+  const STEPS=[
+   {t:"Welcome to your member area",x:"This is what you get when you register. Everything here is sample data, so tap around freely. Nothing is saved."},
+   {v:"home",s:".kc",t:"Your black member card",x:"Every member gets a Yumi card with your photo, member number and points. Tap the card to turn it over and see the magnetic strip side."},
+   {v:"home",s:".mprof",t:"Your profile picture",x:"Add your photo once. It appears on your card, in the side menu and at the top of your dashboard."},
+   {v:"home",s:".mpts",t:"Points that add up",x:"You earn points for joining, saving favourite recipes (10), making a shopping list (20) and finishing it (30). Points are collected for member rewards."},
+   {v:"home",s:".mlog",t:"Your activity",x:"Every point you earn is listed here, so you can always see what you did and when."},
+   {v:"fav",s:".mfav",t:"Favourite recipes",x:"Tap Save to favourites on any recipe. Your saved recipes wait here, one tap from the full recipe card."},
+   {v:"lists",s:".mls",t:"Shopping lists that write themselves",x:"Choose recipes and Chikafu combines all the ingredients into one tick-off list. Tap a list to open it."},
+   {v:"lists",list:1,s:".mtodo",t:"Tick items off in the shop",x:"Items are grouped by aisle. Tick them as you shop, add your own items, and finish the list to earn bonus points."},
+   {v:"lists",list:1,s:".mbk",t:"Know what it will cost",x:"See an estimate for the whole list at four kinds of shop, and what you would pay if you buy each item where it is cheapest."},
+   {v:"price",s:".mprod",t:"Compare prices",x:"Search any product and see sample prices side by side. The cheapest is marked, and one tap adds it to your list."},
+   {fin:1,t:"Ready to join?",x:"Leave your details and we will message you on WhatsApp with the next step. You can also see the plans."}
+  ];
+  let tour=null;
+  const $d=s=>el.querySelector(s);
+  function tourEnd(){if(!tour)return;tour=null;["#dt","#dtRing"].forEach(s=>{const n=$d(s);n&&n.remove()})}
+  function fit(keep){
+    if(!tour)return;const S=STEPS[tour.i],pop=$d("#dt"),ring=$d("#dtRing");if(!pop)return;
+    const t=S.s&&body.querySelector(S.s);
+    if(!t){ring.style.opacity=0;pop.classList.add("mid");pop.style.top="";return}
+    pop.classList.remove("mid");
+    const wr=wrapEl.getBoundingClientRect(),br=body.getBoundingClientRect();let tr=t.getBoundingClientRect();
+    if(!keep){body.scrollTop+=tr.top-br.top-8;tr=t.getBoundingClientRect()}
+    const pad=6,x=tr.left-wr.left-pad,y=Math.max(tr.top-wr.top,br.top-wr.top)-pad,h=Math.min(tr.bottom,br.bottom)-Math.max(tr.top,br.top)+pad*2;
+    if(h<20){ring.style.opacity=0}else{ring.style.cssText+=";left:"+x+"px;top:"+y+"px;width:"+(tr.width+pad*2)+"px;height:"+Math.min(h,260)+"px;opacity:1"}
+    const ph=pop.offsetHeight,rb=y+Math.min(Math.max(h,0),260),limit=wr.height-(tabs.offsetHeight+16);
+    let top=rb+12;if(top+ph>limit)top=y-ph-12;if(top<br.top-wr.top+4)top=Math.max(br.top-wr.top+4,limit-ph);
+    pop.style.top=top+"px"}
+  function tourGo(i){
+    if(!tour)return;i=Math.max(0,Math.min(STEPS.length-1,i));tour.i=i;const S=STEPS[i],m=me();
+    if(S.v){st.view=S.v;st.list=S.list?m.lists[0].id:null;st.create=null;render()}
+    let pop=$d("#dt"),ring=$d("#dtRing");
+    if(!ring){ring=document.createElement("i");ring.className="dt-ring";ring.id="dtRing";wrapEl.appendChild(ring)}
+    if(pop)pop.remove();pop=document.createElement("div");pop.className="dt";pop.id="dt";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Demo tour");
+    const last=i===STEPS.length-1;
+    pop.innerHTML=`<div class="dt-n">Step ${i+1} of ${STEPS.length}</div><h3>${esc(S.t)}</h3><p>${esc(S.x)}</p>`+
+     (S.fin?`<form id="dtReg" novalidate><label>Name<input id="drN" autocomplete="name"></label><label>Email<input id="drE" type="email" autocomplete="email"></label><label>WhatsApp number<input id="drW" type="tel" autocomplete="tel" placeholder="+263…"></label><label>Plan<select id="drP"><option>Taste</option><option>Table</option><option>Feast</option></select></label><p class="dt-err" id="drErr" role="alert"></p><button class="go">Message us on WhatsApp</button></form><div class="dt-links"><button type="button" data-t="plans">See plans and prices</button><button type="button" data-t="stay">Keep exploring</button></div>`:"")+
+     `<div class="dt-dots">${STEPS.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="dt-b"><button type="button" class="dt-skip" data-t="skip">${last?"Close tour":"Skip tour"}</button><span class="sp"></span>${i?`<button type="button" class="dt-back" data-t="back">Back</button>`:""}${last?"":`<button type="button" class="dt-next" data-t="next">${i?"Next":"Start the tour"}</button>`}</div>`;
+    wrapEl.appendChild(pop);requestAnimationFrame(()=>{fit();const f=pop.querySelector(".dt-next,#drN");f&&f.focus({preventScroll:true})})}
+  function tourStart(){tourEnd();tour={i:0};tourGo(0)}
+  wrapEl.addEventListener("click",e=>{
+    const b=e.target.closest("[data-t]");if(!b||!tour)return;const a=b.dataset.t;
+    if(a==="next")tourGo(tour.i+1);else if(a==="back")tourGo(tour.i-1);else if(a==="skip"||a==="stay")tourEnd();
+    else if(a==="plans"){close();setTimeout(()=>goTo("pricing"),200)}});
+  wrapEl.addEventListener("submit",e=>{
+    if(e.target.id!=="dtReg")return;e.preventDefault();
+    const n=$("#drN").value.trim(),mail=$("#drE").value.trim(),w=$("#drW").value.trim(),er=$("#drErr");
+    if(!n){er.textContent="Please enter your name.";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){er.textContent="Please enter a valid email address.";return}
+    if(digits(w).length<9){er.textContent="Please enter your WhatsApp number with the country code.";return}
+    er.textContent="";CKWA.send("I tried the member demo and would like to register.",[["Name",n],["Email",mail],["WhatsApp",w],["Plan",$("#drP").value]]);
+    er.style.color="#0f5a43";er.textContent="WhatsApp is opening. Press Send to deliver your message."});
+  addEventListener("keydown",e=>{if(!tour||!isOpen||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName))return;
+    if(e.key==="ArrowRight"&&tour.i<STEPS.length-1)tourGo(tour.i+1);else if(e.key==="ArrowLeft")tourGo(tour.i-1)});
+  let fr=0;const refit=()=>{if(!tour)return;cancelAnimationFrame(fr);fr=requestAnimationFrame(()=>fit(true))};
+  body.addEventListener("scroll",refit,{passive:true});addEventListener("resize",()=>setTimeout(refit,60));
+  body.addEventListener("click",()=>{if(tour)setTimeout(refit,80)});tabs.addEventListener("click",()=>{if(tour)setTimeout(refit,80)});
+  /* WhatsApp bar for small actions */
+  const bar=document.createElement("div");bar.className="dm-send";bar.id="dmSend";bar.hidden=true;bar.innerHTML='<span></span><button type="button">Send on WhatsApp</button>';wrapEl.appendChild(bar);
+  CKWA.onlog=()=>{const n=CKWA.log.length;bar.hidden=!n;bar.firstChild.textContent=n+(n===1?" action is":" actions are")+" ready to send to Chikafu."};
+  bar.querySelector("button").onclick=()=>CKWA.send("Member activity",[["Member",me()?me().name+" "+me().surname+(DEMO?" (demo)":""):"Guest"]]);
+  /* start and stop */
+  function startDemo(from){
+    if(!DEMO){realD=D;D=demoData();DEMO=true}
+    st={view:"home",list:null,create:null,pq:"",pa:"All"};el.classList.add("demo");
+    if(!$d("#dmBan")){const bn=document.createElement("div");bn.className="dm-ban";bn.id="dmBan";bn.innerHTML='<b>Demo</b><span>Sample member. Nothing you do here is saved.</span><button type="button" id="dmRe">Tour</button><button type="button" class="pr" id="dmReg">Register</button>';wrapEl.insertBefore(bn,body);
+      $d("#dmRe").onclick=()=>tourStart();$d("#dmReg").onclick=()=>{close();setTimeout(()=>goTo("pricing"),200)}}
+    if(isOpen){render();markFavs()}else open("home",from);
+    setTimeout(tourStart,isOpen?650:100)}
+  function demoExit(){
+    tourEnd();DEMO=false;D=realD;realD=null;st={view:"home",list:null,create:null,pq:"",pa:"All"};
+    const bn=$d("#dmBan");bn&&bn.remove();setTimeout(()=>el.classList.remove("demo"),700);chip();markFavs()}
+  el.addEventListener("click",e=>{if(e.target===el&&DEMO)close()});
+  /* floating call to action */
+  const cta=document.createElement("button");cta.type="button";cta.id="demoCta";cta.setAttribute("aria-label","Demo our user experience");
+  cta.innerHTML='<span class="dc-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span>Demo our user experience</span>';
+  cta.onclick=()=>startDemo(cta);document.body.appendChild(cta);
+
   chip();setTimeout(markFavs,400);
-  return{join,open,close,me,signIn,signOut,PROD};
+  return{join,open,close,me,signIn,signOut,PROD,demo:startDemo};
 })();
 
 /* ---------- one-row carousels: videos, books, articles ---------- */
@@ -4206,8 +4356,9 @@ document.querySelectorAll(".hrow").forEach(tr=>{
 
 /* ---------- contact ---------- */
 $("#cform").addEventListener("submit",e=>{
-  e.preventDefault();const n=$("#cn").value.trim();
-  $("#cok").textContent=`Thanks, ${n}. Your message is ready, but this preview does not deliver email yet.`;
+  e.preventDefault();const n=$("#cn").value.trim(),u=CKWA.send("New message from the website contact form.",[["Name",n],["Email",$("#ce").value.trim()],["Topic",$("#ct").value],["Message",$("#cm").value.trim()]]);
+  const ok=$("#cok");ok.textContent="Thanks, "+n+". WhatsApp is opening with your message. Press Send to deliver it. ";
+  const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Open WhatsApp again";a.style.color="inherit";ok.appendChild(a);
 });
 
 /* ---------- scroll: nav, parallax, reveals, vegan video expansion ---------- */
