@@ -807,7 +807,7 @@ html.mob .nmenu,html.mob .nmenu.open{left:calc(max(0px,calc(50% - 215px)) + 12px
   #app .hx-copy{max-width:none;padding:8px 20px 0}
   #app .hx-title{font-size:clamp(2.3rem,11.5vw,3.3rem);margin-top:10px}
   #app .hx-title span{display:inline}
-  #app .hx-title .rm::after{content:" "}
+  #app .hx-title .rl::after{content:" "}
   #app .hx-desc{max-width:none;font-size:.82rem;margin-top:10px}
   #app .hx-stage{order:2;min-height:0;height:auto;padding:0 0 22px}
   #app .hx-plates{width:min(88vw,74vh,400px);margin-top:0}
@@ -878,6 +878,27 @@ html[data-theme="light"] .fm,html[data-theme="light"] .fm-icon{color-scheme:ligh
 }
 @media(prefers-reduced-motion:reduce){.fm,.fm.open,.fm-icon,.fm-tx{transition:none!important}}
 
+
+/* plate fills 70% of the screen from the left edge, text sits over it */
+@container (min-width:701px){
+  #app .hx-main{position:relative}
+  #app .hx-stage{position:static}
+  #app .hx-plates{position:absolute;left:-4cqw;top:50%;width:78cqw;margin:0;translate:0 -50%;z-index:0}
+  #app .hx-btn{left:35%;bottom:clamp(8px,3vh,30px)}
+  #app .hx-copy{z-index:3}
+  #app .hx-title,#app .hx-eye{color:#fff;text-shadow:0 2px 24px rgba(30,12,4,.55),0 1px 3px rgba(30,12,4,.5)}
+  #app .hx-eye span{background:#fff}
+  #app .hx-desc{color:#fff;text-shadow:0 1px 14px rgba(30,12,4,.7),0 1px 2px rgba(30,12,4,.6)}
+  #app .hx-ar{background:rgba(255,255,255,.92)}
+  #app .hx-n{color:#fff;text-shadow:0 1px 8px rgba(30,12,4,.6)}
+  #app .hx-bar{background:rgba(255,255,255,.55)}
+  #app .hx-t{color:rgba(255,255,255,.8)}
+}
+
+@container (min-width:701px){
+  #app .hx-logo{background:rgba(255,255,255,.92);border-radius:14px;padding:6px 12px;width:clamp(132px,12vw,184px)}
+  #app .hx-nav{background:rgba(255,255,255,.92);border-radius:999px;padding:4px clamp(16px,2vw,30px);gap:clamp(14px,2.4vw,36px)}
+}
 </style>
 
 
@@ -1332,7 +1353,7 @@ let scrolling=false,scrT;addEventListener("scroll",()=>{scrolling=true;clearTime
   let cur=-1,lock=0;
   function paint(i){
     const x=D[i];
-    title.innerHTML=x.n.map((l,k)=>'<span class="'+(k===x.n.length-1?"it":"rm")+'">'+l+'</span>').join("");
+    title.innerHTML=x.n.map((l,k)=>'<span class="'+(k===x.n.length-1?"it":"rl")+'">'+l+'</span>').join("");
     desc.textContent=x.d;tag.textContent=x.g;btn.setAttribute("href",x.r);btn.setAttribute("aria-label","See recipe: "+x.n.join(" "));
     num.textContent=pad(i+1);bar.style.width=((i+1)/N*100)+"%";
   }
